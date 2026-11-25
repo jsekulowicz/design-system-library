@@ -98,6 +98,16 @@ describe('<ds-range-input>', () => {
     expect(pointerdown.defaultPrevented).toBe(true);
   });
 
+  it.each(['Tab', 'Escape'])('lets %s leave a disabled range input', async (key) => {
+    const el = await mount<DsRangeInput>('<ds-range-input disabled></ds-range-input>');
+    const input = el.shadowRoot!.querySelector('input') as HTMLInputElement;
+    const keydown = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+
+    input.dispatchEvent(keydown);
+
+    expect(keydown.defaultPrevented).toBe(false);
+  });
+
   it('renders label, description and invalid error state', async () => {
     const el = await mount<DsRangeInput>(
       '<ds-range-input label="Volume" description="Set the level" error="Required"></ds-range-input>',

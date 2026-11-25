@@ -14,6 +14,17 @@ import type { ValueChangeDetail } from '../../events.js';
 
 export type RangeInputSize = 'sm' | 'md' | 'lg';
 
+const KEYS_THAT_MOVE_A_THUMB = new Set([
+  'ArrowLeft',
+  'ArrowRight',
+  'ArrowUp',
+  'ArrowDown',
+  'Home',
+  'End',
+  'PageUp',
+  'PageDown',
+]);
+
 /**
  * @tag ds-range-input
  * @summary Slider for picking a numeric value within a range, with native form participation via ElementInternals.
@@ -92,7 +103,13 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
     this.emit<ValueChangeDetail<number>>('ds-change', { detail: { value: Number(target.value) } });
   };
 
-  #blockWhileAriaDisabled = (event: Event): void => {
+  #blockThumbKeysWhileDisabled = (event: KeyboardEvent): void => {
+    if (this.disabled && KEYS_THAT_MOVE_A_THUMB.has(event.key)) {
+      event.preventDefault();
+    }
+  };
+
+  #blockPressWhileDisabled = (event: Event): void => {
     if (this.disabled) {
       event.preventDefault();
     }
@@ -155,8 +172,8 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
           ?required=${this.required}
           aria-disabled=${this.disabled ? 'true' : 'false'}
           aria-invalid=${this.invalid ? 'true' : 'false'}
-          @keydown=${this.#blockWhileAriaDisabled}
-          @pointerdown=${this.#blockWhileAriaDisabled}
+          @keydown=${this.#blockThumbKeysWhileDisabled}
+          @pointerdown=${this.#blockPressWhileDisabled}
           @input=${this.#onInput}
           @change=${this.#onChange}
         />
