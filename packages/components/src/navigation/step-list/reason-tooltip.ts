@@ -1,7 +1,11 @@
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
-import type { StepListLayout } from './step-list-templates.js';
+import { html, type ReactiveController, type ReactiveControllerHost, type TemplateResult } from 'lit';
+import type { StepListLayout } from './types.js';
 
 type ReasonTooltipHost = ReactiveControllerHost & HTMLElement;
+
+export function getReasonId(index: number, layout: StepListLayout): string {
+  return `reason-${layout}-${index}`;
+}
 
 interface ActiveReason {
   index: number;
@@ -85,6 +89,30 @@ export class ReasonTooltipController implements ReactiveController {
   close = (): void => {
     this.#changeReason(null);
   };
+
+  renderAround(
+    trigger: TemplateResult,
+    index: number,
+    layout: StepListLayout,
+    reason: string | undefined,
+  ): TemplateResult {
+    return html`
+      <ds-tooltip
+        class="reason-tooltip"
+        trigger="manual"
+        ?full-width=${layout === 'compact'}
+        .open=${this.isOpenFor(index, layout)}
+        @mouseenter=${(event: Event) => this.enter(index, layout, event)}
+        @mouseleave=${(event: Event) => this.leave(index, layout, event)}
+        @focusin=${(event: Event) => this.enter(index, layout, event)}
+        @focusout=${(event: Event) => this.leave(index, layout, event)}
+        @pointerdown=${() => this.holdThroughAPressInside(index, layout)}
+      >
+        ${trigger}
+        <span slot="tip" id=${getReasonId(index, layout)}>${reason}</span>
+      </ds-tooltip>
+    `;
+  }
 
   #reasonFor(index: number, layout: StepListLayout): ActiveReason {
     return this.isOpenFor(index, layout)

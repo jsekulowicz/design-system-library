@@ -1,4 +1,22 @@
-import type { StepListStep } from './step-list-templates.js';
+import type { StepListStep, StepStatus } from './types.js';
+
+export function getStepStatus(index: number, currentIndex: number): StepStatus {
+  if (index < currentIndex) {
+    return 'done';
+  }
+  if (index === currentIndex) {
+    return 'current';
+  }
+  return 'upcoming';
+}
+
+export function getAriaCurrent(step: StepListStep, status: StepStatus): 'step' | undefined {
+  return status === 'current' && !step.disabled ? 'step' : undefined;
+}
+
+export function getAriaDisabled(step: StepListStep): 'true' | undefined {
+  return step.disabled ? 'true' : undefined;
+}
 
 export function getStepAsRendered(step: StepListStep, index: number, currentIndex: number): StepListStep {
   if (index !== currentIndex || !step.disabled) {

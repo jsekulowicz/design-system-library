@@ -4,22 +4,14 @@ import { DsElement } from '@jsekulowicz/ds-core';
 import { SlotPresenceController } from '../../shared/slot-presence.js';
 import { stepListStyles } from './step-list.styles.js';
 import { stepListCompactStyles } from './step-list-compact.styles.js';
-import { ReasonTooltipController } from './reason-tooltip-controller.js';
+import { getReasonId, ReasonTooltipController } from './reason-tooltip.js';
 import { RowFitController } from './row-fit-controller.js';
-import { getStepAsRendered, warnWhenTheCurrentStepTurnsDisabled } from './disabled-current-step.js';
-import {
-  getReasonId,
-  renderCompactCurrentStep,
-  renderInReasonTooltip,
-  renderSegmentButton,
-  renderStepButton,
-  getStepStatus,
-  type StepButtonOptions,
-  type StepListLayout,
-  type StepListStep,
-} from './step-list-templates.js';
+import { getStepAsRendered, getStepStatus, warnWhenTheCurrentStepTurnsDisabled } from './step-state.js';
+import { renderStepButton, type StepButtonOptions } from './step-button.js';
+import { renderCompactCurrentStep, renderSegmentButton } from './step-list-compact.js';
+import type { StepListLayout, StepListStep } from './types.js';
 
-export type { StepListStep } from './step-list-templates.js';
+export type { StepListStep } from './types.js';
 
 export interface StepListSelectDetail {
   index: number;
@@ -111,15 +103,7 @@ export class DsStepList extends DsElement {
     if (!hasReason) {
       return button;
     }
-    return renderInReasonTooltip(button, {
-      index,
-      layout,
-      reason: step.reason,
-      open: this.#reasonTooltip.isOpenFor(index, layout),
-      onEnter: (event) => this.#reasonTooltip.enter(index, layout, event),
-      onLeave: (event) => this.#reasonTooltip.leave(index, layout, event),
-      onPress: () => this.#reasonTooltip.holdThroughAPressInside(index, layout),
-    });
+    return this.#reasonTooltip.renderAround(button, index, layout, step.reason);
   }
 
   #renderStep(step: StepListStep, index: number): TemplateResult {
