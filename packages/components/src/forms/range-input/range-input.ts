@@ -10,14 +10,21 @@ import {
   renderHighestPriorityMessageRow,
 } from '../../shared/form-field.js';
 import { rangeInputStyles } from './range-input.styles.js';
+import {
+  findNearestThumb,
+  findStartThumb,
+  listTicks,
+  snapToStep,
+  toEnds,
+  toFraction,
+  toValueAtFraction,
+  type RangeEndsDetail,
+} from './range-scale.js';
 import type { ValueChangeDetail } from '../../events.js';
 
-export type RangeInputSize = 'sm' | 'md' | 'lg';
+export type { RangeEndsDetail } from './range-scale.js';
 
-export interface RangeEndsDetail {
-  start: number;
-  end: number;
-}
+export type RangeInputSize = 'sm' | 'md' | 'lg';
 
 export type RangeInputChangeDetail = ValueChangeDetail<number> | RangeEndsDetail;
 
@@ -31,14 +38,6 @@ const KEYS_THAT_MOVE_A_THUMB = new Set([
   'PageUp',
   'PageDown',
 ]);
-
-const FLOAT_TOLERANCE = 1e-9;
-
-function countDecimals(value: number): number {
-  const [mantissa = '', exponent = '0'] = String(value).split('e');
-  const [, fraction = ''] = mantissa.split('.');
-  return Math.max(0, fraction.length - Number(exponent));
-}
 
 const NUMERIC_PROPERTIES = ['min', 'max', 'step', 'start', 'end'] as const;
 
@@ -94,39 +93,11 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
 
   get valueAsNumber(): number {
     const parsed = typeof this.value === 'string' ? Number(this.value) : NaN;
-    return this.#snapToStep(Number.isFinite(parsed) ? parsed : this.min);
-  }
-
-  #snapToStep(value: number): number {
-    const steps = this.step > 0 ? Math.round((value - this.min) / this.step) : 0;
-    return Math.min(this.max, Math.max(this.min, this.#roundToTheScale(this.min + steps * this.step)));
-  }
-
-  #roundToTheScale(value: number): number {
-    return Number(value.toFixed(Math.max(countDecimals(this.min), countDecimals(this.step))));
-  }
-
-  #toFraction(value: number): number {
-    const span = this.max - this.min;
-    return span > 0 ? (value - this.min) / span : 0;
+    return snapToStep(this, Number.isFinite(parsed) ? parsed : this.min);
   }
 
   #readEnds(): RangeEndsDetail {
-    const [first = this.min, second = first] = this.#thumbValues;
-    if (!this.range) {
-      return { start: this.min, end: first };
-    }
-    return { start: Math.min(first, second), end: Math.max(first, second) };
-  }
-
-  #findStartThumb(): number {
-    const [first = 0, second = first] = this.#thumbValues;
-    return first <= second ? 0 : 1;
-  }
-
-  #findThumbNearest(value: number): number {
-    const distances = this.#thumbValues.map((thumb) => Math.abs(value - thumb));
-    return distances.indexOf(Math.min(...distances));
+    return toEnds(this, this.#thumbValues, this.range);
   }
 
   #parseNumbersSetAsText(changed: PropertyValues): void {
@@ -173,8 +144,8 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   #placeThumbsOnTheEnds(): void {
-    const first = this.#snapToStep(this.start ?? this.min);
-    const second = this.#snapToStep(this.end ?? this.max);
+    const first = snapToStep(this, this.start ?? this.min);
+    const second = snapToStep(this, this.end ?? this.max);
     const { start, end } = this.#readEnds();
     if (this.#thumbValues.length !== 2 || Math.min(first, second) !== start || Math.max(first, second) !== end) {
       this.#thumbValues = [first, second];
@@ -222,7 +193,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
     }
     event.preventDefault();
     const pressed = this.#findValueAt(event);
-    const index = this.#findThumbNearest(pressed);
+    const index = findNearestThumb(this.#thumbValues, pressed);
     this.#moveThumb(index, pressed, 'ds-change');
     this._inputs[index]?.focus();
   };
@@ -234,7 +205,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
     const travel = Math.max(1, box.width - thumbSize);
     const fromStart = (event.clientX - box.left - thumbSize / 2) / travel;
     const fraction = wrap.matches(':dir(rtl)') ? 1 - fromStart : fromStart;
-    return this.#snapToStep(this.min + fraction * (this.max - this.min));
+    return toValueAtFraction(this, fraction);
   }
 
   #focusTheThumbOnWrapClick = (event: Event): void => {
@@ -245,7 +216,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   };
 
   override focus(options?: FocusOptions): void {
-    this._inputs[this.#findStartThumb()]?.focus(options);
+    this._inputs[findStartThumb(this.#thumbValues)]?.focus(options);
   }
 
   override syncValidity(): void {
@@ -286,7 +257,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
           <div
             class="fill"
             part="fill"
-            style="--ds-range-start: ${this.#toFraction(start)}; --ds-range-end: ${this.#toFraction(end)}"
+            style="--ds-range-start: ${toFraction(this, start)}; --ds-range-end: ${toFraction(this, end)}"
           ></div>
           ${this.ticks ? this.#renderTicks() : nothing}
         </div>
@@ -297,7 +268,9 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   #renderHeader(): TemplateResult | typeof nothing {
-    const label = this.label ? renderFieldLabel(this.label, this.required, `thumb-${this.#findStartThumb()}`) : nothing;
+    const label = this.label
+      ? renderFieldLabel(this.label, this.required, `thumb-${findStartThumb(this.#thumbValues)}`)
+      : nothing;
     if (!this.showValue) {
       return label;
     }
@@ -325,23 +298,21 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
 
   #renderTicks(): TemplateResult[] {
     const { start, end } = this.#readEnds();
-    const stepsAcross = Math.floor((this.max - this.min) / this.step + FLOAT_TOLERANCE);
-    const count = this.step > 0 && this.max > this.min ? stepsAcross + 1 : 0;
-    return Array.from({ length: count }, (_unused, index) => {
-      const tick = this.#roundToTheScale(this.min + index * this.step);
-      return html`<span
-        class="tick ${tick >= start && tick <= end ? 'tick--within' : ''}"
-        part="tick"
-        style="--ds-range-tick: ${this.#toFraction(tick)}"
-      ></span>`;
-    });
+    return listTicks(this).map(
+      (tick) =>
+        html`<span
+          class="tick ${tick >= start && tick <= end ? 'tick--within' : ''}"
+          part="tick"
+          style="--ds-range-tick: ${toFraction(this, tick)}"
+        ></span>`,
+    );
   }
 
   #findThumbName(index: number): string | undefined {
     if (!this.range) {
       return this.label ? undefined : this.inputLabel || undefined;
     }
-    return index === this.#findStartThumb() ? this.startLabel : this.endLabel;
+    return index === findStartThumb(this.#thumbValues) ? this.startLabel : this.endLabel;
   }
 
   #renderThumb(value: number, index: number): TemplateResult {
