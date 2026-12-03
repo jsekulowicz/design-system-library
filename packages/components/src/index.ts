@@ -84,7 +84,12 @@ export { DsFieldset, type FieldsetOrientation } from './forms/fieldset/index.js'
 export { DsForm, type FormSubmitDetail } from './forms/form/index.js';
 export { DsRadio } from './forms/radio/index.js';
 export { DsRadioGroup } from './forms/radio-group/index.js';
-export { DsRangeInput, type RangeInputSize } from './forms/range-input/index.js';
+export {
+  DsRangeInput,
+  type RangeEndsDetail,
+  type RangeInputChangeDetail,
+  type RangeInputSize,
+} from './forms/range-input/index.js';
 export { DsSearchableSelect } from './forms/searchable-select/index.js';
 export { DsSegmentedControl, type SegmentedControlOption } from './forms/segmented-control/index.js';
 export { DsSelect, type SelectOption, type SelectSize } from './forms/select/index.js';

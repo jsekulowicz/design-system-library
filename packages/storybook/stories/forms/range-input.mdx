@@ -7,11 +7,17 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # RangeInput
 
-Slider for picking a numeric value within a min/max range. Backed by a native `<input type="range">`, so keyboard and assistive-technology support come built in.
+Slider for picking a numeric value within a min/max range, or with `range` a lower and an upper value on one track. Each thumb is a native `<input type="range">`, so keyboard and assistive-technology support come built in.
 
 ## Anatomy
 
-A native range `<input>` in shadow DOM with a token-styled track and thumb. Label, description, error, and an optional current-value output are part of the component.
+A track, a filled part and one thumb, or two thumbs with `range`. Label, description, error, a mark for each step (`ticks`), captions at the two ends of the track (`min-caption`, `max-caption`) and the current value (`show-value`, shown in the label row) are part of the component. A press on the track moves the nearer thumb there.
+
+## Range mode
+
+With `range`, the field takes `start` and `end` instead of `value`. They start at `min` and `max` when left out. `ds-input` and `ds-change` send `{ start, end }` instead of `{ value }`, and the form value is both ends joined by a comma, for example `20,80`. A form reset puts the thumbs back on the `start` and `end` attributes.
+
+The thumbs may pass each other. The lower value is always `start` and the higher one is always `end`, so two thumbs resting on the same value can still be pulled apart in either direction. Update `start` and `end` from the event detail: the field keeps the dragged thumb in place when the sorted ends come back.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -35,20 +41,23 @@ A native range `<input>` in shadow DOM with a token-styled track and thumb. Labe
         <li>Use for selecting an approximate value from a continuous range where precision isn't critical.</li>
         <li>Pick a <code>step</code> that matches the meaningful granularity - coarse steps are easier to hit.</li>
         <li>Enable <code>show-value</code> when the exact number matters to the user.</li>
+        <li>Pass <code>formatValue</code> when the numbers stand for names, such as levels. The same text is read out for each thumb and shown by <code>show-value</code>.</li>
+        <li>Turn on <code>ticks</code> for a short scale of named steps, and name its ends with <code>min-caption</code> and <code>max-caption</code>.</li>
       </ul>
       <h3>Don't</h3>
       <ul>
         <li>Don't use a slider when an exact value is required - a number field is more reliable.</li>
-        <li>Don't use for a min-max range with two handles - that's out of scope for this component.</li>
+        <li>Don't use <code>range</code> when the exact numbers matter more than the shape of the range - two number fields are easier to type into.</li>
         <li>Don't rely on color alone to signal the invalid state; pair it with <code>error</code> copy.</li>
       </ul>
       <h3>Accessibility</h3>
       <ul>
         <li>Native slider semantics expose <code>role="slider"</code> with <code>aria-valuenow</code>/<code>aria-valuemin</code>/<code>aria-valuemax</code>.</li>
         <li>Keyboard: arrow keys nudge by <code>step</code>; Home/End jump to min/max; Page Up/Down move in larger increments.</li>
-        <li>For non-numeric scales, provide an <code>aria-valuetext</code> via a future enhancement so the announced value reads naturally.</li>
+        <li><code>formatValue</code> sets <code>aria-valuetext</code>, so a screen reader reads "Senior" instead of "3".</li>
         <li>Use <code>label</code> for a visible label, or <code>input-label</code> for an accessible name when no visible label is shown.</li>
-        <li>When <code>disabled</code>, the control stays focusable and exposes <code>aria-disabled="true"</code> so assistive tech can find and announce it, while keyboard and pointer interaction are blocked.</li>
+        <li>With <code>range</code>, the thumbs sit in a <code>role="group"</code> named by the label, and each thumb is named by <code>start-label</code> or <code>end-label</code> ("Minimum" and "Maximum" by default; set both in the page's language). The names follow the values, so after the thumbs pass each other the lower one is still the minimum.</li>
+        <li>When <code>disabled</code>, the control stays focusable and exposes <code>aria-disabled="true"</code> so assistive tech can find and announce it, while the keys and presses that would move a thumb are blocked. Tab, Shift+Tab and Escape still leave it.</li>
         <li>Focus ring uses <code>:focus-visible</code> on the thumb; never suppressed.</li>
       </ul>
     </ds-tab-panel>

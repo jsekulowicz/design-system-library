@@ -74,6 +74,12 @@ describe('<ds-range-input>', () => {
     expect(output?.textContent?.trim()).toBe('33');
   });
 
+  it('points the shown value at its one thumb', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input show-value></ds-range-input>');
+
+    expect(el.shadowRoot!.querySelector('output')?.getAttribute('for')).toBe('thumb-0');
+  });
+
   it('stays focusable when disabled and announces the disabled state', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input disabled></ds-range-input>');
     const input = el.shadowRoot!.querySelector('input') as HTMLInputElement;

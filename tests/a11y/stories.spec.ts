@@ -14,6 +14,8 @@ const stories = [
   'forms-textfield--playground',
   'forms-rangeinput--playground',
   'forms-rangeinput--with-value',
+  'forms-rangeinput--range',
+  'forms-rangeinput--range-with-named-steps',
   'forms-checkbox--states',
   'forms-checkbox--wrapping-label',
   'forms-radio--group',

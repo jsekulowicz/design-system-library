@@ -18,96 +18,127 @@ export const rangeInputStyles = css`
     --ds-range-thumb-size: 1.375rem;
   }
   .wrap {
-    display: flex;
-    align-items: center;
-    gap: var(--ds-space-3);
-  }
-  .range {
-    flex: 1;
-    min-width: 0;
+    position: relative;
     height: var(--ds-range-thumb-size);
-    margin: 0;
-    background: transparent;
     cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
+    touch-action: pan-y;
   }
-  .range::-webkit-slider-runnable-track {
+  .track {
+    --ds-range-travel: calc(100% - var(--ds-range-thumb-size));
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
     height: var(--ds-range-track-height);
-    border-radius: var(--ds-radius-full);
-    background: linear-gradient(
-      to right,
-      var(--ds-color-accent) var(--ds-range-fill, 0%),
-      var(--ds-color-bg-subtle) var(--ds-range-fill, 0%)
-    );
-  }
-  .range::-moz-range-track {
-    height: var(--ds-range-track-height);
+    translate: 0 -50%;
     border-radius: var(--ds-radius-full);
     background: var(--ds-color-bg-subtle);
   }
-  .range::-moz-range-progress {
-    height: var(--ds-range-track-height);
-    border-radius: var(--ds-radius-full);
+  .fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--ds-range-thumb-size) / 2 + var(--ds-range-travel) * var(--ds-range-start));
+    inset-inline-end: calc(var(--ds-range-thumb-size) / 2 + var(--ds-range-travel) * (1 - var(--ds-range-end)));
+    border-radius: inherit;
     background: var(--ds-color-accent);
   }
-  .range::-webkit-slider-thumb {
-    -webkit-appearance: none;
+  :host(:not([range])) .fill {
+    inset-inline-start: 0;
+  }
+  .tick {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--ds-range-thumb-size) / 2 + var(--ds-range-travel) * var(--ds-range-tick));
+    width: var(--ds-range-track-height);
+    translate: -50% 0;
+    background: var(--ds-color-border-strong);
+  }
+  .tick:first-of-type {
+    inset-inline-start: 0;
+    translate: 0;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  .tick:last-of-type {
+    inset-inline: auto 0;
+    translate: 0;
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  .tick--within {
+    background: var(--ds-color-accent-fg);
+  }
+  .thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+  }
+  .thumb::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+  .thumb::-moz-range-track {
+    background: transparent;
+  }
+  .thumb::-webkit-slider-thumb {
     appearance: none;
     width: var(--ds-range-thumb-size);
     height: var(--ds-range-thumb-size);
-    margin-top: calc((var(--ds-range-track-height) - var(--ds-range-thumb-size)) / 2);
     border-radius: var(--ds-radius-full);
     border: 2px solid var(--ds-color-accent);
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
-    transition: box-shadow var(--ds-duration-fast) var(--ds-easing-standard);
+    pointer-events: auto;
   }
-  .range::-moz-range-thumb {
+  .thumb::-moz-range-thumb {
+    box-sizing: border-box;
     width: var(--ds-range-thumb-size);
     height: var(--ds-range-thumb-size);
     border-radius: var(--ds-radius-full);
     border: 2px solid var(--ds-color-accent);
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
-    transition: box-shadow var(--ds-duration-fast) var(--ds-easing-standard);
+    pointer-events: auto;
   }
-  .range:focus-visible {
+  .thumb:focus-visible {
     outline: none;
   }
-  .range:focus-visible::-webkit-slider-thumb {
+  .thumb:focus-visible::-webkit-slider-thumb {
     box-shadow: var(--ds-shadow-focus);
   }
-  .range:focus-visible::-moz-range-thumb {
+  .thumb:focus-visible::-moz-range-thumb {
     box-shadow: var(--ds-shadow-focus);
   }
-  :host([invalid]) .range::-webkit-slider-runnable-track {
-    background: linear-gradient(
-      to right,
-      var(--ds-color-danger) var(--ds-range-fill, 0%),
-      var(--ds-color-bg-subtle) var(--ds-range-fill, 0%)
-    );
-  }
-  :host([invalid]) .range::-moz-range-progress {
+  :host([invalid]) .fill {
     background: var(--ds-color-danger);
   }
-  :host([invalid]) .range::-webkit-slider-thumb {
+  :host([invalid]) .thumb::-webkit-slider-thumb {
     border-color: var(--ds-color-danger);
   }
-  :host([invalid]) .range::-moz-range-thumb {
+  :host([invalid]) .thumb::-moz-range-thumb {
     border-color: var(--ds-color-danger);
   }
   :host([disabled]) {
     opacity: 0.5;
   }
-  :host([disabled]) .range {
+  :host([disabled]) .wrap {
     cursor: not-allowed;
   }
+  .captions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-body-sm);
+    line-height: var(--ds-line-height-normal);
+  }
   output {
-    min-width: 2.5ch;
-    text-align: right;
-    color: var(--ds-color-fg);
-    font-size: var(--ds-font-size-body-lg);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-body-md);
+    line-height: var(--ds-line-height-normal);
     font-variant-numeric: tabular-nums;
   }
 `;

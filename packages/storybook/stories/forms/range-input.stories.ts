@@ -2,6 +2,16 @@ import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import '@jsekulowicz/ds-components/range-input/define';
 
+const SENIORITY_LEVELS = ['Junior', 'Mid-level', 'Senior', 'Lead', 'Principal'];
+
+function formatSeniority(value: number): string {
+  return SENIORITY_LEVELS[value - 1] ?? '';
+}
+
+function formatPrice(value: number): string {
+  return `$${value}`;
+}
+
 const meta: Meta = {
   title: 'Forms/RangeInput',
   component: 'ds-range-input',
@@ -14,6 +24,7 @@ const meta: Meta = {
     description: { control: 'text' },
     error: { control: 'text' },
     showValue: { control: 'boolean' },
+    ticks: { control: 'boolean' },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' },
     invalid: { control: 'boolean' },
@@ -28,6 +39,7 @@ const meta: Meta = {
     description: '',
     error: 'Pick a value in range.',
     showValue: true,
+    ticks: false,
     disabled: false,
     required: false,
     invalid: false,
@@ -49,6 +61,7 @@ export const Playground: Story = {
       description=${args['description'] || ''}
       error=${args['error'] || ''}
       ?show-value=${args['showValue']}
+      ?ticks=${args['ticks']}
       ?disabled=${args['disabled']}
       ?required=${args['required']}
       ?invalid=${args['invalid']}
@@ -107,5 +120,113 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   render: () => html`
     <ds-range-input label="Threshold" error="Must be at least 50." value="20" show-value invalid></ds-range-input>
+  `,
+};
+
+export const Range: Story = {
+  render: () => html`
+    <ds-range-input
+      range
+      label="Budget"
+      description="Drag either thumb, or press the track to move the nearer one."
+      step="5"
+      start="20"
+      end="80"
+      show-value
+    ></ds-range-input>
+  `,
+};
+
+export const RangeWithNamedSteps: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `const SENIORITY_LEVELS = ['Junior', 'Mid-level', 'Senior', 'Lead', 'Principal'];
+
+function formatSeniority(value: number): string {
+  return SENIORITY_LEVELS[value - 1] ?? '';
+}
+
+html\`<ds-range-input
+  range
+  label="Seniority"
+  min="1"
+  max="5"
+  start="2"
+  end="4"
+  ticks
+  show-value
+  min-caption="Junior"
+  max-caption="Principal"
+  .formatValue=\${formatSeniority}
+></ds-range-input>\`;`,
+      },
+    },
+  },
+  render: () => html`
+    <ds-range-input
+      range
+      label="Seniority"
+      min="1"
+      max="5"
+      start="2"
+      end="4"
+      ticks
+      show-value
+      min-caption="Junior"
+      max-caption="Principal"
+      .formatValue=${formatSeniority}
+    ></ds-range-input>
+  `,
+};
+
+export const RangeWithFormattedValues: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `function formatPrice(value: number): string {
+  return \`$\${value}\`;
+}
+
+html\`<ds-range-input
+  range
+  label="Price"
+  min="0"
+  max="500"
+  step="10"
+  start="100"
+  end="350"
+  show-value
+  .formatValue=\${formatPrice}
+></ds-range-input>\`;`,
+      },
+    },
+  },
+  render: () => html`
+    <ds-range-input
+      range
+      label="Price"
+      min="0"
+      max="500"
+      step="10"
+      start="100"
+      end="350"
+      show-value
+      .formatValue=${formatPrice}
+    ></ds-range-input>
+  `,
+};
+
+export const RangeDisabled: Story = {
+  render: () => html`
+    <ds-range-input
+      range
+      label="Budget"
+      description="This range cannot be edited right now."
+      start="20"
+      end="60"
+      show-value
+      disabled
+    ></ds-range-input>
   `,
 };
