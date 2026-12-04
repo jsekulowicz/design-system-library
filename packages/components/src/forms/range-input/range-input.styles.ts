@@ -92,6 +92,7 @@ export const rangeInputStyles = css`
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
     pointer-events: auto;
+    cursor: grab;
   }
   .thumb::-moz-range-thumb {
     box-sizing: border-box;
@@ -102,6 +103,13 @@ export const rangeInputStyles = css`
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
     pointer-events: auto;
+    cursor: grab;
+  }
+  .thumb:active::-webkit-slider-thumb {
+    cursor: grabbing;
+  }
+  .thumb:active::-moz-range-thumb {
+    cursor: grabbing;
   }
   .thumb:focus-visible {
     outline: none;
@@ -125,6 +133,12 @@ export const rangeInputStyles = css`
     opacity: 0.5;
   }
   :host([disabled]) .wrap {
+    cursor: not-allowed;
+  }
+  :host([disabled]) .thumb::-webkit-slider-thumb {
+    cursor: not-allowed;
+  }
+  :host([disabled]) .thumb::-moz-range-thumb {
     cursor: not-allowed;
   }
   .captions {
