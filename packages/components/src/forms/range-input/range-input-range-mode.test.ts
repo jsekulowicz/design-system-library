@@ -36,6 +36,14 @@ describe('<ds-range-input range>', () => {
     expect(el.value).toBe('1,5');
   });
 
+  it('puts each native thumb on its own end when the scale runs past the browser default of 0 to 100', async () => {
+    const el = await mount<DsRangeInput>(
+      '<ds-range-input range min="-50" max="500" step="10" start="-20" end="350"></ds-range-input>',
+    );
+
+    expect(getThumbs(el).map((thumb) => thumb.value)).toEqual(['-20', '350']);
+  });
+
   it('reads min, max, start and end given as text properties, the way Vue sets static attributes', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input range></ds-range-input>');
 

@@ -66,6 +66,12 @@ describe('<ds-range-input>', () => {
     expect(el.valueAsNumber).toBe(20);
   });
 
+  it('puts the native thumb on a value past the browser default maximum of 100', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input max="500" value="350"></ds-range-input>');
+
+    expect(el.shadowRoot!.querySelector('input')!.value).toBe('350');
+  });
+
   it('renders an output with the current value when show-value is set', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input show-value value="33"></ds-range-input>');
     const output = el.shadowRoot!.querySelector('output');

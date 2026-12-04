@@ -322,10 +322,10 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       type="range"
       class="thumb"
       data-thumb=${index}
-      .value=${live(String(value))}
       min=${this.min}
       max=${this.max}
       step=${this.step}
+      .value=${live(String(value))}
       aria-label=${ifDefined(this.#findThumbName(index))}
       aria-valuetext=${this.formatValue(value)}
       ?required=${this.required && !this.range}
