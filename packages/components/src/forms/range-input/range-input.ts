@@ -275,7 +275,8 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       return label;
     }
     return html`<div class="field-header" part="field-header">
-      ${label}<output part="value" for=${this.range ? 'thumb-0 thumb-1' : 'thumb-0'}>${this.#formatShownValue()}</output>
+      ${label}
+      <output part="value" for=${this.range ? 'thumb-0 thumb-1' : 'thumb-0'}>${this.#formatShownValue()}</output>
     </div>`;
   }
 
