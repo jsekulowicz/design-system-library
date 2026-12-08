@@ -1,5 +1,11 @@
 # @jsekulowicz/ds-components
 
+## 0.94.0
+
+### Minor Changes
+
+- b937b43: A `ds-segmented-control` option takes `labelHidden`. With an `icon`, the option then shows only the icon, and its `label` becomes the segment's accessible name, so screen readers still read it. The control also takes `icon-size` (default `lg`), so icons standing alone can be drawn bigger.
+
 ## 0.93.0
 
 ### Minor Changes
