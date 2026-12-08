@@ -4,6 +4,9 @@ import '@jsekulowicz/ds-components/segmented-control/define';
 import '@jsekulowicz/ds-components/icon/speaker-x-mark';
 import '@jsekulowicz/ds-components/icon/speaker-wave';
 import '@jsekulowicz/ds-components/icon/sparkles';
+import '@jsekulowicz/ds-components/icon/bars-3-bottom-left';
+import '@jsekulowicz/ds-components/icon/bars-3';
+import '@jsekulowicz/ds-components/icon/bars-3-bottom-right';
 
 const meta: Meta = {
   title: 'Forms/SegmentedControl',
@@ -64,5 +67,23 @@ export const WithIcons: Story = {
 export const Disabled: Story = {
   render: () => html`
     <ds-segmented-control label="Audio guidance" value="brief" .options=${ICON_OPTIONS} disabled></ds-segmented-control>
+  `,
+};
+
+const ALIGNMENT_OPTIONS = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'left', label: 'Left', icon: 'bars-3-bottom-left', labelHidden: true },
+  { value: 'center', label: 'Center', icon: 'bars-3', labelHidden: true },
+  { value: 'right', label: 'Right', icon: 'bars-3-bottom-right', labelHidden: true },
+];
+
+export const IconOnlyOptions: Story = {
+  render: () => html`
+    <ds-segmented-control
+      label="Text alignment"
+      value="left"
+      icon-size="2xl"
+      .options=${ALIGNMENT_OPTIONS}
+    ></ds-segmented-control>
   `,
 };

@@ -9,6 +9,7 @@ const stories = [
   'navigation-menu--with-header-footer',
   'data-display-divider--inline-with-text',
   'forms-segmentedcontrol--with-icons',
+  'forms-segmentedcontrol--icon-only-options',
   'overlays-tooltip--viewport-constraint',
   'overlays-tooltip--inline-in-text',
   'forms-textfield--playground',

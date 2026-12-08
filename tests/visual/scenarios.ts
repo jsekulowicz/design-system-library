@@ -47,6 +47,7 @@ export const visualScenarios: VisualScenario[] = [
   buildStaticStory('menu-header-footer', 'navigation-menu--with-header-footer'),
   buildStaticStory('toast-tones', 'feedback-toast--tones'),
   buildStaticStory('segmented-control-icons', 'forms-segmentedcontrol--with-icons'),
+  buildStaticStory('segmented-control-icon-only', 'forms-segmentedcontrol--icon-only-options'),
   buildResponsiveStory('tooltip-viewport-constraint', 'overlays-tooltip--viewport-constraint'),
   {
     name: 'searchable-select-multiple-selected',

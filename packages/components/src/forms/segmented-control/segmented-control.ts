@@ -1,18 +1,31 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { property } from 'lit/decorators.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderFieldLabel, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { resolveRovingTarget } from '../../shared/roving-focus.js';
 import { segmentedControlStyles } from './segmented-control.styles.js';
 import type { ValueChangeDetail } from '../../events.js';
+import type { IconSize } from '../../data-display/icon/icon.js';
 
-export interface SegmentedControlOption {
+interface SegmentedControlOptionBase {
   value: string;
   label: string;
-  /** Optional leading icon glyph name (the glyph must be imported by the host). */
-  icon?: string;
   disabled?: boolean;
 }
+
+interface LabeledOption extends SegmentedControlOptionBase {
+  /** Optional leading icon glyph name (the glyph must be imported by the host). */
+  icon?: string;
+  labelHidden?: false;
+}
+
+interface IconOnlyOption extends SegmentedControlOptionBase {
+  icon: string;
+  labelHidden: true;
+}
+
+export type SegmentedControlOption = LabeledOption | IconOnlyOption;
 
 /**
  * @tag ds-segmented-control
@@ -38,6 +51,7 @@ export class DsSegmentedControl extends DsElement {
   @property({ type: Array }) options: SegmentedControlOption[] = [];
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) small = false;
+  @property({ attribute: 'icon-size' }) iconSize: IconSize = 'lg';
   @property({ type: Boolean, attribute: 'message-space', reflect: true }) messageSpace = false;
 
   override connectedCallback(): void {
@@ -92,6 +106,7 @@ export class DsSegmentedControl extends DsElement {
 
   #renderSegment(option: SegmentedControlOption, index: number): TemplateResult {
     const selected = option.value === this.value;
+    const iconOnly = option.labelHidden === true && option.icon !== undefined;
     return html`
       <ds-button
         class="segment"
@@ -99,14 +114,15 @@ export class DsSegmentedControl extends DsElement {
         size=${this.small ? 'sm' : 'md'}
         variant=${selected ? 'primary' : 'ghost'}
         full-width
+        label=${ifDefined(iconOnly ? option.label : undefined)}
         .roleAttr=${'radio'}
         .ariaCheckedAttr=${selected ? 'true' : 'false'}
         .tabIndexAttr=${index === this.#tabStopIndex ? 0 : -1}
         ?disabled=${this.disabled || option.disabled}
         @ds-click=${() => this.#select(option)}
       >
-        ${option.icon ? html`<ds-icon slot="leading" name=${option.icon} size="lg"></ds-icon>` : nothing}
-        ${option.label}
+        ${option.icon ? html`<ds-icon slot="leading" name=${option.icon} size=${this.iconSize}></ds-icon>` : nothing}
+        ${iconOnly ? nothing : option.label}
       </ds-button>
     `;
   }

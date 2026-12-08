@@ -36,10 +36,12 @@ A visible field `label` (with an optional `description`) above a shadow-DOM `rad
         <li>Keep the list short and easy to read - 2-5 options is ideal.</li>
         <li>Pre-select a sensible default so users aren't forced into an arbitrary choice.</li>
         <li>Use short, parallel option labels; add an <code>icon</code> only when it aids recognition.</li>
+        <li>When the labels do not fit in a narrow space, set <code>labelHidden</code> on options whose icon says enough, and keep a visible label on any option without one (such as "Auto" or "Any"). Raise <code>icon-size</code> (for example to <code>2xl</code>) so icons standing alone are easy to read.</li>
       </ul>
       <h3>Don't</h3>
       <ul>
         <li>Don't use for long option lists - prefer <code>ds-select</code>.</li>
+        <li>Don't hide labels on icons whose meaning people have to guess.</li>
         <li>Don't use for independent toggles - compose checkboxes in a <code>ds-checkbox-group</code>.</li>
         <li>Don't put destructive or irreversible actions on a segment; it's a value picker, not a button row.</li>
       </ul>
@@ -48,7 +50,8 @@ A visible field `label` (with an optional `description`) above a shadow-DOM `rad
         <li>Rendered as a <code>role="radiogroup"</code> whose <code>ds-button</code> segments expose <code>role="radio"</code> with <code>aria-checked</code> on the focusable element.</li>
         <li>Follows the radiogroup keyboard pattern: <code>Tab</code> moves focus in and out of the control as a single stop (landing on the selected segment), and <code>←/→/↑/↓</code> plus <code>Home/End</code> move between options - selection follows focus. Disabled options are skipped and movement wraps at the ends.</li>
         <li>The <code>label</code> renders as a visible field label and is also applied as the group's <code>aria-label</code>.</li>
-        <li>Icon-only meaning is avoided - each segment keeps a visible text label.</li>
+        <li>An option with <code>labelHidden</code> shows only its icon. Its <code>label</code> becomes the segment's accessible name, so screen readers still read it.</li>
+        <li>Hide labels only when the icons form a scale or set people already know, and when the result of the choice names it nearby (for example a badge on the content the control filters), so its meaning is clear once chosen.</li>
         <li>When an option provides an <code>icon</code>, import its glyph in the host (e.g. <code>@jsekulowicz/ds-components/icon/sparkles</code>).</li>
       </ul>
     </ds-tab-panel>
