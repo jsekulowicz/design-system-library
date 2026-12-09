@@ -174,8 +174,26 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       input.value = String(this.#thumbValues[index]);
       return;
     }
-    this.#moveThumb(index, Number(input.value), event.type === 'change' ? 'ds-change' : 'ds-input');
+    const released = event.type === 'change';
+    this.#moveThumb(index, Number(input.value), released ? 'ds-change' : 'ds-input');
+    if (released) {
+      void this.#putTheStartThumbFirst();
+    }
   };
+
+  async #putTheStartThumbFirst(): Promise<void> {
+    if (!this.range || findStartThumb(this.#thumbValues) === 0) {
+      return;
+    }
+    const focusedThumb = Array.from(this._inputs).findIndex((input) => input === this.shadowRoot?.activeElement);
+    this.#thumbValues = [...this.#thumbValues].reverse();
+    this.requestUpdate();
+    await this.updateComplete;
+    const stillFocused = focusedThumb !== -1 && this.shadowRoot?.activeElement === this._inputs[focusedThumb];
+    if (stillFocused) {
+      this._inputs[1 - focusedThumb]?.focus({ preventScroll: true });
+    }
+  }
 
   #blockThumbKeysWhileDisabled = (event: KeyboardEvent): void => {
     if (this.disabled && KEYS_THAT_MOVE_A_THUMB.has(event.key)) {

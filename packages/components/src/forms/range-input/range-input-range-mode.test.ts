@@ -99,6 +99,57 @@ describe('<ds-range-input range>', () => {
     expect(second?.getAttribute('aria-label')).toBe('Lowest');
   });
 
+  it('gives the lower value back to the first thumb once a thumb is released past the other, so Tab reaches the start first', async () => {
+    const el = await mount<DsRangeInput>(
+      '<ds-range-input range start="20" end="60" start-label="Lowest" end-label="Highest"></ds-range-input>',
+    );
+    const [first, second] = getThumbs(el);
+    first!.focus();
+
+    moveThumb(first!, 90, 'change');
+    await el.updateComplete;
+
+    expect([first?.value, second?.value]).toEqual(['60', '90']);
+    expect(first?.getAttribute('aria-label')).toBe('Lowest');
+    expect(el.shadowRoot!.activeElement).toBe(second);
+  });
+
+  it('keeps the focus on the thumb it was on when the thumbs swap places', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input range start="20" end="60"></ds-range-input>');
+    const [first, second] = getThumbs(el);
+    second!.focus();
+
+    moveThumb(first!, 90, 'change');
+    await el.updateComplete;
+
+    expect(el.shadowRoot!.activeElement).toBe(first);
+    expect(first?.value).toBe('60');
+  });
+
+  it('leaves the focus where the player moved it while the thumbs were swapping', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input range start="20" end="60"></ds-range-input>');
+    const outside = document.createElement('button');
+    document.body.append(outside);
+    const [first] = getThumbs(el);
+    first!.focus();
+
+    moveThumb(first!, 90, 'change');
+    outside.focus();
+    await el.updateComplete;
+
+    expect(document.activeElement).toBe(outside);
+  });
+
+  it('keeps both thumbs where they are while a thumb is still being dragged past the other', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input range start="20" end="60"></ds-range-input>');
+    const [first, second] = getThumbs(el);
+
+    moveThumb(first!, 90);
+    await el.updateComplete;
+
+    expect([first?.value, second?.value]).toEqual(['90', '60']);
+  });
+
   it('keeps the dragged thumb in place when the host sends the sorted ends back', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input range start="20" end="60"></ds-range-input>');
     const [first, second] = getThumbs(el);

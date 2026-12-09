@@ -17,7 +17,7 @@ A track, a filled part and one thumb, or two thumbs with `range`. Label, descrip
 
 With `range`, the field takes `start` and `end` instead of `value`. They start at `min` and `max` when left out. `ds-input` and `ds-change` send `{ start, end }` instead of `{ value }`, and the form value is both ends joined by a comma, for example `20,80`. A form reset puts the thumbs back on the `start` and `end` attributes.
 
-The thumbs may pass each other. The lower value is always `start` and the higher one is always `end`, so two thumbs resting on the same value can still be pulled apart in either direction. Update `start` and `end` from the event detail: the field keeps the dragged thumb in place when the sorted ends come back.
+The thumbs may pass each other. The lower value is always `start` and the higher one is always `end`, so two thumbs resting on the same value can still be pulled apart in either direction. Update `start` and `end` from the event detail: the field keeps the dragged thumb in place when the sorted ends come back. Once a thumb is released past the other one, the two thumbs swap values and the focus moves with the released value, so Tab always reaches the lower thumb first.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
