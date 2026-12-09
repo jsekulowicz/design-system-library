@@ -28,3 +28,20 @@ describe('the select listbox styles', () => {
     expect(popover).toContain('position-try-fallbacks: flip-block');
   });
 });
+
+describe('the colored tile styles', () => {
+  it('draw the border in the tile color and tint the background with it', () => {
+    const tile = getDeclarationsOf(selectCommonStyles, '.tile-colored');
+    expect(tile).toContain('border-color: var(--ds-select-tile-color)');
+    expect(tile).toContain('background: color-mix(in oklab, var(--ds-select-tile-color) 14%, var(--ds-color-bg))');
+  });
+
+  it('give the remove button the tile text color, so the whole tile reads as one color', () => {
+    expect(getDeclarationsOf(selectCommonStyles, '.tile-colored .tile-remove')).toContain('color: inherit');
+  });
+
+  it('come before the focused tile styles, so a focused colored tile still shows the accent border', () => {
+    const css = selectCommonStyles.cssText;
+    expect(css.indexOf('.tile-colored {')).toBeLessThan(css.indexOf('.tile-focused {'));
+  });
+});

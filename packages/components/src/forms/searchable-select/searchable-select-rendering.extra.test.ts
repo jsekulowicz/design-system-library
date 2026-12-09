@@ -71,6 +71,44 @@ describe('<ds-searchable-select> label, size and icons', () => {
     expect(icon!.getAttribute('name')).toBe('paint-brush');
   });
 
+  it('keeps a tile colored after a search drops its option from the list', async () => {
+    const el = await mountSearchable({
+      options: [{ value: 'red', label: 'Red', tileColor: 'rgb(200, 0, 0)' }],
+      multiple: true,
+      values: ['red'],
+    });
+
+    el.options = [];
+    await el.updateComplete;
+
+    const tile = el.shadowRoot!.querySelector<HTMLElement>('.tile[data-value="red"]')!;
+    expect(tile.style.getPropertyValue('--ds-select-tile-color')).toBe('rgb(200, 0, 0)');
+  });
+
+  it('drops the color of a tile whose option comes back without a tileColor', async () => {
+    const el = await mountSearchable({
+      options: [{ value: 'red', label: 'Red', tileColor: 'rgb(200, 0, 0)' }],
+      multiple: true,
+      values: ['red'],
+    });
+
+    el.options = [{ value: 'red', label: 'Red' }];
+    await el.updateComplete;
+
+    const tile = el.shadowRoot!.querySelector<HTMLElement>('.tile[data-value="red"]')!;
+    expect(tile.classList.contains('tile-colored')).toBe(false);
+    expect(tile.style.getPropertyValue('--ds-select-tile-color')).toBe('');
+  });
+
+  it('drops the icon of a selected option that comes back without one', async () => {
+    const el = await mountSearchable({ options: ICON_OPTIONS, value: 'design' });
+
+    el.options = ICON_OPTIONS.map(({ icon: _icon, ...option }) => option);
+    await el.updateComplete;
+
+    expect(el.shadowRoot!.querySelector('.leading ds-icon')).toBeNull();
+  });
+
   it('shows the selected option icon as a leading adornment when closed', async () => {
     const el = await mountSearchable({ options: ICON_OPTIONS, value: 'design' });
     const adornment = el.shadowRoot!.querySelector('.leading ds-icon');

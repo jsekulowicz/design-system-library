@@ -137,6 +137,11 @@ export const selectCommonStyles = css`
     font-size: var(--ds-font-size-body-md);
     white-space: nowrap;
   }
+  .tile-colored {
+    background: color-mix(in oklab, var(--ds-select-tile-color) 14%, var(--ds-color-bg));
+    border-color: var(--ds-select-tile-color);
+    color: color-mix(in oklab, var(--ds-select-tile-color) 68%, var(--ds-color-fg));
+  }
   .tile-focused {
     border-color: var(--ds-color-accent);
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
@@ -181,6 +186,12 @@ export const selectCommonStyles = css`
   .tile-remove:hover {
     color: var(--ds-color-fg);
     background: var(--ds-color-border);
+  }
+  .tile-colored .tile-remove {
+    color: inherit;
+  }
+  .tile-colored .tile-remove:hover {
+    background: color-mix(in oklab, var(--ds-select-tile-color) 28%, transparent);
   }
   .leading {
     display: inline-flex;

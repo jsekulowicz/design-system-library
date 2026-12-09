@@ -97,6 +97,21 @@ describe('<ds-select> label, size and icons', () => {
     expect(slot.hasAttribute('hidden')).toBe(true);
   });
 
+  it('colors a multiple-select tile with its option tileColor and leaves the other tiles plain', async () => {
+    const options = [
+      { value: 'red', label: 'Red', tileColor: 'rgb(200, 0, 0)' },
+      { value: 'plain', label: 'Plain' },
+    ];
+    const el = await mountSelect({ options, multiple: true, values: ['red', 'plain'] });
+    const colored = el.shadowRoot!.querySelector<HTMLElement>('.tile[data-value="red"]')!;
+    const plain = el.shadowRoot!.querySelector<HTMLElement>('.tile[data-value="plain"]')!;
+
+    expect(colored.classList.contains('tile-colored')).toBe(true);
+    expect(colored.style.getPropertyValue('--ds-select-tile-color')).toBe('rgb(200, 0, 0)');
+    expect(plain.classList.contains('tile-colored')).toBe(false);
+    expect(plain.style.getPropertyValue('--ds-select-tile-color')).toBe('');
+  });
+
   it('renders option icons and a ds-icon x-mark remove button on multiple-select tiles', async () => {
     const el = await mountSelect({ options: ICON_OPTIONS, multiple: true, values: ['design'] });
     const tile = el.shadowRoot!.querySelector('.tile[data-value="design"]')!;

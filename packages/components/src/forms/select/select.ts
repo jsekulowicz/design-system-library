@@ -27,6 +27,8 @@ export interface SelectOption {
   disabled?: boolean;
   icon?: { name: string; color?: string };
   disabledReason?: string;
+  /** A CSS color for the option's tile in a `multiple` select: the border, the text and the remove button take it, and the background takes a light tint of it. */
+  tileColor?: string;
 }
 
 /**
@@ -271,6 +273,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
       maxLines: this.maxLines,
       labelFor: (value) => this.options.find((option) => option.value === value)?.label ?? value,
       iconFor: (value) => this.options.find((option) => option.value === value)?.icon,
+      tileColorFor: (value) => this.options.find((option) => option.value === value)?.tileColor,
       onRemove: this.#dropdown.removeTile,
     });
 

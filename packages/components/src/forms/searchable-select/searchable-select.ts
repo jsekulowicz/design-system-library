@@ -23,6 +23,14 @@ import { highlightMatch } from './highlight-match.js';
 import type { SelectOption, SelectSize } from '../select/select.js';
 import type { OverflowClickDetail, SearchDetail, SelectionChangeDetail } from '../../events.js';
 
+function rememberOrForget<TValue>(memory: Map<string, TValue>, key: string, value: TValue | undefined): void {
+  if (value === undefined) {
+    memory.delete(key);
+    return;
+  }
+  memory.set(key, value);
+}
+
 /**
  * @tag ds-searchable-select
  * @summary Combobox with a text search input. Emits ds-search so the consumer can filter options.
@@ -87,6 +95,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
 
   private _labelMap = new Map<string, string>();
   private _iconMap = new Map<string, SelectOption['icon']>();
+  private _tileColorMap = new Map<string, string>();
 
   @query('.listbox') private _listboxEl?: HTMLElement;
   @query('.tiles') private _tilesEl?: HTMLElement;
@@ -150,9 +159,8 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
     if (changed.has('options')) {
       for (const option of this.options) {
         this._labelMap.set(option.value, option.label);
-        if (option.icon) {
-          this._iconMap.set(option.value, option.icon);
-        }
+        rememberOrForget(this._iconMap, option.value, option.icon);
+        rememberOrForget(this._tileColorMap, option.value, option.tileColor);
       }
     }
   }
@@ -346,6 +354,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
       maxLines: this.maxLines,
       labelFor: (value) => this._labelMap.get(value) ?? value,
       iconFor: (value) => this._iconMap.get(value),
+      tileColorFor: (value) => this._tileColorMap.get(value),
       onRemove: this.#dropdown.removeTile,
     });
 

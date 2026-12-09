@@ -1,5 +1,6 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { styleMap } from 'lit/directives/style-map.js';
 import type { IconSize } from '../../data-display/icon/icon.js';
 import { TILE_GAP, TILE_HEIGHT } from './select.common-styles.js';
 import '../../data-display/icon/icons/x-mark.js';
@@ -47,6 +48,7 @@ interface TileListTemplateOptions {
   maxLines?: number;
   labelFor: (value: string) => string;
   iconFor?: (value: string) => OptionIcon | undefined;
+  tileColorFor?: (value: string) => string | undefined;
   onRemove: (value: string) => void;
   removeLabel: string;
 }
@@ -55,6 +57,7 @@ interface TileTemplateOptions {
   value: string;
   label: string;
   icon?: OptionIcon;
+  tileColor?: string;
   isFocused: boolean;
   onRemove: (value: string) => void;
   removeLabel: string;
@@ -100,7 +103,11 @@ export function queueTaskOnce(options: QueueTaskOptions): void {
 }
 
 function renderTile(options: TileTemplateOptions): TemplateResult {
-  return html` <span class="tile${options.isFocused ? ' tile-focused' : ''}" data-value=${options.value}>
+  return html` <span
+    class="tile${options.isFocused ? ' tile-focused' : ''}${options.tileColor ? ' tile-colored' : ''}"
+    style=${styleMap(options.tileColor ? { '--ds-select-tile-color': options.tileColor } : {})}
+    data-value=${options.value}
+  >
     ${renderOptionIcon(options.icon, { size: 'md' })}
     <span class="tile-label"><slot name="tile:${options.value}">${options.label}</slot></span>
     <button
@@ -171,6 +178,7 @@ export function renderSelectedTiles(options: TileListTemplateOptions): TemplateR
         value,
         label: options.labelFor(value),
         icon: options.iconFor?.(value),
+        tileColor: options.tileColorFor?.(value),
         isFocused: options.focusedTileIndex === index,
         onRemove: options.onRemove,
         removeLabel: options.removeLabel,
