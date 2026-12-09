@@ -105,6 +105,7 @@ export function queueTaskOnce(options: QueueTaskOptions): void {
 function renderTile(options: TileTemplateOptions): TemplateResult {
   return html` <span
     class="tile${options.isFocused ? ' tile-focused' : ''}${options.tileColor ? ' tile-colored' : ''}"
+    part="tile"
     style=${styleMap(options.tileColor ? { '--ds-select-tile-color': options.tileColor } : {})}
     data-value=${options.value}
   >

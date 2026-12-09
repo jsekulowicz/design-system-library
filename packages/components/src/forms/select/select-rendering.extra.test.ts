@@ -112,6 +112,12 @@ describe('<ds-select> label, size and icons', () => {
     expect(plain.style.getPropertyValue('--ds-select-tile-color')).toBe('');
   });
 
+  it('exposes each tile as the tile part, so a page can make the tiles match its own option look', async () => {
+    const el = await mountSelect({ options: [{ value: 'one', label: 'One' }], multiple: true, values: ['one'] });
+
+    expect(el.shadowRoot!.querySelector('.tile[data-value="one"]')!.getAttribute('part')).toBe('tile');
+  });
+
   it('renders option icons and a ds-icon x-mark remove button on multiple-select tiles', async () => {
     const el = await mountSelect({ options: ICON_OPTIONS, multiple: true, values: ['design'] });
     const tile = el.shadowRoot!.querySelector('.tile[data-value="design"]')!;

@@ -46,6 +46,7 @@ function rememberOrForget<TValue>(memory: Map<string, TValue>, key: string, valu
  * @csspart listbox - The dropdown listbox container.
  * @csspart hint - The optional note shown above the options inside the listbox.
  * @csspart option - Each individual option item.
+ * @csspart tile - Each selected option's tile when `multiple`, to match tiles whose slotted content brings its own look.
  * @cssprop [--ds-select-tile-height=28px] - Height of each selected tile when `multiple`, for tiles whose slotted content is taller than text. The trigger, the `max-lines` cap and the overflow count all follow it.
  * @csspart spinner - The loading spinner SVG shown in place of the chevron.
  * @slot leading - A leading adornment for the trigger.

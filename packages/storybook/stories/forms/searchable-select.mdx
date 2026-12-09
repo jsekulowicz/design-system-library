@@ -34,6 +34,7 @@ Extends `ds-select` with a search input above the listbox. The parent owns filte
       <ul>
         <li>Give an option a <code>tileColor</code> when each selected value has a color of its own, such as a category color. Its tile then draws the border, the text and the remove button in that color on a light tint of it.</li>
         <li>Raise <code>--ds-select-tile-height</code> when slotted tile content, such as an icon with an outlined label, is taller than text, rather than squeezing the content into the tile.</li>
+        <li>Style the <code>tile</code> part when your options render with their own look, such as a badge, so a selected tile matches its option: give the tile the option's padding and let the slotted content bring the rest.</li>
         <li>Use for long option lists (20+) where typing is faster than scrolling.</li>
         <li>Debounce async queries on the parent - the component emits every keystroke.</li>
         <li>Use <code>loading</code> while options are being fetched to signal progress and block accidental opens.</li>

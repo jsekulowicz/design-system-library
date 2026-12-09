@@ -38,13 +38,15 @@ export const selectCommonStyles = css`
   .trigger-multiple {
     --ds-select-trigger-block-padding: max(
       1px,
-      calc((var(--ds-select-size) - (var(--ds-select-tile-height) + 2px)) / 2)
+      calc((var(--ds-select-size) - (var(--ds-select-tile-height) + 2px)) / 2),
+      calc(min(1, var(--ds-select-min-lines) - 1) * var(--ds-space-2))
     );
     --ds-select-caret-size: 1.25rem;
     --ds-select-search-width: 10rem;
     --ds-select-leading-size: 1.25rem;
     --ds-select-min-lines: 1;
     --ds-select-min-lines-gaps: calc((var(--ds-select-min-lines) - 1) * ${TILE_GAP}px);
+    --ds-select-controls-space: calc(var(--ds-select-caret-size) + var(--ds-space-2));
     position: relative;
     height: auto;
     min-height: max(
@@ -55,7 +57,7 @@ export const selectCommonStyles = css`
       )
     );
     padding: var(--ds-select-trigger-block-padding) var(--ds-space-3);
-    padding-inline-end: calc(var(--ds-space-3) + var(--ds-select-caret-size) + var(--ds-space-2));
+    padding-inline-end: calc(var(--ds-space-3) + var(--ds-select-controls-space));
     flex-wrap: wrap;
     align-content: flex-start;
     align-items: center;
@@ -72,6 +74,7 @@ export const selectCommonStyles = css`
       (var(--ds-select-min-lines) - 1) * ${TILE_GAP}px + min(1, var(--ds-select-min-lines) - 1) *
         (var(--ds-space-2) - ${TILE_GAP}px)
     );
+    padding-inline-end: var(--ds-space-3);
     flex-wrap: wrap-reverse;
     align-content: flex-end;
   }
@@ -95,9 +98,8 @@ export const selectCommonStyles = css`
     inset-inline-end: var(--ds-space-3);
   }
   .trigger-multiple:has(.clear-btn) {
-    padding-inline-end: calc(
-      var(--ds-space-3) + var(--ds-select-caret-size) + var(--ds-space-2) + var(--ds-select-clear-size) +
-        var(--ds-space-2)
+    --ds-select-controls-space: calc(
+      var(--ds-select-caret-size) + var(--ds-space-2) + var(--ds-select-clear-size) + var(--ds-space-2)
     );
   }
   .trigger-multiple .clear-btn {
@@ -116,6 +118,7 @@ export const selectCommonStyles = css`
   }
   .trigger-multiple .search-input {
     min-height: var(--ds-select-tile-height);
+    margin-inline-end: var(--ds-select-controls-space);
   }
   .trigger-multiple .trigger-label {
     line-height: var(--ds-select-tile-height);
