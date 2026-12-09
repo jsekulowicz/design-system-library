@@ -58,6 +58,12 @@ export const anchoredPopoverStyles = css`
     max-width: inherit;
     max-height: inherit;
   }
+  :host([placement$='-start']) .panel[popover]:popover-open {
+    margin-inline-end: var(--ds-space-2);
+  }
+  :host([placement$='-end']) .panel[popover]:popover-open {
+    margin-inline-start: var(--ds-space-2);
+  }
   :host([placement='bottom-start']) .panel[popover]:popover-open {
     position-area: bottom span-right;
     justify-self: start;

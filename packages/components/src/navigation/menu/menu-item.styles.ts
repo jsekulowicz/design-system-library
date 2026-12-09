@@ -29,9 +29,10 @@ export const menuItemStyles = css`
     min-height: 36px;
     box-sizing: border-box;
   }
+  .content {
+    min-width: 0;
+  }
   .primary {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: break-word;
   }
 `;
