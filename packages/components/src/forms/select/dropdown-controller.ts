@@ -1,6 +1,7 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { clampTileFocusIndex, countOverflowTiles, getVisibleTileCount, queueTaskOnce } from './select.shared.js';
 import type { SelectOption } from './select.js';
+import { isOutsideOf, OutsidePressWatcher } from '../../shared/outside-press.js';
 
 export interface DropdownConfig {
   getOptions: () => SelectOption[];
@@ -33,7 +34,7 @@ export class DropdownController implements ReactiveController {
   #hasLeading = false;
   #scrollEndArmed = true;
 
-  #docClickHandler?: (event: MouseEvent) => void;
+  readonly #outsidePress: OutsidePressWatcher;
   #focusOutHandler?: () => void;
   #overflowCheckQueued = false;
   #focusRevealPending = false;
@@ -42,6 +43,7 @@ export class DropdownController implements ReactiveController {
   constructor(host: DropdownHost, config: DropdownConfig) {
     this.#host = host;
     this.#config = config;
+    this.#outsidePress = new OutsidePressWatcher(isOutsideOf(host), () => this.close());
     host.addController(this);
   }
 
@@ -102,12 +104,7 @@ export class DropdownController implements ReactiveController {
       ? options.findIndex((option) => this.#config.getValues().includes(option.value))
       : options.findIndex((option) => option.value === this.#config.getCurrentValue());
     this.#focusedIndex = idx >= 0 ? idx : 0;
-    this.#docClickHandler = (event: MouseEvent) => {
-      if (!event.composedPath().includes(this.#host)) {
-        this.close();
-      }
-    };
-    document.addEventListener('click', this.#docClickHandler);
+    this.#outsidePress.watch();
     this.#focusOutHandler = () => {
       queueMicrotask(() => {
         if (!this.#open) {
@@ -128,10 +125,7 @@ export class DropdownController implements ReactiveController {
     this.#open = false;
     this.#focusedIndex = -1;
     this.#config.onClose?.();
-    if (this.#docClickHandler) {
-      document.removeEventListener('click', this.#docClickHandler);
-      this.#docClickHandler = undefined;
-    }
+    this.#outsidePress.unwatch();
     if (this.#focusOutHandler) {
       this.#host.removeEventListener('focusout', this.#focusOutHandler);
       this.#focusOutHandler = undefined;

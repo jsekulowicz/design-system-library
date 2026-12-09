@@ -1,3 +1,5 @@
+import { isOutsideOf, OutsidePressWatcher } from '../../shared/outside-press.js';
+
 interface ColorPickerPopoverHost extends HTMLElement {
   disabled: boolean;
   requestUpdate(): void;
@@ -11,11 +13,14 @@ interface ColorPickerPopoverDelegate {
 
 export class ColorPickerPopover {
   open = false;
+  readonly #outsidePress: OutsidePressWatcher;
 
   constructor(
     private readonly host: ColorPickerPopoverHost,
     private readonly delegate: ColorPickerPopoverDelegate,
-  ) {}
+  ) {
+    this.#outsidePress = new OutsidePressWatcher(isOutsideOf(host), () => this.close());
+  }
 
   disconnect(): void {
     this.close();
@@ -27,7 +32,7 @@ export class ColorPickerPopover {
     }
     this.open = true;
     this.delegate.onOpen();
-    document.addEventListener('click', this.#onDocumentClick);
+    this.#outsidePress.watch();
     this.host.requestUpdate();
   }
 
@@ -36,7 +41,7 @@ export class ColorPickerPopover {
       return;
     }
     this.open = false;
-    document.removeEventListener('click', this.#onDocumentClick);
+    this.#outsidePress.unwatch();
     this.host.requestUpdate();
     if (focusTrigger) {
       void this.host.updateComplete.then(() => this.delegate.focusTrigger());
@@ -65,12 +70,6 @@ export class ColorPickerPopover {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.close(true);
-    }
-  };
-
-  #onDocumentClick = (event: MouseEvent): void => {
-    if (!event.composedPath().includes(this.host)) {
-      this.close();
     }
   };
 }

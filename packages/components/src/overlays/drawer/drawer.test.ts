@@ -26,6 +26,12 @@ function getDialogEl(host: DsDrawer): HTMLDialogElement {
   return host.shadowRoot!.querySelector('dialog')!;
 }
 
+function pressBackdrop(dialog: HTMLDialogElement): void {
+  for (const type of ['pointerdown', 'pointerup', 'click']) {
+    dialog.dispatchEvent(new MouseEvent(type, { bubbles: true, composed: true }));
+  }
+}
+
 describe('<ds-drawer>', () => {
   it('renders title, default and footer slots inside ds-card', async () => {
     const el = await mount<DsDrawer>(TEMPLATE);
@@ -93,18 +99,37 @@ describe('<ds-drawer>', () => {
     expect(el.open).toBe(false);
   });
 
-  it('closes on backdrop click when dismissible', async () => {
+  it('closes when a press starts and ends on the backdrop and it is dismissible', async () => {
     const el = await mountWithProps<DsDrawer>(TEMPLATE, { open: true });
     const dialog = getDialogEl(el);
-    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+    pressBackdrop(dialog);
     await el.updateComplete;
     expect(el.open).toBe(false);
+  });
+
+  it('stays open when a press that started inside it ends on the backdrop, as when a slider thumb is dragged past its edge', async () => {
+    const el = await mountWithProps<DsDrawer>(TEMPLATE, { open: true });
+    const dialog = getDialogEl(el);
+    dialog.querySelector('ds-card')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, composed: true }));
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, detail: 1 }));
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+  });
+
+  it('stays open when a press that started on the backdrop ends inside it', async () => {
+    const el = await mountWithProps<DsDrawer>(TEMPLATE, { open: true });
+    const dialog = getDialogEl(el);
+    dialog.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, composed: true }));
+    dialog.querySelector('ds-card')!.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, composed: true }));
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, detail: 1 }));
+    await el.updateComplete;
+    expect(el.open).toBe(true);
   });
 
   it('ignores backdrop click when not dismissible', async () => {
     const el = await mountWithProps<DsDrawer>(TEMPLATE, { open: true, dismissible: false });
     const dialog = getDialogEl(el);
-    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+    pressBackdrop(dialog);
     await el.updateComplete;
     expect(el.open).toBe(true);
   });

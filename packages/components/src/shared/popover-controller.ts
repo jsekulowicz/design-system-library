@@ -1,3 +1,5 @@
+import { isOutsideOf, OutsidePressWatcher } from './outside-press.js';
+
 interface PopoverHost extends HTMLElement {
   disabled: boolean;
   requestUpdate(): void;
@@ -12,15 +14,18 @@ interface PopoverDelegate {
 
 export class PopoverController {
   open = false;
+  readonly #outsidePress: OutsidePressWatcher;
 
   constructor(
     private readonly host: PopoverHost,
     private readonly delegate: PopoverDelegate,
-  ) {}
+  ) {
+    this.#outsidePress = new OutsidePressWatcher(isOutsideOf(host), () => this.hide());
+  }
 
   disconnect(): void {
     if (this.open) {
-      document.removeEventListener('click', this.#onDocumentClick);
+      this.#outsidePress.unwatch();
       this.open = false;
     }
   }
@@ -31,7 +36,7 @@ export class PopoverController {
     }
     this.open = true;
     this.delegate.onOpen();
-    document.addEventListener('click', this.#onDocumentClick);
+    this.#outsidePress.watch();
     this.host.requestUpdate();
     if (afterOpen) {
       void this.host.updateComplete.then(afterOpen);
@@ -43,7 +48,7 @@ export class PopoverController {
       return;
     }
     this.open = false;
-    document.removeEventListener('click', this.#onDocumentClick);
+    this.#outsidePress.unwatch();
     this.delegate.onClose();
     this.host.requestUpdate();
     if (focusTrigger) {
@@ -63,12 +68,6 @@ export class PopoverController {
     if (event.key === 'Escape' && this.open) {
       event.preventDefault();
       this.hide(true);
-    }
-  };
-
-  #onDocumentClick = (event: MouseEvent): void => {
-    if (!event.composedPath().includes(this.host)) {
-      this.hide();
     }
   };
 }

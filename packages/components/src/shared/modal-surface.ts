@@ -6,6 +6,7 @@ import type { CardElevation } from '../data-display/card/card.js';
 import { ScrollFadeController } from './scroll-fade-controller.js';
 import { SlotPresenceController } from './slot-presence.js';
 import { closeNestedDialogs } from './nested-dialogs.js';
+import { OutsidePressWatcher } from './outside-press.js';
 import type { DialogCloseDetail } from '../events.js';
 
 export interface ModalSurfaceHost extends ReactiveControllerHost, HTMLElement {
@@ -19,6 +20,10 @@ export interface ModalSurfaceHost extends ReactiveControllerHost, HTMLElement {
 export class ModalSurfaceController implements ReactiveController {
   readonly #host: ModalSurfaceHost;
   readonly #slots: SlotPresenceController;
+  readonly #backdropPress = new OutsidePressWatcher(
+    (event) => event.target === this.dialogEl,
+    () => this.#onBackdropPress(),
+  );
 
   constructor(host: ModalSurfaceHost) {
     this.#host = host;
@@ -70,14 +75,11 @@ export class ModalSurfaceController implements ReactiveController {
     }
   }
 
-  #onBackdropClick = (event: MouseEvent): void => {
-    if (!this.#host.dismissible) {
-      return;
-    }
-    if (event.target === this.dialogEl) {
+  #onBackdropPress(): void {
+    if (this.#host.dismissible) {
       this.close();
     }
-  };
+  }
 
   #onCancel = (event: Event): void => {
     if (!this.#host.dismissible) {
@@ -102,7 +104,9 @@ export class ModalSurfaceController implements ReactiveController {
       part="dialog"
       aria-labelledby=${ifDefined(this.#host.label ? undefined : titleId)}
       aria-label=${ifDefined(this.#host.label || undefined)}
-      @click=${this.#onBackdropClick}
+      @pointerdown=${this.#backdropPress.onPointerDown}
+      @pointerup=${this.#backdropPress.onPointerUp}
+      @click=${this.#backdropPress.onClick}
       @cancel=${this.#onCancel}
       @close=${this.#onNativeClose}
     >
