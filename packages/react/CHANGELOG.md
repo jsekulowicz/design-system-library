@@ -1,5 +1,18 @@
 # @jsekulowicz/ds-react
 
+## 0.95.0
+
+### Patch Changes
+
+- Updated dependencies [baeb2fb]
+- Updated dependencies [e2ccf15]
+- Updated dependencies [e2ccf15]
+- Updated dependencies [8444b77]
+- Updated dependencies [a3e583b]
+- Updated dependencies [a3e583b]
+- Updated dependencies [423ed17]
+  - @jsekulowicz/ds-components@0.95.0
+
 ## 0.94.0
 
 ### Patch Changes

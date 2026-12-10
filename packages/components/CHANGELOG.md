@@ -1,5 +1,22 @@
 # @jsekulowicz/ds-components
 
+## 0.95.0
+
+### Minor Changes
+
+- a3e583b: `ds-select` and `ds-searchable-select` options take `tileColor`, a CSS color. In a `multiple` select the option's tile then draws its border, text and remove button in that color, on a light tint of it.
+- 423ed17: `ds-select` and `ds-searchable-select` expose each selected tile as the `tile` part, so a page can make its tiles match options that render with their own look.
+
+  In a `multiple` `ds-searchable-select`, the space for the clear button and the chevron is now kept only on the search line, so the tiles under it use the full width of the field. A `multiple` select with `min-lines` of 2 or more now pads the top and bottom of its field by 8px (`--ds-space-2`).
+
+### Patch Changes
+
+- baeb2fb: `ds-dialog`, `ds-drawer`, the `ds-select` and `ds-searchable-select` lists, `ds-menu-button`, `ds-popover-button` and the `ds-color-picker` popover close on a press outside only when the press both starts and ends outside. Dragging a slider thumb or selecting text past their edge no longer closes them. A keyboard click outside still closes them.
+- e2ccf15: A long `ds-menu-item` now wraps onto more lines when the menu has no room for it, instead of being cut off with an ellipsis.
+- e2ccf15: An open `ds-menu-button` or `ds-popover-button` panel keeps 8px from the screen edge on the side it opens toward, instead of running up to the edge on a narrow screen.
+- 8444b77: `ds-range-input` with `range`: once a thumb is released past the other one, the two thumbs swap values and the focus moves with the released value, so Tab always reaches the lower thumb first.
+- a3e583b: `ds-searchable-select` stops showing an icon for a selected value once its option comes back without one.
+
 ## 0.94.0
 
 ### Minor Changes
