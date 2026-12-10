@@ -1,25 +1,12 @@
 import { html, nothing, LitElement, type TemplateResult, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { property, queryAll } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { DsElement, hasValidityInputChanged, FormControlMixin } from '@jsekulowicz/ds-core';
-import {
-  clickBelongsToTheControl,
-  formFieldStyles,
-  renderFieldLabel,
-  renderHighestPriorityMessageRow,
-} from '../../shared/form-field.js';
+import { formFieldStyles, renderFieldLabel, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { rangeInputStyles } from './range-input.styles.js';
-import {
-  findNearestThumb,
-  findStartThumb,
-  listTicks,
-  snapToStep,
-  toEnds,
-  toFraction,
-  toValueAtFraction,
-  type RangeEndsDetail,
-} from './range-scale.js';
+import { listTicks, snapToStep, toFraction, type RangeEndsDetail } from './range-scale.js';
+import { RangeThumbs, type ThumbEventName } from './range-thumbs.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 export type { RangeEndsDetail } from './range-scale.js';
@@ -27,17 +14,6 @@ export type { RangeEndsDetail } from './range-scale.js';
 export type RangeInputSize = 'sm' | 'md' | 'lg';
 
 export type RangeInputChangeDetail = ValueChangeDetail<number> | RangeEndsDetail;
-
-const KEYS_THAT_MOVE_A_THUMB = new Set([
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowUp',
-  'ArrowDown',
-  'Home',
-  'End',
-  'PageUp',
-  'PageDown',
-]);
 
 const NUMERIC_PROPERTIES = ['min', 'max', 'step', 'start', 'end'] as const;
 
@@ -87,17 +63,13 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   @property({ type: Boolean, attribute: 'message-space', reflect: true }) messageSpace = false;
   @property({ attribute: false }) formatValue: (value: number) => string = String;
 
-  @queryAll('input') private _inputs!: NodeListOf<HTMLInputElement>;
+  @query('input') private _firstInput?: HTMLInputElement;
 
-  #thumbValues: number[] = [0];
+  readonly #thumbs = new RangeThumbs(this, (eventName) => this.#commitThumbs(eventName));
 
   get valueAsNumber(): number {
     const parsed = typeof this.value === 'string' ? Number(this.value) : NaN;
     return snapToStep(this, Number.isFinite(parsed) ? parsed : this.min);
-  }
-
-  #readEnds(): RangeEndsDetail {
-    return toEnds(this, this.#thumbValues, this.range);
   }
 
   #parseNumbersSetAsText(changed: PropertyValues): void {
@@ -123,7 +95,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       this.value = this.getAttribute('value') ?? String(this.min);
     }
     if (['range', 'value', 'min', 'max', 'step'].some((name) => changed.has(name))) {
-      this.#thumbValues = [this.valueAsNumber];
+      this.#thumbs.placeOnValue(this.valueAsNumber);
     }
   }
 
@@ -146,99 +118,28 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   #placeThumbsOnTheEnds(): void {
     const first = snapToStep(this, this.start ?? this.min);
     const second = snapToStep(this, this.end ?? this.max);
-    const { start, end } = this.#readEnds();
-    if (this.#thumbValues.length !== 2 || Math.min(first, second) !== start || Math.max(first, second) !== end) {
-      this.#thumbValues = [first, second];
-    }
+    this.#thumbs.placeOnEnds(first, second);
     this.value = `${Math.min(first, second)},${Math.max(first, second)}`;
   }
 
-  #moveThumb(index: number, next: number, eventName: 'ds-input' | 'ds-change'): void {
-    this.#thumbValues[index] = next;
-    this.requestUpdate();
+  #commitThumbs(eventName: ThumbEventName): void {
+    const ends = this.#thumbs.getEnds();
     if (!this.range) {
-      this.value = String(next);
-      this.emit<RangeInputChangeDetail>(eventName, { detail: { value: next } });
+      this.value = String(ends.end);
+      this.emit<RangeInputChangeDetail>(eventName, { detail: { value: ends.end } });
       return;
     }
-    const ends = this.#readEnds();
     this.start = ends.start;
     this.end = ends.end;
     this.emit<RangeInputChangeDetail>(eventName, { detail: ends });
   }
 
-  #onThumbEvent = (event: Event): void => {
-    const input = event.target as HTMLInputElement;
-    const index = Number(input.dataset['thumb']);
-    if (this.disabled) {
-      input.value = String(this.#thumbValues[index]);
-      return;
-    }
-    const released = event.type === 'change';
-    this.#moveThumb(index, Number(input.value), released ? 'ds-change' : 'ds-input');
-    if (released) {
-      void this.#putTheStartThumbFirst();
-    }
-  };
-
-  async #putTheStartThumbFirst(): Promise<void> {
-    if (!this.range || findStartThumb(this.#thumbValues) === 0) {
-      return;
-    }
-    const focusedThumb = Array.from(this._inputs).findIndex((input) => input === this.shadowRoot?.activeElement);
-    this.#thumbValues = [...this.#thumbValues].reverse();
-    this.requestUpdate();
-    await this.updateComplete;
-    const stillFocused = focusedThumb !== -1 && this.shadowRoot?.activeElement === this._inputs[focusedThumb];
-    if (stillFocused) {
-      this._inputs[1 - focusedThumb]?.focus({ preventScroll: true });
-    }
-  }
-
-  #blockThumbKeysWhileDisabled = (event: KeyboardEvent): void => {
-    if (this.disabled && KEYS_THAT_MOVE_A_THUMB.has(event.key)) {
-      event.preventDefault();
-    }
-  };
-
-  #onTrackPress = (event: PointerEvent): void => {
-    if (this.disabled) {
-      event.preventDefault();
-      return;
-    }
-    if (event.target instanceof HTMLInputElement) {
-      return;
-    }
-    event.preventDefault();
-    const pressed = this.#findValueAt(event);
-    const index = findNearestThumb(this.#thumbValues, pressed);
-    this.#moveThumb(index, pressed, 'ds-change');
-    this._inputs[index]?.focus();
-  };
-
-  #findValueAt(event: PointerEvent): number {
-    const wrap = event.currentTarget as HTMLElement;
-    const box = wrap.getBoundingClientRect();
-    const thumbSize = this._inputs[0]?.offsetHeight ?? 0;
-    const travel = Math.max(1, box.width - thumbSize);
-    const fromStart = (event.clientX - box.left - thumbSize / 2) / travel;
-    const fraction = wrap.matches(':dir(rtl)') ? 1 - fromStart : fromStart;
-    return toValueAtFraction(this, fraction);
-  }
-
-  #focusTheThumbOnWrapClick = (event: Event): void => {
-    const thumbFocused = this.shadowRoot?.activeElement instanceof HTMLInputElement;
-    if (!this.disabled && !thumbFocused && clickBelongsToTheControl(event)) {
-      this.focus();
-    }
-  };
-
   override focus(options?: FocusOptions): void {
-    this._inputs[findStartThumb(this.#thumbValues)]?.focus(options);
+    this.#thumbs.focusStart(options);
   }
 
   override syncValidity(): void {
-    const input = this._inputs?.[0];
+    const input = this._firstInput;
     if (!input) {
       return;
     }
@@ -260,7 +161,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   override render(): TemplateResult {
-    const { start, end } = this.#readEnds();
+    const { start, end } = this.#thumbs.getEnds();
     return html`
       ${this.#renderHeader()}
       <div
@@ -268,8 +169,8 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
         part="wrap"
         role=${ifDefined(this.range ? 'group' : undefined)}
         aria-label=${ifDefined(this.range ? this.label || this.inputLabel || undefined : undefined)}
-        @pointerdown=${this.#onTrackPress}
-        @click=${this.#focusTheThumbOnWrapClick}
+        @pointerdown=${this.#thumbs.onTrackPress}
+        @click=${this.#thumbs.focusOnWrapClick}
       >
         <div class="track" part="track">
           <div
@@ -279,7 +180,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
           ></div>
           ${this.ticks ? this.#renderTicks() : nothing}
         </div>
-        ${this.#thumbValues.map((value, index) => this.#renderThumb(value, index))}
+        ${this.#thumbs.values.map((value, index) => this.#renderThumb(value, index))}
       </div>
       ${this.#renderCaptions()} ${renderHighestPriorityMessageRow(this)}
     `;
@@ -287,7 +188,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
 
   #renderHeader(): TemplateResult | typeof nothing {
     const label = this.label
-      ? renderFieldLabel(this.label, this.required, `thumb-${findStartThumb(this.#thumbValues)}`)
+      ? renderFieldLabel(this.label, this.required, `thumb-${this.#thumbs.startThumb}`)
       : nothing;
     if (!this.showValue) {
       return label;
@@ -299,7 +200,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   #formatShownValue(): string {
-    const { start, end } = this.#readEnds();
+    const { start, end } = this.#thumbs.getEnds();
     if (!this.range || start === end) {
       return this.formatValue(end);
     }
@@ -316,7 +217,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   #renderTicks(): TemplateResult[] {
-    const { start, end } = this.#readEnds();
+    const { start, end } = this.#thumbs.getEnds();
     return listTicks(this).map(
       (tick) =>
         html`<span
@@ -331,7 +232,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
     if (!this.range) {
       return this.label ? undefined : this.inputLabel || undefined;
     }
-    return index === findStartThumb(this.#thumbValues) ? this.startLabel : this.endLabel;
+    return index === this.#thumbs.startThumb ? this.startLabel : this.endLabel;
   }
 
   #renderThumb(value: number, index: number): TemplateResult {
@@ -350,9 +251,9 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       ?required=${this.required && !this.range}
       aria-disabled=${this.disabled ? 'true' : 'false'}
       aria-invalid=${this.invalid ? 'true' : 'false'}
-      @keydown=${this.#blockThumbKeysWhileDisabled}
-      @input=${this.#onThumbEvent}
-      @change=${this.#onThumbEvent}
+      @keydown=${this.#thumbs.blockKeysWhileDisabled}
+      @input=${this.#thumbs.onThumbEvent}
+      @change=${this.#thumbs.onThumbEvent}
     />`;
   }
 }

@@ -58,3 +58,17 @@ export function findNearestThumb(thumbValues: readonly number[], value: number):
   const distances = thumbValues.map((thumb) => Math.abs(value - thumb));
   return distances.indexOf(Math.min(...distances));
 }
+
+export interface TrackPress {
+  pointerX: number;
+  trackLeft: number;
+  trackWidth: number;
+  thumbSize: number;
+  rightToLeft: boolean;
+}
+
+export function findFractionAlongTrack(press: TrackPress): number {
+  const travel = Math.max(1, press.trackWidth - press.thumbSize);
+  const fromLeft = (press.pointerX - press.trackLeft - press.thumbSize / 2) / travel;
+  return press.rightToLeft ? 1 - fromLeft : fromLeft;
+}

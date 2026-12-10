@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  findFractionAlongTrack,
   findNearestThumb,
   findStartThumb,
   listTicks,
@@ -65,5 +66,26 @@ describe('the range scale', () => {
   it('finds the thumb nearest to a value, preferring the first one on a tie', () => {
     expect(findNearestThumb([1, 5], 4)).toBe(1);
     expect(findNearestThumb([2, 4], 3)).toBe(0);
+  });
+});
+
+describe('a press on the track', () => {
+  const TRACK = { trackLeft: 100, trackWidth: 220, thumbSize: 20, rightToLeft: false };
+
+  it('lands at the start where a thumb centered under the pointer rests on min', () => {
+    expect(findFractionAlongTrack({ ...TRACK, pointerX: 110 })).toBe(0);
+  });
+
+  it('measures the distance across the travel a thumb center can cover, not the full track', () => {
+    expect(findFractionAlongTrack({ ...TRACK, pointerX: 210 })).toBe(0.5);
+    expect(findFractionAlongTrack({ ...TRACK, pointerX: 310 })).toBe(1);
+  });
+
+  it('counts from the right edge in a right-to-left layout', () => {
+    expect(findFractionAlongTrack({ ...TRACK, pointerX: 160, rightToLeft: true })).toBe(0.75);
+  });
+
+  it('stays finite on a track no wider than the thumb', () => {
+    expect(Number.isFinite(findFractionAlongTrack({ ...TRACK, trackWidth: 20, pointerX: 120 }))).toBe(true);
   });
 });
