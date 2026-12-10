@@ -1,12 +1,14 @@
-import { html, nothing, LitElement, type TemplateResult, type PropertyValues } from 'lit';
+import { html, LitElement, type TemplateResult, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { property, query } from 'lit/decorators.js';
-import { live } from 'lit/directives/live.js';
 import { DsElement, hasValidityInputChanged, FormControlMixin } from '@jsekulowicz/ds-core';
-import { formFieldStyles, renderFieldLabel, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
+import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { rangeInputStyles } from './range-input.styles.js';
-import { listTicks, snapToStep, toFraction, type RangeEndsDetail } from './range-scale.js';
+import { renderCaptions, renderFieldHeader } from './range-labels.js';
+import { snapToStep, type RangeEndsDetail } from './range-scale.js';
+import { renderThumbInput } from './range-thumb-input.js';
 import { RangeThumbs, type ThumbEventName } from './range-thumbs.js';
+import { renderTrack } from './range-track.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 export type { RangeEndsDetail } from './range-scale.js';
@@ -161,9 +163,9 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
   }
 
   override render(): TemplateResult {
-    const { start, end } = this.#thumbs.getEnds();
+    const ends = this.#thumbs.getEnds();
     return html`
-      ${this.#renderHeader()}
+      ${renderFieldHeader(this, ends, this.#thumbs.startThumb)}
       <div
         class="wrap"
         part="wrap"
@@ -172,88 +174,10 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
         @pointerdown=${this.#thumbs.onTrackPress}
         @click=${this.#thumbs.focusOnWrapClick}
       >
-        <div class="track" part="track">
-          <div
-            class="fill"
-            part="fill"
-            style="--ds-range-start: ${toFraction(this, start)}; --ds-range-end: ${toFraction(this, end)}"
-          ></div>
-          ${this.ticks ? this.#renderTicks() : nothing}
-        </div>
-        ${this.#thumbs.values.map((value, index) => this.#renderThumb(value, index))}
+        ${renderTrack(this, ends)}
+        ${this.#thumbs.values.map((value, index) => renderThumbInput(this, this.#thumbs, value, index))}
       </div>
-      ${this.#renderCaptions()} ${renderHighestPriorityMessageRow(this)}
+      ${renderCaptions(this)} ${renderHighestPriorityMessageRow(this)}
     `;
-  }
-
-  #renderHeader(): TemplateResult | typeof nothing {
-    const label = this.label
-      ? renderFieldLabel(this.label, this.required, `thumb-${this.#thumbs.startThumb}`)
-      : nothing;
-    if (!this.showValue) {
-      return label;
-    }
-    return html`<div class="field-header" part="field-header">
-      ${label}
-      <output part="value" for=${this.range ? 'thumb-0 thumb-1' : 'thumb-0'}>${this.#formatShownValue()}</output>
-    </div>`;
-  }
-
-  #formatShownValue(): string {
-    const { start, end } = this.#thumbs.getEnds();
-    if (!this.range || start === end) {
-      return this.formatValue(end);
-    }
-    return `${this.formatValue(start)} - ${this.formatValue(end)}`;
-  }
-
-  #renderCaptions(): TemplateResult | typeof nothing {
-    if (!this.minCaption && !this.maxCaption) {
-      return nothing;
-    }
-    return html`<div class="captions" part="captions">
-      <span>${this.minCaption}</span><span>${this.maxCaption}</span>
-    </div>`;
-  }
-
-  #renderTicks(): TemplateResult[] {
-    const { start, end } = this.#thumbs.getEnds();
-    return listTicks(this).map(
-      (tick) =>
-        html`<span
-          class="tick ${tick >= start && tick <= end ? 'tick--within' : ''}"
-          part="tick"
-          style="--ds-range-tick: ${toFraction(this, tick)}"
-        ></span>`,
-    );
-  }
-
-  #findThumbName(index: number): string | undefined {
-    if (!this.range) {
-      return this.label ? undefined : this.inputLabel || undefined;
-    }
-    return index === this.#thumbs.startThumb ? this.startLabel : this.endLabel;
-  }
-
-  #renderThumb(value: number, index: number): TemplateResult {
-    return html`<input
-      id="thumb-${index}"
-      part="thumb"
-      type="range"
-      class="thumb"
-      data-thumb=${index}
-      min=${this.min}
-      max=${this.max}
-      step=${this.step}
-      .value=${live(String(value))}
-      aria-label=${ifDefined(this.#findThumbName(index))}
-      aria-valuetext=${this.formatValue(value)}
-      ?required=${this.required && !this.range}
-      aria-disabled=${this.disabled ? 'true' : 'false'}
-      aria-invalid=${this.invalid ? 'true' : 'false'}
-      @keydown=${this.#thumbs.blockKeysWhileDisabled}
-      @input=${this.#thumbs.onThumbEvent}
-      @change=${this.#thumbs.onThumbEvent}
-    />`;
   }
 }
