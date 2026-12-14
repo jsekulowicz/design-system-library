@@ -26,11 +26,23 @@ test('docs prose follows the design-system type scale', async ({ page }) => {
   await openDocs(page, 'foundations-typography--docs');
   const docs = page.locator('.sbdocs-content');
 
-  await expect(docs.locator('h1').first()).toHaveCSS('font-size', '24px');
+  await expect(docs.locator('h1').first()).toHaveCSS('font-size', '28px');
   await expect(docs.locator('h2').first()).toHaveCSS('font-size', '24px');
   await expect(docs.locator('h3').first()).toHaveCSS('font-size', '20px');
   await expect(docs.locator(':scope > p').first()).toHaveCSS('font-size', '16px');
   await expect(docs.locator('h2').filter({ hasText: 'Type scale' })).toHaveCount(1);
+});
+
+test('docs pages start 40px below the toolbar instead of the default 64px', async ({ page }) => {
+  await openDocs(page, 'introduction--docs');
+
+  await expect(page.locator('.sbdocs-wrapper')).toHaveCSS('padding-top', '40px');
+});
+
+test('the first section heading keeps its top margin when prose comes before it', async ({ page }) => {
+  await openDocs(page, 'introduction--docs');
+
+  await expect(page.getByRole('heading', { level: 2, name: 'Quick start' })).toHaveCSS('margin-top', '24px');
 });
 
 test('foundation examples render inline without Canvas chrome', async ({ page }) => {
