@@ -42,6 +42,7 @@ export const scrollablePageStyles = css`
 
   .scroller:focus-visible {
     outline-offset: -2px;
+    box-shadow: inset var(--ds-shadow-focus);
   }
 
   .content {

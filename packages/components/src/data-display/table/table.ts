@@ -8,6 +8,7 @@ import { tableScrollBodyStyles } from './table-scroll-body.styles.js';
 import { tablePinnedStyles } from './table-pinned.styles.js';
 import { scrollFadeStyles } from '../../shared/scroll-fade.styles.js';
 import { ScrollFadeController } from '../../shared/scroll-fade-controller.js';
+import { ScrollRegionController } from '../../shared/scroll-region-controller.js';
 import { PinnedColumnsController } from './pinned-columns-controller.js';
 import { resolvePinnedColumns } from './pinned-columns.js';
 import { loadingOverlayStyles } from '../../shared/loading-overlay.styles.js';
@@ -102,6 +103,12 @@ export class DsTable<T extends TableRow = TableRow> extends DsElement {
 
   private readonly _scrollFade = new ScrollFadeController(
     this,
+    () => this.shadowRoot?.querySelector('.scroll') as HTMLElement | null,
+  );
+
+  private readonly _scrollRegion = new ScrollRegionController(
+    this,
+    'both',
     () => this.shadowRoot?.querySelector('.scroll') as HTMLElement | null,
   );
 
@@ -316,7 +323,7 @@ export class DsTable<T extends TableRow = TableRow> extends DsElement {
   override render(): TemplateResult {
     return html`
       ${this.#renderToolbar()}
-      <div class="scroll" part="scroll">${this.#renderTable()} ${this.#renderLoading()}</div>
+      <div class="scroll ds-focus-ring" part="scroll">${this.#renderTable()} ${this.#renderLoading()}</div>
       ${this.#renderFooter()}
     `;
   }

@@ -205,6 +205,10 @@ export const pageShellStyles = css`
     outline-offset: -2px;
   }
 
+  .main-scroller:focus-visible {
+    box-shadow: inset var(--ds-shadow-focus);
+  }
+
   .main-content {
     box-sizing: border-box;
     width: 100%;

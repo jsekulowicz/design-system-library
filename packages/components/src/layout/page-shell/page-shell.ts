@@ -5,6 +5,7 @@ import { pageShellStyles } from './page-shell.styles.js';
 import { pageShellMobileStyles } from './page-shell-mobile.styles.js';
 import { scrollFadeStyles } from '../../shared/scroll-fade.styles.js';
 import { ScrollFadeController } from '../../shared/scroll-fade-controller.js';
+import { ScrollRegionController } from '../../shared/scroll-region-controller.js';
 import { hasAssignedContent, hasNamedSlotContent } from '../../shared/slots.js';
 import {
   type PageShellAsideState,
@@ -97,6 +98,10 @@ export class DsPageShell extends DsElement {
 
   private readonly _asideEndScrollFade = new ScrollFadeController(this, () =>
     this.shadowRoot?.querySelector('aside[part="aside-end"]'),
+  );
+
+  private readonly _mainScrollRegion = new ScrollRegionController(this, 'block', () =>
+    this.shadowRoot?.querySelector<HTMLElement>('.main-scroller'),
   );
 
   override connectedCallback(): void {
@@ -303,7 +308,7 @@ export class DsPageShell extends DsElement {
           <div class="page-header" part="page-header" ?hidden=${!this._hasPageHeader}>
             <slot name="page-header" @slotchange=${this.#onPageHeaderSlotChange}></slot>
           </div>
-          <div class="main-scroller" part="main-scroller">
+          <div class="main-scroller ds-focus-ring" part="main-scroller">
             <div class="main-content" part="main-content">
               <slot @slotchange=${this.#onMainSlotChange}></slot>
             </div>

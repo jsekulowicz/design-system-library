@@ -1,6 +1,7 @@
 import { html, type TemplateResult } from 'lit';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { SlotPresenceController } from '../../shared/slot-presence.js';
+import { ScrollRegionController } from '../../shared/scroll-region-controller.js';
 import { scrollablePageStyles } from './scrollable-page.styles.js';
 
 /**
@@ -22,6 +23,10 @@ export class DsScrollablePage extends DsElement {
 
   readonly #slots = new SlotPresenceController(this, ['header']);
 
+  private readonly _scrollRegion = new ScrollRegionController(this, 'block', () =>
+    this.shadowRoot?.querySelector<HTMLElement>('.scroller'),
+  );
+
   override updated(): void {
     this.toggleAttribute('header-empty', !this.#slots.has('header'));
   }
@@ -33,7 +38,7 @@ export class DsScrollablePage extends DsElement {
           <slot name="header" @slotchange=${this.#slots.handleSlotChange}></slot>
         </div>
       </div>
-      <div class="scroller" part="scroller">
+      <div class="scroller ds-focus-ring" part="scroller">
         <div class="content" part="content"><slot></slot></div>
       </div>
     `;

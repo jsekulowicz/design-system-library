@@ -8,4 +8,10 @@ describe('the page shell styles', () => {
     expect(hiddenCluster).toContain('grid-template-columns: 0fr');
     expect(hiddenCluster).toContain('min-width:');
   });
+
+  it('draw the main scroller focus ring inside its edges, where the clipping shell cannot cut it off', () => {
+    expect(getDeclarationsOf(pageShellStyles, '.main-scroller:focus-visible')).toContain(
+      'box-shadow: inset var(--ds-shadow-focus)',
+    );
+  });
 });
