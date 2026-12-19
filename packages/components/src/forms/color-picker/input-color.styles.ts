@@ -14,7 +14,7 @@ export const inputColorStyles = css`
     width: 100%;
     height: 100%;
     padding: 1px;
-    border: 1px solid var(--ds-color-border-strong);
+    border: var(--ds-border-hairline) solid var(--ds-color-border-strong);
     border-radius: var(--ds-radius-xs);
     background: var(--ds-color-bg);
     cursor: pointer;

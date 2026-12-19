@@ -13,7 +13,7 @@ export const cardStyles = css`
     flex-direction: column;
     gap: var(--ds-card-gap, var(--ds-space-4));
     padding: var(--ds-card-padding, var(--ds-space-6));
-    border: 1px solid var(--ds-card-border-color, var(--ds-color-border));
+    border: var(--ds-border-hairline) solid var(--ds-card-border-color, var(--ds-color-border));
     border-radius: var(--ds-radius-xs);
     background: var(--ds-color-bg);
     color: var(--ds-color-fg);

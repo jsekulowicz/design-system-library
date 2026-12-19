@@ -107,7 +107,7 @@ export const heatmapCalendarStyles = css`
   .legend-cell {
     width: 0.75rem;
     height: 0.75rem;
-    border: 1px solid transparent;
+    border: var(--ds-border-hairline) solid transparent;
     border-radius: var(--ds-heatmap-cell-radius, var(--ds-radius-xs));
     background: var(--ds-color-bg-muted);
   }

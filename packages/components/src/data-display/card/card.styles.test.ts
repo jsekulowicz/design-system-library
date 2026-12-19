@@ -14,7 +14,9 @@ describe('the card styles', () => {
   });
 
   it('take the rest border color from a card-only variable, so borders inside the card keep --ds-color-border', () => {
-    expect(card).toContain('border: 1px solid var(--ds-card-border-color, var(--ds-color-border))');
+    expect(card).toContain(
+      'border: var(--ds-border-hairline) solid var(--ds-card-border-color, var(--ds-color-border))',
+    );
   });
 
   it('keep the hover border color of interactive cards on a selector that outranks a custom rest color', () => {

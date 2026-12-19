@@ -45,7 +45,7 @@ export const barChartStyles = css`
 
   .axis text {
     fill: var(--ds-color-fg-muted);
-    font-size: 0.75rem;
+    font-size: var(--ds-font-size-body-sm);
   }
 
   .axis-x .tick-label {
@@ -57,13 +57,13 @@ export const barChartStyles = css`
     overflow-wrap: anywhere;
     text-align: center;
     color: var(--ds-color-fg-muted);
-    font-size: 0.75rem;
+    font-size: var(--ds-font-size-body-sm);
     line-height: var(--ds-line-height-tight);
   }
 
   .axis-label {
     fill: var(--ds-color-fg-muted);
-    font-size: 0.75rem;
+    font-size: var(--ds-font-size-body-sm);
     font-weight: var(--ds-font-weight-medium);
   }
 

@@ -19,8 +19,8 @@ export const tabStyles = css`
     font-weight: var(--ds-font-weight-medium);
     line-height: var(--ds-line-height-none);
     cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
+    border-bottom: var(--ds-border-heavy) solid transparent;
+    margin-bottom: calc(-1 * var(--ds-border-hairline));
     transition:
       color var(--ds-duration-fast) var(--ds-easing-standard),
       border-color var(--ds-duration-fast) var(--ds-easing-standard);

@@ -80,7 +80,7 @@ export const drawerStyles = css`
     gap: var(--ds-space-3);
     background: var(--ds-drawer-title-bg, transparent);
     color: var(--ds-drawer-title-fg, inherit);
-    border-bottom: 1px solid var(--ds-drawer-title-border-color, transparent);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-drawer-title-border-color, transparent);
     padding: var(--ds-drawer-title-padding, 0);
     min-height: var(--ds-drawer-title-min-height, auto);
   }

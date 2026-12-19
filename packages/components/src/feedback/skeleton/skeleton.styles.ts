@@ -44,7 +44,7 @@ export const skeletonStyles = css`
     width: var(--ds-skeleton-item-width, var(--ds-skeleton-width, 2.5rem));
     height: auto;
     aspect-ratio: 1;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-full);
   }
 
   @keyframes ds-skeleton-shimmer {

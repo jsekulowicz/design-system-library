@@ -88,7 +88,7 @@ export const rangeInputStyles = css`
     width: var(--ds-range-thumb-size);
     height: var(--ds-range-thumb-size);
     border-radius: var(--ds-radius-full);
-    border: 2px solid var(--ds-color-accent);
+    border: var(--ds-border-heavy) solid var(--ds-color-accent);
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
     pointer-events: auto;
@@ -99,7 +99,7 @@ export const rangeInputStyles = css`
     width: var(--ds-range-thumb-size);
     height: var(--ds-range-thumb-size);
     border-radius: var(--ds-radius-full);
-    border: 2px solid var(--ds-color-accent);
+    border: var(--ds-border-heavy) solid var(--ds-color-accent);
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-sm);
     pointer-events: auto;
@@ -115,11 +115,11 @@ export const rangeInputStyles = css`
     outline: none;
   }
   .thumb:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     box-shadow: var(--ds-shadow-focus);
   }
   .thumb:focus-visible::-moz-range-thumb {
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     box-shadow: var(--ds-shadow-focus);
   }
   :host([invalid]) .fill {

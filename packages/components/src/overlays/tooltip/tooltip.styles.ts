@@ -33,7 +33,7 @@ export const tooltipStyles = css`
     position-try-fallbacks: flip-block, --ds-tooltip-top-start, --ds-tooltip-top-end;
     margin: var(--ds-space-1);
     inset: auto;
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     width: fit-content;
     height: auto;
     overflow: hidden;

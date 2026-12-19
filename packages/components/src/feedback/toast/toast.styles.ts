@@ -18,7 +18,7 @@ export const toastStyles = css`
     box-shadow: var(--ds-shadow-md);
   }
   :host(:focus-visible) .notice {
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     box-shadow: var(--ds-shadow-md), var(--ds-shadow-focus);
   }
   .header {

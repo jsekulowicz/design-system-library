@@ -12,7 +12,7 @@ export const settingsPageStyles = css`
     flex-direction: column;
     gap: var(--ds-space-2);
     padding-bottom: var(--ds-space-6);
-    border-bottom: 1px solid var(--ds-color-border);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border);
   }
   .hero .eyebrow {
     font-size: var(--ds-font-size-body-sm);

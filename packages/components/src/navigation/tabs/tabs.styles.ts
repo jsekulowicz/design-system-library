@@ -8,9 +8,9 @@ export const tabsStyles = css`
   .tablist {
     display: flex;
     gap: var(--ds-space-2);
-    border-bottom: 1px solid var(--ds-color-border);
-    padding: 4px 4px 0;
-    margin: -4px -4px 0;
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border);
+    padding: var(--ds-space-1) var(--ds-space-1) 0;
+    margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-1)) 0;
   }
   .panels {
     padding-top: var(--ds-space-4);

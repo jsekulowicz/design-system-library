@@ -56,7 +56,7 @@ export const tableResponsiveStyles = css`
 
     :host(:not([responsive='scroll'])) tbody tr {
       overflow: hidden;
-      border: 1px solid var(--ds-color-border-subtle);
+      border: var(--ds-border-hairline) solid var(--ds-color-border-subtle);
       border-radius: var(--ds-radius-xs);
       background: var(--ds-color-bg);
     }
@@ -90,7 +90,7 @@ export const tableResponsiveStyles = css`
     }
 
     :host(:not([responsive='scroll'])) table:not(.skeleton-table) tbody tr:last-child td {
-      border-bottom: 1px solid var(--ds-color-border-subtle);
+      border-bottom: var(--ds-border-hairline) solid var(--ds-color-border-subtle);
     }
 
     :host(:not([responsive='scroll'])) table:not(.skeleton-table) tbody tr td:last-child {

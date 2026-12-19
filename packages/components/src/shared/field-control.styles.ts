@@ -3,7 +3,7 @@ import { css } from 'lit';
 export const fieldControlStyles = css`
   .field-control {
     background: var(--ds-color-bg);
-    border: 1px solid var(--ds-color-border-strong);
+    border: var(--ds-border-hairline) solid var(--ds-color-border-strong);
     border-radius: var(--ds-radius-xs);
     transition:
       border-color var(--ds-duration-fast) var(--ds-easing-standard),

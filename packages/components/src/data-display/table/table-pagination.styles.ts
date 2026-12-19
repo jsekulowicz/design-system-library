@@ -30,12 +30,12 @@ export const tablePaginationStyles = css`
 
   button {
     position: relative;
-    min-width: 2rem;
-    height: 2rem;
+    min-width: var(--ds-size-sm);
+    height: var(--ds-size-sm);
     padding: 0 var(--ds-space-2);
     background: transparent;
     color: var(--ds-color-fg);
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     border-radius: var(--ds-radius-xs);
     font: inherit;
     cursor: pointer;
@@ -69,7 +69,7 @@ export const tablePaginationStyles = css`
 
   .ellipsis {
     display: inline-flex;
-    min-width: 2rem;
+    min-width: var(--ds-size-sm);
     justify-content: center;
     color: var(--ds-color-fg-muted);
   }
@@ -85,7 +85,7 @@ export const tablePaginationStyles = css`
     padding: var(--ds-space-1) var(--ds-space-2);
     background: var(--ds-color-bg);
     color: var(--ds-color-fg);
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     border-radius: var(--ds-radius-xs);
     font: inherit;
   }

@@ -27,7 +27,7 @@ export const buttonStyles = css`
     height: var(--ds-button-size);
     min-width: var(--ds-button-min-width);
     border-radius: var(--ds-radius-xs);
-    border: 1px solid transparent;
+    border: var(--ds-border-hairline) solid transparent;
     font-family: var(--ds-font-body);
     font-size: var(--ds-font-size-body-lg);
     font-weight: var(--ds-font-weight-medium);

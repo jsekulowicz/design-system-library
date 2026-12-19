@@ -18,7 +18,7 @@ export const badgeStyles = css`
     line-height: var(--ds-line-height-tight);
     background: var(--ds-color-bg-subtle);
     color: var(--ds-color-fg);
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
   }
   :host([tone='accent']) .badge {
     background: var(--ds-color-accent-subtle);

@@ -20,7 +20,7 @@ export const tableStyles = css`
     width: 100%;
     overflow-x: auto;
     overscroll-behavior-x: none;
-    border: 1px solid var(--ds-color-border-subtle);
+    border: var(--ds-border-hairline) solid var(--ds-color-border-subtle);
     border-radius: var(--ds-radius-xs);
     background: var(--ds-color-bg);
   }
@@ -52,14 +52,14 @@ export const tableStyles = css`
     color: var(--ds-color-fg);
     font-weight: var(--ds-font-weight-medium);
     padding: var(--ds-space-2) var(--ds-space-3);
-    border-bottom: 1px solid var(--ds-color-border);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border);
     white-space: nowrap;
     line-height: var(--ds-line-height-none);
   }
 
   tbody td {
     padding: var(--ds-space-2) var(--ds-space-3);
-    border-bottom: 1px solid var(--ds-color-border-subtle);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border-subtle);
     vertical-align: middle;
   }
 
@@ -120,7 +120,7 @@ export const tableStyles = css`
     position: absolute;
     inset: 0;
     z-index: 2;
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     outline-offset: -2px;
     pointer-events: none;
   }

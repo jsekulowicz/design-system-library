@@ -10,7 +10,7 @@ export const footerStyles = css`
   }
   footer {
     height: 36px;
-    border-top: 1px solid var(--ds-color-border);
+    border-top: var(--ds-border-hairline) solid var(--ds-color-border);
     color: var(--ds-color-fg-muted);
     font-family: var(--ds-font-body);
     font-size: var(--ds-font-size-body-md);

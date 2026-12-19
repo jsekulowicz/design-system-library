@@ -69,12 +69,12 @@ export const pageShellStyles = css`
 
   .aside-start-cluster {
     grid-column: 1;
-    border-inline-end: 1px solid var(--ds-color-border);
+    border-inline-end: var(--ds-border-hairline) solid var(--ds-color-border);
   }
 
   .aside-end-cluster {
     grid-column: 3;
-    border-inline-start: 1px solid var(--ds-color-border);
+    border-inline-start: var(--ds-border-hairline) solid var(--ds-color-border);
   }
 
   main {

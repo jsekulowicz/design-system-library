@@ -7,7 +7,7 @@ export const topBarStyles = css`
   nav {
     height: calc(48px + 1px);
     background: var(--ds-top-bar-bg, var(--ds-color-bg));
-    border-bottom: 1px solid var(--ds-color-border);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border);
     font-family: var(--ds-font-body);
     color: var(--ds-color-fg);
     box-sizing: border-box;

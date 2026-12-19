@@ -134,7 +134,7 @@ export const selectCommonStyles = css`
     height: var(--ds-select-tile-height);
     padding: 0 var(--ds-space-1) 0 var(--ds-space-2);
     background: var(--ds-color-bg-subtle);
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     border-radius: var(--ds-radius-xs);
     color: var(--ds-color-fg);
     font-size: var(--ds-font-size-body-md);
@@ -146,7 +146,7 @@ export const selectCommonStyles = css`
     color: color-mix(in oklab, var(--ds-select-tile-color) 68%, var(--ds-color-fg));
   }
   .tile-focused {
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     outline-offset: -2px;
     border-color: var(--ds-color-accent);
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
@@ -220,7 +220,7 @@ export const selectCommonStyles = css`
     max-height: 240px;
     overflow-y: auto;
     background: var(--ds-color-bg);
-    border: 1px solid var(--ds-color-border-strong);
+    border: var(--ds-border-hairline) solid var(--ds-color-border-strong);
     border-radius: var(--ds-radius-xs);
     box-shadow: var(--ds-shadow-md);
     scrollbar-color: var(--ds-color-fg-subtle) transparent;
@@ -245,7 +245,7 @@ export const selectCommonStyles = css`
     z-index: var(--ds-z-index-raised);
     padding: var(--ds-space-2) var(--ds-space-3);
     background: var(--ds-color-bg);
-    border-bottom: 1px solid var(--ds-color-border-strong);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border-strong);
     color: var(--ds-color-fg-muted);
     font-size: var(--ds-font-size-body-sm);
     line-height: var(--ds-line-height-normal);

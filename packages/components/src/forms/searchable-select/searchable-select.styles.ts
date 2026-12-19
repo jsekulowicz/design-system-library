@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 export const searchableSelectStyles = css`
   .trigger:focus-within {
-    outline: 2px solid transparent;
+    outline: var(--ds-border-heavy) solid transparent;
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-focus);
   }

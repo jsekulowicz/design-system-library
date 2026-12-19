@@ -56,7 +56,7 @@ export const sidenavStyles = css`
   }
   .footer {
     margin-top: var(--ds-space-4);
-    border-top: 1px solid var(--ds-color-border);
+    border-top: var(--ds-border-hairline) solid var(--ds-color-border);
     display: flex;
     flex-direction: column;
     gap: var(--ds-space-1);

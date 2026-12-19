@@ -12,11 +12,11 @@ export const listStyles = css`
     flex-direction: column;
   }
   :host([variant='bordered']) ul {
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     border-radius: var(--ds-radius-xs);
     background: var(--ds-color-bg);
   }
   :host([variant='bordered']) ::slotted(ds-list-item:not(:last-of-type)) {
-    border-bottom: 1px solid var(--ds-color-border-subtle);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border-subtle);
   }
 `;

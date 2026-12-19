@@ -5,7 +5,7 @@ export const menuStyles = css`
     display: inline-block;
     background: var(--ds-color-bg);
     color: var(--ds-color-fg);
-    border: 1px solid var(--ds-color-border);
+    border: var(--ds-border-hairline) solid var(--ds-color-border);
     border-radius: var(--ds-radius-xs);
     box-shadow: var(--ds-shadow-md);
     overflow: hidden;
@@ -19,11 +19,11 @@ export const menuStyles = css`
     font-size: var(--ds-font-size-body-lg);
   }
   .header {
-    border-bottom: 1px solid var(--ds-color-border);
+    border-bottom: var(--ds-border-hairline) solid var(--ds-color-border);
     font-weight: var(--ds-font-weight-medium);
   }
   .footer {
-    border-top: 1px solid var(--ds-color-border);
+    border-top: var(--ds-border-hairline) solid var(--ds-color-border);
   }
   .items {
     padding: var(--ds-space-1);
