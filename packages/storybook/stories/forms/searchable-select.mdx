@@ -13,6 +13,8 @@ A select with a search input. Emits `ds-search` so the parent can filter against
 
 Extends `ds-select` with a search input above the listbox. The parent owns filtering - the component only reports queries via `ds-search`. Each row is a `ds-select-option` (documented under [Select → API](?path=/docs/forms-select--docs)).
 
+In a form it submits the same data as `ds-select`: its `value` under its `name`, or with `multiple` one entry for each selected value, so `new FormData(form).getAll(name)` returns a list such as `['cheese', 'olives']`.
+
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
     <ds-tab slot="tab" value="examples">Examples</ds-tab>

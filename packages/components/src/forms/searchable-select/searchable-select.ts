@@ -165,7 +165,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
         rememberOrForget(this._tileColorMap, option.value, option.tileColor);
       }
     }
-    if (this.multiple && (changed.has('values') || changed.has('multiple'))) {
+    if (this.multiple && ['values', 'multiple', 'name'].some((name) => changed.has(name))) {
       syncValueWithValues(this);
     }
   }

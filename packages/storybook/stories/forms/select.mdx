@@ -13,6 +13,8 @@ Native-feeling dropdown supporting single or multi-select. Options are provided 
 
 A custom trigger and a listbox popover rendered in shadow DOM. Supports `clearable`, `required`, `multiple`, and a `leading` slot for icons. Works as a form control via `ElementInternals`.
 
+In a form, a single select submits its `value` under its `name`. With `multiple`, it submits one entry for each selected value, like a native `<select multiple>`, so `new FormData(form).getAll(name)` returns a list such as `['cheese', 'olives']`. A value that holds a comma stays one entry. The `value` property still joins the selected values with commas; read `values` for the list.
+
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
     <ds-tab slot="tab" value="examples">Examples</ds-tab>

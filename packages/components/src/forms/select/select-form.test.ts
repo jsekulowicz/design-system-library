@@ -11,6 +11,11 @@ beforeEach(() => {
   resetTestDom();
 });
 
+function readSubmittedEntries(el: DsSelect | DsSearchableSelect): FormDataEntryValue[] {
+  const submitted = el.submittedValue;
+  return submitted instanceof FormData ? submitted.getAll('colors') : [];
+}
+
 describe.each(['ds-select', 'ds-searchable-select'])('<%s> with multiple in a form', (tag) => {
   async function mountMultiple(attributes: string): Promise<DsSelect | DsSearchableSelect> {
     return mount(`<${tag} label="Colors" name="colors" multiple ${OPTIONS} ${attributes}></${tag}>`);
@@ -19,7 +24,13 @@ describe.each(['ds-select', 'ds-searchable-select'])('<%s> with multiple in a fo
   it('submits every value preselected in its markup', async () => {
     const el = await mountMultiple(`values='["red","green","blue"]'`);
 
-    expect(el.submittedValue).toBe('red,green,blue');
+    expect(readSubmittedEntries(el)).toEqual(['red', 'green', 'blue']);
+  });
+
+  it('submits a value that holds a comma as one entry', async () => {
+    const el = await mountMultiple(`values='["red, dark","blue"]'`);
+
+    expect(readSubmittedEntries(el)).toEqual(['red, dark', 'blue']);
   });
 
   it('submits nothing while nothing is selected', async () => {
@@ -38,7 +49,7 @@ describe.each(['ds-select', 'ds-searchable-select'])('<%s> with multiple in a fo
     await el.updateComplete;
 
     expect(el.values).toEqual(['red']);
-    expect(el.submittedValue).toBe('red');
+    expect(readSubmittedEntries(el)).toEqual(['red']);
   });
 });
 

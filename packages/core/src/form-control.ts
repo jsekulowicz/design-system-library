@@ -8,12 +8,14 @@ export function hasValidityInputChanged(changed: PropertyValues): boolean {
   return WHAT_VALIDITY_READS.some((name) => changed.has(name));
 }
 
+export type SubmittedFormValue = FormDataEntryValue | FormData | null;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Constructor<T = object> = new (...args: any[]) => T;
 
 export interface FormControlHost {
   value: FormDataEntryValue | null;
-  readonly submittedValue: FormDataEntryValue | null;
+  readonly submittedValue: SubmittedFormValue;
   name: string;
   disabled: boolean;
   required: boolean;
@@ -33,7 +35,7 @@ export interface FormControlHost {
   syncValidity(): void;
   showValidity(): void;
   setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void;
-  setSubmittedValue(value: FormDataEntryValue | null): void;
+  setSubmittedValue(value: SubmittedFormValue, state?: FormDataEntryValue): void;
   restoreDefaultValue(): void;
   setAriaLabel(label: string | null): void;
   setAriaDescription(description: string | null): void;
@@ -52,7 +54,7 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     readonly #internals: ElementInternals;
     #value: FormDataEntryValue | null = null;
-    #submittedValue: FormDataEntryValue | null = null;
+    #submittedValue: SubmittedFormValue = null;
     #interacted = false;
     #autoInvalid = false;
     #ownDisabled = false;
@@ -141,7 +143,7 @@ export function FormControlMixin<TBase extends LitCtor>(
       this.requestUpdate('value', old);
     }
 
-    get submittedValue(): FormDataEntryValue | null {
+    get submittedValue(): SubmittedFormValue {
       return this.#submittedValue;
     }
 
@@ -209,10 +211,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     }
 
     clearAutoInvalidOnFocus(current: boolean): boolean | null {
-      if (this.#submitErrorJustShown) {
-        return null;
-      }
-      return this.clearAutoInvalid(current);
+      return this.#submitErrorJustShown ? null : this.clearAutoInvalid(current);
     }
 
     /** Refreshes `invalid` from the control's own validity; controls
@@ -229,19 +228,15 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void {
       this.#value = value;
+      this.setSubmittedValue(value, state);
+    }
+
+    setSubmittedValue(value: SubmittedFormValue, state?: FormDataEntryValue): void {
       this.#submittedValue = value;
       if (typeof this.#internals.setFormValue !== 'function') {
         return;
       }
       this.#internals.setFormValue(value, state);
-    }
-
-    setSubmittedValue(value: FormDataEntryValue | null): void {
-      this.#submittedValue = value;
-      if (typeof this.#internals.setFormValue !== 'function') {
-        return;
-      }
-      this.#internals.setFormValue(value);
     }
 
     setAriaLabel(label: string | null): void {
@@ -263,12 +258,8 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     #hideAutoInvalid(): void {
       const host = this as unknown as { invalid?: unknown };
-      if (typeof host.invalid !== 'boolean') {
-        return;
-      }
-      const next = this.clearAutoInvalid(host.invalid);
-      if (next !== null) {
-        host.invalid = next;
+      if (typeof host.invalid === 'boolean') {
+        host.invalid = this.clearAutoInvalid(host.invalid) ?? host.invalid;
       }
     }
 

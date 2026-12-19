@@ -51,10 +51,23 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
     title: 'ds-select with multiple',
     filled: `<ds-select label="Field" name="field" multiple options='${OPTIONS}' values='["alpha","beta","gamma"]'></ds-select>`,
     emptyRequired: `<ds-select label="Field" name="field" multiple options='${OPTIONS}' required></ds-select>`,
-    filledEntries: ['alpha,beta,gamma'],
-    changedEntries: ['gamma'],
+    filledEntries: ['alpha', 'beta', 'gamma'],
+    changedEntries: ['beta', 'gamma'],
     changeValue: () => {
-      document.querySelector<HTMLElement & { values: string[] }>('#scope ds-select')!.values = ['gamma'];
+      document.querySelector<HTMLElement & { values: string[] }>('#scope ds-select')!.values = ['beta', 'gamma'];
+    },
+  },
+  {
+    title: 'ds-searchable-select with multiple',
+    filled: `<ds-searchable-select label="Field" name="field" multiple options='${OPTIONS}' values='["alpha","beta"]'></ds-searchable-select>`,
+    emptyRequired: `<ds-searchable-select label="Field" name="field" multiple options='${OPTIONS}' required></ds-searchable-select>`,
+    filledEntries: ['alpha', 'beta'],
+    changedEntries: ['beta', 'gamma'],
+    changeValue: () => {
+      document.querySelector<HTMLElement & { values: string[] }>('#scope ds-searchable-select')!.values = [
+        'beta',
+        'gamma',
+      ];
     },
   },
   {

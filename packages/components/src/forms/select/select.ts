@@ -141,7 +141,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
-    if (this.multiple && (changed.has('values') || changed.has('multiple'))) {
+    if (this.multiple && ['values', 'multiple', 'name'].some((name) => changed.has(name))) {
       syncValueWithValues(this);
     }
   }
