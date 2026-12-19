@@ -36,15 +36,47 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
   @property() error = '';
   @property({ type: Boolean, attribute: 'message-space', reflect: true }) messageSpace = false;
 
+  #defaultChecked: boolean | null = null;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#defaultChecked ??= this.checked;
+  }
+
   override willUpdate(changed: PropertyValues): void {
     if (changed.has('checked') || changed.has('indeterminate') || changed.has('checkboxValue')) {
-      this.value = this.checked ? this.checkboxValue || 'on' : null;
+      this.#submitValueWhileChecked();
       this.syncValidity();
+    }
+    if (changed.has('checked')) {
+      this.#findGroupMates().forEach((mate) => mate.syncValidity());
     }
   }
 
+  override restoreDefaultValue(): void {
+    this.checked = this.#defaultChecked ?? false;
+    this.indeterminate = false;
+    this.#submitValueWhileChecked();
+  }
+
+  #submitValueWhileChecked(): void {
+    this.value = this.checked ? this.checkboxValue || 'on' : null;
+  }
+
+  #findGroupMates(): DsCheckbox[] {
+    const group = this.closest('ds-checkbox-group');
+    if (!group) {
+      return [];
+    }
+    return Array.from(group.querySelectorAll<DsCheckbox>('ds-checkbox')).filter((box) => box !== this);
+  }
+
+  #isAnyGroupMateChecked(): boolean {
+    return this.#findGroupMates().some((mate) => mate.checked);
+  }
+
   override syncValidity(): void {
-    const missing = this.required && !this.checked;
+    const missing = this.required && !this.checked && !this.#isAnyGroupMateChecked();
     this.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Please check this box.' : '');
     const next = this.resolveInvalid(this.invalid, missing);
     if (next !== null) {

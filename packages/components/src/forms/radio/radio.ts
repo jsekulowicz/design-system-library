@@ -4,6 +4,7 @@ import { DsElement, FormControlMixin, hasInteractiveSlottedOrigin } from '@jseku
 import { DEFAULT_SLOT, SlotPresenceController } from '../../shared/slot-presence.js';
 import { toggleControlStyles } from '../../shared/toggle-control.styles.js';
 import { radioStyles } from './radio.styles.js';
+import { findRadioGroupMembers } from './radio-group-members.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 /**
@@ -28,27 +29,47 @@ export class DsRadio extends FormControlMixin(DsElement) {
     this.renderRoot.querySelector<HTMLInputElement>('input')?.focus(options);
   }
 
+  #defaultChecked: boolean | null = null;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#defaultChecked ??= this.checked;
+  }
+
   override willUpdate(changed: PropertyValues): void {
     if (changed.has('checked')) {
-      this.value = this.checked ? this.radioValue || 'on' : null;
+      this.#submitValueWhileChecked();
+    }
+    if (changed.has('checked') && this.checked) {
+      this.#uncheckSiblings();
+    }
+    if (['checked', 'required', 'name'].some((name) => changed.has(name))) {
+      findRadioGroupMembers(this).forEach((radio) => radio.syncValidity());
     }
   }
 
-  #escapeName(value: string): string {
-    if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
-      return CSS.escape(value);
-    }
-    return value.replaceAll('"', '\\"');
+  override restoreDefaultValue(): void {
+    this.checked = this.#defaultChecked ?? false;
+    this.#submitValueWhileChecked();
+  }
+
+  override syncValidity(): void {
+    const members = findRadioGroupMembers(this);
+    const missing = members.some((radio) => radio.required) && !members.some((radio) => radio.checked);
+    const input = this.renderRoot.querySelector<HTMLInputElement>('input') ?? undefined;
+    this.setValidity(
+      missing ? { valueMissing: true } : {},
+      missing ? 'Please select one of these options.' : '',
+      input,
+    );
+  }
+
+  #submitValueWhileChecked(): void {
+    this.value = this.checked ? this.radioValue || 'on' : null;
   }
 
   #uncheckSiblings(): void {
-    const scope = this.form ?? this.getRootNode();
-    if (!(scope instanceof HTMLElement) && !(scope instanceof ShadowRoot) && !(scope instanceof Document)) {
-      return;
-    }
-    const selector = `ds-radio[name="${this.#escapeName(this.name)}"]`;
-    const siblings = (scope as Element | ShadowRoot | Document).querySelectorAll<DsRadio>(selector);
-    siblings.forEach((sibling) => {
+    findRadioGroupMembers(this).forEach((sibling) => {
       if (sibling !== this) {
         sibling.checked = false;
       }
