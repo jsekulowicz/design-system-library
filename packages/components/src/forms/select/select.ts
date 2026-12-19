@@ -14,6 +14,7 @@ import {
   activateBeforeTriggerTakesKey,
 } from './select.shared.js';
 import { DropdownController } from './dropdown-controller.js';
+import { readDefaultValues, syncValueWithValues } from './multiple-values.js';
 import { dropdownKeydown } from './dropdown-keydown.js';
 import { selectCommonStyles } from './select.common-styles.js';
 import { selectStyles } from './select.styles.js';
@@ -137,6 +138,20 @@ export class DsSelect extends FormControlMixin(DsElement) {
   }
   set _overflowCheckQueued(value: boolean) {
     this.#dropdown.overflowCheckQueued = value;
+  }
+
+  override willUpdate(changed: PropertyValues): void {
+    if (this.multiple && (changed.has('values') || changed.has('multiple'))) {
+      syncValueWithValues(this);
+    }
+  }
+
+  override restoreDefaultValue(): void {
+    if (!this.multiple) {
+      super.restoreDefaultValue();
+      return;
+    }
+    this.values = readDefaultValues(this);
   }
 
   override firstUpdated(): void {

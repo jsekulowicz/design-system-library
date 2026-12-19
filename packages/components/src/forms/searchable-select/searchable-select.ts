@@ -16,6 +16,7 @@ import {
   activateBeforeTriggerTakesKey,
 } from '../select/select.shared.js';
 import { DropdownController } from '../select/dropdown-controller.js';
+import { readDefaultValues, syncValueWithValues } from '../select/multiple-values.js';
 import { dropdownKeydown } from '../select/dropdown-keydown.js';
 import { selectCommonStyles } from '../select/select.common-styles.js';
 import { searchableSelectStyles } from './searchable-select.styles.js';
@@ -164,6 +165,18 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
         rememberOrForget(this._tileColorMap, option.value, option.tileColor);
       }
     }
+    if (this.multiple && (changed.has('values') || changed.has('multiple'))) {
+      syncValueWithValues(this);
+    }
+  }
+
+  override restoreDefaultValue(): void {
+    this._search = '';
+    if (!this.multiple) {
+      super.restoreDefaultValue();
+      return;
+    }
+    this.values = readDefaultValues(this);
   }
 
   override firstUpdated(): void {
