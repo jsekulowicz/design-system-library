@@ -89,4 +89,26 @@ describe('<ds-progress-bar>', () => {
     await el.updateComplete;
     expect(el.getAttribute('label-align')).toBe('start');
   });
+
+  it('takes its accessible name from the slotted label, which the progressbar role hides from screen readers', async () => {
+    const el = await mount<DsProgressBar>('<ds-progress-bar value="10">10 of 100 files</ds-progress-bar>');
+    const track = el.shadowRoot!.querySelector('[part="track"]')!;
+    const labelId = track.getAttribute('aria-labelledby')!;
+
+    expect(el.shadowRoot!.getElementById(labelId)?.getAttribute('part')).toBe('label');
+  });
+
+  it('prefers the label attribute over the slotted label as its accessible name', async () => {
+    const el = await mount<DsProgressBar>('<ds-progress-bar value="10" label="Upload">10 of 100</ds-progress-bar>');
+    const track = el.shadowRoot!.querySelector('[part="track"]')!;
+
+    expect(track.getAttribute('aria-label')).toBe('Upload');
+    expect(track.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('points no aria-labelledby at an empty label', async () => {
+    const el = await mount<DsProgressBar>('<ds-progress-bar value="10"></ds-progress-bar>');
+
+    expect(el.shadowRoot!.querySelector('[part="track"]')!.hasAttribute('aria-labelledby')).toBe(false);
+  });
 });

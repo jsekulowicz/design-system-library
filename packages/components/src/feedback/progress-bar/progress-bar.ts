@@ -50,6 +50,10 @@ export class DsProgressBar extends DsElement {
     return Math.min(100, Math.max(0, (this.value / this.max) * 100));
   }
 
+  #getLabelledBy(): string | undefined {
+    return this.label === undefined && this.#slots.has(DEFAULT_SLOT) ? 'label' : undefined;
+  }
+
   override render(): TemplateResult {
     return html`
       <div
@@ -57,6 +61,7 @@ export class DsProgressBar extends DsElement {
         part="track"
         role="progressbar"
         aria-label=${ifDefined(this.label)}
+        aria-labelledby=${ifDefined(this.#getLabelledBy())}
         aria-valuemin="0"
         aria-valuemax=${this.max}
         aria-valuenow=${this.value}
@@ -65,7 +70,7 @@ export class DsProgressBar extends DsElement {
         <span class="leading" part="leading" ?hidden=${!this.#slots.has(LEADING_SLOT)}>
           <slot name=${LEADING_SLOT} @slotchange=${this.#slots.handleSlotChange}></slot>
         </span>
-        <span class="label" part="label" ?hidden=${!this.#slots.has(DEFAULT_SLOT)}>
+        <span id="label" class="label" part="label" ?hidden=${!this.#slots.has(DEFAULT_SLOT)}>
           <slot @slotchange=${this.#slots.handleSlotChange}></slot>
         </span>
       </div>
