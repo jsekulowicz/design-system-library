@@ -4,7 +4,7 @@ import { renderSpinner } from '../../shared/spinner.js';
 
 function renderSpinnerOverContent(loading: boolean): TemplateResult {
   return html`
-    <span class="content ${loading ? 'is-hidden' : ''}">
+    <span class="content ${loading ? 'is-transparent' : ''}">
       <slot name="leading"></slot>
       <slot></slot>
       <slot name="trailing"></slot>

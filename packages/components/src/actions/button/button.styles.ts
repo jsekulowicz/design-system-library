@@ -95,6 +95,9 @@ export const buttonStyles = css`
   .is-hidden {
     visibility: hidden;
   }
+  .is-transparent {
+    opacity: 0;
+  }
   .spinner.is-hidden {
     animation-play-state: paused;
   }

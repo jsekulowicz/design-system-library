@@ -134,7 +134,14 @@ describe('<ds-button>', () => {
     await el.updateComplete;
 
     expect(getSlotNames()).toEqual(['leading', null, 'trailing']);
-    expect(el.shadowRoot!.querySelector('.content')!.className).toContain('is-hidden');
+    expect(el.shadowRoot!.querySelector('.content')!.className).toContain('is-transparent');
+  });
+
+  it('hides the label under the spinner with opacity, so the loading button keeps its accessible name', async () => {
+    const el = await mount<DsButton>('<ds-button loading>Saving...</ds-button>');
+
+    expect(el.shadowRoot!.querySelector('.content')!.classList.contains('is-hidden')).toBe(false);
+    expect(buttonStyles.cssText).toMatch(/\.is-transparent\s*{\s*opacity:\s*0;\s*}/s);
   });
 
   it('renders the spinner as an overlay that stays out of the flex row', async () => {
