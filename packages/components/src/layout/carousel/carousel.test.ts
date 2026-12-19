@@ -52,6 +52,26 @@ describe('<ds-carousel>', () => {
     expect(getButton(el, 'next').hidden).toBe(true);
   });
 
+  it('keeps the row out of the tab order while every item fits', async () => {
+    const el = await mountCarousel();
+
+    expect(getTrack(el).hasAttribute('tabindex')).toBe(false);
+  });
+
+  it('puts an overflowing row in the tab order, so the arrow keys can scroll it when no item takes focus', async () => {
+    const el = await mountCarousel();
+
+    await scrollTo(el, 0);
+
+    expect(getTrack(el).getAttribute('tabindex')).toBe('0');
+  });
+
+  it('gives the row the shared focus ring, which keeps an outline in forced colors mode', async () => {
+    const el = await mountCarousel();
+
+    expect(getTrack(el).classList.contains('ds-focus-ring')).toBe(true);
+  });
+
   it('offers only the next button at the start of a row that overflows', async () => {
     const el = await mountCarousel();
 

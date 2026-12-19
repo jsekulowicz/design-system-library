@@ -1,5 +1,6 @@
 import { html, type TemplateResult } from 'lit';
 import { property, query, state } from 'lit/decorators.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import '../../data-display/icon/icons/chevron-left.js';
 import '../../data-display/icon/icons/chevron-right.js';
@@ -32,6 +33,7 @@ export class DsCarousel extends DsElement {
 
   @state() private _atStart = true;
   @state() private _atEnd = true;
+  @state() private _overflows = false;
 
   @query('.track') private _trackEl?: HTMLElement;
 
@@ -71,6 +73,7 @@ export class DsCarousel extends DsElement {
     const travelled = Math.abs(scrollLeft);
     this._atStart = travelled <= EDGE_TOLERANCE_PX;
     this._atEnd = travelled >= scrollWidth - clientWidth - EDGE_TOLERANCE_PX;
+    this._overflows = scrollWidth - clientWidth > EDGE_TOLERANCE_PX;
   };
 
   #focusedButtonHidesThisUpdate(): boolean {
@@ -106,7 +109,12 @@ export class DsCarousel extends DsElement {
 
   override render(): TemplateResult {
     return html`<section class="carousel" aria-roledescription=${this.roleDescription} aria-label=${this.label}>
-      <div class="track" part="track" @scroll=${this.#measureEdges}>
+      <div
+        class="track ds-focus-ring"
+        part="track"
+        tabindex=${ifDefined(this._overflows ? 0 : undefined)}
+        @scroll=${this.#measureEdges}
+      >
         <slot @slotchange=${this.#measureEdges}></slot>
       </div>
       ${this.#renderButton(-1)} ${this.#renderButton(1)}
