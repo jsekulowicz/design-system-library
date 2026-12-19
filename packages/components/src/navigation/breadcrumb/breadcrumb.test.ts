@@ -49,7 +49,7 @@ describe('<ds-breadcrumb>', () => {
       <ds-breadcrumb-item href="/p">Products</ds-breadcrumb-item>
       <ds-breadcrumb-item>Widget</ds-breadcrumb-item>
     `);
-    const [first, second, third] = getItems(el);
+    const [first, second, third] = getItems(el) as [DsBreadcrumbItem, DsBreadcrumbItem, DsBreadcrumbItem];
     expect(first.hasAttribute('last')).toBe(false);
     expect(first.hasAttribute('current')).toBe(false);
     expect(second.hasAttribute('last')).toBe(false);
@@ -63,7 +63,7 @@ describe('<ds-breadcrumb>', () => {
       <ds-breadcrumb-item href="/">Home</ds-breadcrumb-item>
       <ds-breadcrumb-item>Page</ds-breadcrumb-item>
     `);
-    const [first, second] = getItems(el);
+    const [first, second] = getItems(el) as [DsBreadcrumbItem, DsBreadcrumbItem];
     expect(second.hasAttribute('last')).toBe(true);
 
     const newItem = document.createElement('ds-breadcrumb-item') as DsBreadcrumbItem;
@@ -111,7 +111,7 @@ describe('<ds-breadcrumb>', () => {
       <ds-breadcrumb-item>Page</ds-breadcrumb-item>
       <button slot="trailing">About</button>
     `);
-    const [first, second] = getItems(el);
+    const [first, second] = getItems(el) as [DsBreadcrumbItem, DsBreadcrumbItem];
 
     expect(first.hasAttribute('last')).toBe(false);
     expect(second.hasAttribute('last')).toBe(true);

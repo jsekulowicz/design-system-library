@@ -28,11 +28,11 @@ function mountOnTheRuledOutStep(): Promise<DsStepList> {
 }
 
 function getListStep(el: DsStepList, index: number): HTMLLIElement {
-  return el.shadowRoot!.querySelectorAll<HTMLLIElement>('[part="step"]')[index];
+  return el.shadowRoot!.querySelectorAll<HTMLLIElement>('[part="step"]')[index]!;
 }
 
 function getSegment(el: DsStepList, index: number): HTMLButtonElement {
-  return el.shadowRoot!.querySelectorAll<HTMLButtonElement>('[part="segment"]')[index];
+  return el.shadowRoot!.querySelectorAll<HTMLButtonElement>('[part="segment"]')[index]!;
 }
 
 async function setSteps(el: DsStepList, steps: StepListStep[]): Promise<void> {
@@ -46,7 +46,7 @@ describe('<ds-step-list> when the host disables the current step', () => {
     const step = getListStep(el, 1);
     const button = step.querySelector('button')!;
 
-    expect(step.dataset.status).toBe('current');
+    expect(step.getAttribute('data-status')).toBe('current');
     expect(step.classList.contains('step-disabled')).toBe(false);
     expect(button.getAttribute('aria-current')).toBe('step');
     expect(button.disabled).toBe(false);

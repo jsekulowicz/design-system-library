@@ -101,7 +101,7 @@ describe('<ds-page-shell>', () => {
 
   it('ignores resize callbacks with no entries', async () => {
     await mount<DsPageShell>(renderPageShell());
-    const observer = ResizeObserverMock.instances[0];
+    const observer = ResizeObserverMock.instances[0]!;
     expect(() => {
       observer.callback([], observer as never);
     }).not.toThrow();

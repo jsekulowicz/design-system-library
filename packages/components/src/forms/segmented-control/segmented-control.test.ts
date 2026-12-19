@@ -89,7 +89,7 @@ describe('<ds-segmented-control>', () => {
     const events: CustomEvent[] = [];
     el.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 
-    getInnerRadioButton(getSegments(el)[2]).click();
+    getInnerRadioButton(getSegments(el)[2]!).click();
     await el.updateComplete;
 
     expect(el.value).toBe('natural');
@@ -102,7 +102,7 @@ describe('<ds-segmented-control>', () => {
     const events: CustomEvent[] = [];
     el.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 
-    getInnerRadioButton(getSegments(el)[1]).click();
+    getInnerRadioButton(getSegments(el)[1]!).click();
     await el.updateComplete;
 
     expect(events).toHaveLength(0);
@@ -115,7 +115,7 @@ describe('<ds-segmented-control>', () => {
     const events: CustomEvent[] = [];
     el.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 
-    getInnerRadioButton(getSegments(el)[2]).click();
+    getInnerRadioButton(getSegments(el)[2]!).click();
     await el.updateComplete;
 
     expect(events).toHaveLength(0);

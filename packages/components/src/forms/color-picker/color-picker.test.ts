@@ -95,7 +95,7 @@ describe('<ds-color-picker>', () => {
     el.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 
     await openPicker(el);
-    getSwatches(el)[1].click();
+    getSwatches(el)[1]!.click();
     await el.updateComplete;
 
     expect(el.value).toBe('#22C55E');
@@ -181,13 +181,13 @@ describe('<ds-color-picker>', () => {
     const el = await mountColorPicker();
     await openPicker(el);
 
-    getSwatches(el)[0].focus();
-    dispatchKeydown(getSwatches(el)[0], 'ArrowRight');
+    getSwatches(el)[0]!.focus();
+    dispatchKeydown(getSwatches(el)[0]!, 'ArrowRight');
     await getSwatchGroup(el).updateComplete;
 
     expect(getSwatchGroup(el).shadowRoot!.activeElement).toBe(getSwatches(el)[1]);
 
-    dispatchKeydown(getSwatches(el)[1], 'End');
+    dispatchKeydown(getSwatches(el)[1]!, 'End');
     await getSwatchGroup(el).updateComplete;
     const focused = getSwatchGroup(el).shadowRoot!.activeElement as HTMLElement;
     dispatchKeydown(focused, 'Enter');

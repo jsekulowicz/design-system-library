@@ -36,8 +36,8 @@ describe('<ds-color-picker-swatch-group>', () => {
     const group = el.shadowRoot!.querySelector('[role="radiogroup"]')!;
 
     expect(group).toBeTruthy();
-    expect(getSwatches(el)[2].selected).toBe(true);
-    expect(getSwatches(el)[0].value).toBe('#0EA5E9');
+    expect(getSwatches(el)[2]!.selected).toBe(true);
+    expect(getSwatches(el)[0]!.value).toBe('#0EA5E9');
   });
 
   it('emits the selected swatch value', async () => {
@@ -47,7 +47,7 @@ describe('<ds-color-picker-swatch-group>', () => {
       events.push(event as CustomEvent);
     });
 
-    getSwatches(el)[2].click();
+    getSwatches(el)[2]!.click();
 
     expect(events[0]?.detail).toEqual({ value: '#7C3AED' });
   });
@@ -55,8 +55,8 @@ describe('<ds-color-picker-swatch-group>', () => {
   it('moves roving focus through enabled swatches', async () => {
     const el = await mountGroup();
 
-    getSwatches(el)[0].focus();
-    dispatchKeydown(getSwatches(el)[0], 'ArrowRight');
+    getSwatches(el)[0]!.focus();
+    dispatchKeydown(getSwatches(el)[0]!, 'ArrowRight');
     await el.updateComplete;
 
     expect(el.shadowRoot!.activeElement).toBe(getSwatches(el)[2]);

@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { DsSearchableSelect } from './searchable-select.js';
 import './define.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
+import { stubAriaReflection } from '../../test-utils/jsdom-gaps.js';
 import { stubListboxGeometry } from '../../test-utils/listbox-geometry.js';
 
 const OPTIONS = [
@@ -16,9 +17,7 @@ const MANY_OPTIONS = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 beforeAll(() => {
-  const proto = DsSearchableSelect.prototype as unknown as Record<string, () => void>;
-  proto.setAriaLabel = () => {};
-  proto.setAriaDescription = () => {};
+  stubAriaReflection(DsSearchableSelect.prototype);
 });
 
 beforeEach(() => {

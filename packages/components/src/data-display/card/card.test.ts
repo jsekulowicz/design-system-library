@@ -24,9 +24,9 @@ describe('<ds-card>', () => {
         <small slot="footer">Footer</small>
       </ds-card>
     `);
-    const eyebrowSlot = el.shadowRoot!.querySelector('slot[name="eyebrow"]')!;
-    const defaultSlot = el.shadowRoot!.querySelector('.body slot')!;
-    const footerSlot = el.shadowRoot!.querySelector('slot[name="footer"]')!;
+    const eyebrowSlot = el.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="eyebrow"]')!;
+    const defaultSlot = el.shadowRoot!.querySelector<HTMLSlotElement>('.body slot')!;
+    const footerSlot = el.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="footer"]')!;
     const eyebrow = eyebrowSlot.assignedNodes({ flatten: true })[0]?.textContent?.trim();
     const body = defaultSlot
       .assignedNodes({ flatten: true })

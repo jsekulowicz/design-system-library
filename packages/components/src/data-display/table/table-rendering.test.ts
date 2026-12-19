@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vite
 import { html } from 'lit';
 import { DsTable } from './table.js';
 import './define.js';
-import type { TableColumn } from './types.js';
+import type { TableColumn, TableRow } from './types.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
 
 beforeAll(() => {
@@ -11,7 +11,7 @@ beforeAll(() => {
   }
 });
 
-interface Person {
+interface Person extends TableRow {
   id: number;
   name: string;
   salary: number;
@@ -120,7 +120,7 @@ describe('<ds-table>', () => {
     });
     const slot = el.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="loading"]')!;
     const assigned = slot.assignedElements();
-    expect(assigned[0].textContent).toBe('Chargement...');
+    expect(assigned[0]!.textContent).toBe('Chargement...');
   });
 
   describe('clickable rows', () => {

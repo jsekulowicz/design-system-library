@@ -56,17 +56,17 @@ describe('groupData', () => {
     ];
     const groups = groupData(rows, 'period', ['Website', 'Mobile']);
     expect(groups).toHaveLength(2);
-    expect(groups[0].domain).toBe(1);
-    expect(groups[0].values).toEqual({ Website: 3, Mobile: 2 });
-    expect(groups[0].total).toBe(5);
-    expect(groups[1].total).toBe(6);
+    expect(groups[0]!.domain).toBe(1);
+    expect(groups[0]!.values).toEqual({ Website: 3, Mobile: 2 });
+    expect(groups[0]!.total).toBe(5);
+    expect(groups[1]!.total).toBe(6);
   });
 
   it('fills missing or non-numeric values with 0', () => {
     const rows = [{ period: 1, Website: 3 }];
     const groups = groupData(rows, 'period', ['Website', 'Missing']);
-    expect(groups[0].values).toEqual({ Website: 3, Missing: 0 });
-    expect(groups[0].total).toBe(3);
+    expect(groups[0]!.values).toEqual({ Website: 3, Missing: 0 });
+    expect(groups[0]!.total).toBe(3);
   });
 });
 
@@ -74,15 +74,15 @@ describe('computeGroupBands', () => {
   it('splits innerWidth evenly and applies outer padding', () => {
     const bands = computeGroupBands(300, 3, 0.1);
     expect(bands).toHaveLength(3);
-    expect(bands[0].bandWidth).toBe(100);
-    expect(bands[0].innerX).toBeCloseTo(10);
-    expect(bands[0].innerWidth).toBeCloseTo(80);
-    expect(bands[2].x).toBe(200);
+    expect(bands[0]!.bandWidth).toBe(100);
+    expect(bands[0]!.innerX).toBeCloseTo(10);
+    expect(bands[0]!.innerWidth).toBeCloseTo(80);
+    expect(bands[2]!.x).toBe(200);
   });
 
   it('caps the outer gap to keep inner widths non-negative', () => {
     const bands = computeGroupBands(100, 2, 2);
-    expect(bands[0].innerWidth).toBeGreaterThanOrEqual(0);
+    expect(bands[0]!.innerWidth).toBeGreaterThanOrEqual(0);
   });
 
   it('returns no bands when group count is zero', () => {
@@ -95,8 +95,8 @@ describe('computeGroupedBars', () => {
     const bars = computeGroupedBars(10, 60, 3, 2);
     expect(bars).toHaveLength(3);
     bars.forEach((bar) => expect(bar.width).toBeCloseTo((60 - 2 * 2) / 3));
-    expect(bars[0].x).toBe(10);
-    expect(bars[1].x).toBeCloseTo(10 + bars[0].width + 2);
+    expect(bars[0]!.x).toBe(10);
+    expect(bars[1]!.x).toBeCloseTo(10 + bars[0]!.width + 2);
   });
 
   it('clamps to minimum width 1 when space is tight', () => {
@@ -108,11 +108,11 @@ describe('computeGroupedBars', () => {
 describe('computeStackSegments', () => {
   it('stacks heights from the bottom up with monotonically decreasing y', () => {
     const segs = computeStackSegments({ first: 2, second: 3 }, ['first', 'second'], 100, 10);
-    expect(segs[0].height).toBeCloseTo(20);
-    expect(segs[1].height).toBeCloseTo(30);
-    expect(segs[0].y).toBeCloseTo(80);
-    expect(segs[1].y).toBeCloseTo(50);
-    expect(segs[1].y).toBeLessThan(segs[0].y);
+    expect(segs[0]!.height).toBeCloseTo(20);
+    expect(segs[1]!.height).toBeCloseTo(30);
+    expect(segs[0]!.y).toBeCloseTo(80);
+    expect(segs[1]!.y).toBeCloseTo(50);
+    expect(segs[1]!.y).toBeLessThan(segs[0]!.y);
   });
 
   it('sums heights proportional to total over yMax', () => {
@@ -123,13 +123,13 @@ describe('computeStackSegments', () => {
 
   it('returns zero-height segments when yMax or innerHeight is 0', () => {
     const segs = computeStackSegments({ first: 2 }, ['first'], 0, 10);
-    expect(segs[0].height).toBe(0);
+    expect(segs[0]!.height).toBe(0);
   });
 
   it('falls back missing keys to 0 in both normal and zero-height paths', () => {
     const regular = computeStackSegments({ first: 2 }, ['first', 'second'], 100, 10);
-    expect(regular[1].value).toBe(0);
+    expect(regular[1]!.value).toBe(0);
     const empty = computeStackSegments({}, ['missing'], 0, 0);
-    expect(empty[0].value).toBe(0);
+    expect(empty[0]!.value).toBe(0);
   });
 });

@@ -37,7 +37,7 @@ describe('<ds-radio>', () => {
       '<div><ds-radio name="plan" radio-value="a">A</ds-radio><ds-radio name="plan" radio-value="b" checked>B</ds-radio></div>',
     );
     const radios = Array.from(document.body.querySelectorAll<DsRadio>('ds-radio'));
-    const [first, second] = radios;
+    const [first, second] = radios as [DsRadio, DsRadio];
     const events: CustomEvent[] = [];
     first.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Mock } from 'vitest';
 import { isOutsideOf, OutsidePressWatcher } from './outside-press.js';
 
 const POINTER_CLICK = { bubbles: true, composed: true, detail: 1 };
@@ -12,7 +13,7 @@ function press(pressed: Element, released: Element, clicked: Element, init: Mous
 describe('OutsidePressWatcher', () => {
   let inside: HTMLElement;
   let outside: HTMLElement;
-  let onOutsidePress: ReturnType<typeof vi.fn>;
+  let onOutsidePress: Mock<() => void>;
   let watcher: OutsidePressWatcher;
 
   beforeEach(() => {

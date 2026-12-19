@@ -21,6 +21,10 @@ function getStepElements(el: DsStepList): NodeListOf<HTMLLIElement> {
   return el.shadowRoot!.querySelectorAll<HTMLLIElement>('[part="step"]');
 }
 
+function getStepButton(el: DsStepList, index: number): HTMLButtonElement {
+  return getStepElements(el)[index]!.querySelector('button')!;
+}
+
 function selectedIndex(event: Event): number {
   return (event as CustomEvent<{ index: number }>).detail.index;
 }
@@ -41,24 +45,24 @@ describe('<ds-step-list>', () => {
   it('marks every step before the current index done', async () => {
     const el = await mountStepList({ currentIndex: 2 });
     const steps = getStepElements(el);
-    expect(steps[0].getAttribute('data-status')).toBe('done');
-    expect(steps[1].getAttribute('data-status')).toBe('done');
-    expect(steps[2].getAttribute('data-status')).toBe('current');
+    expect(steps[0]!.getAttribute('data-status')).toBe('done');
+    expect(steps[1]!.getAttribute('data-status')).toBe('done');
+    expect(steps[2]!.getAttribute('data-status')).toBe('current');
   });
 
   it('leaves steps after the current index upcoming', async () => {
     const el = await mountStepList({ currentIndex: 0 });
     const steps = getStepElements(el);
-    expect(steps[1].getAttribute('data-status')).toBe('upcoming');
-    expect(steps[2].getAttribute('data-status')).toBe('upcoming');
+    expect(steps[1]!.getAttribute('data-status')).toBe('upcoming');
+    expect(steps[2]!.getAttribute('data-status')).toBe('upcoming');
   });
 
   it('marks aria-current="step" only on the current step', async () => {
     const el = await mountStepList({ currentIndex: 1 });
     const steps = getStepElements(el);
-    expect(steps[0].querySelector('[aria-current]')).toBeNull();
-    expect(steps[1].querySelector('[aria-current="step"]')).not.toBeNull();
-    expect(steps[2].querySelector('[aria-current]')).toBeNull();
+    expect(steps[0]!.querySelector('[aria-current]')).toBeNull();
+    expect(steps[1]!.querySelector('[aria-current="step"]')).not.toBeNull();
+    expect(steps[2]!.querySelector('[aria-current]')).toBeNull();
   });
 
   it("keeps a step's number out of its name, as a done step's checkmark already is", async () => {
@@ -71,7 +75,7 @@ describe('<ds-step-list>', () => {
   it('fires ds-step-select with the index of a done step the reader clicks', async () => {
     const el = await mountStepList({ currentIndex: 2 });
     const selected = collectSelections(el);
-    const doneButton = getStepElements(el)[0].querySelector('button')!;
+    const doneButton = getStepButton(el, 0);
     doneButton.click();
     expect(selected).toEqual([0]);
   });
@@ -80,7 +84,7 @@ describe('<ds-step-list>', () => {
     const el = await mountStepList({ currentIndex: 0 });
     const selected = collectSelections(el);
 
-    getStepElements(el)[2].querySelector('button')!.click();
+    getStepButton(el, 2).click();
 
     expect(selected).toEqual([2]);
   });
@@ -88,7 +92,7 @@ describe('<ds-step-list>', () => {
   it('keeps focus on the step the reader moves onto, so the keyboard does not fall back to the top of the page', async () => {
     const el = await mountStepList({ currentIndex: 1 });
     followSelections(el);
-    const doneStep = getStepElements(el)[0].querySelector('button')!;
+    const doneStep = getStepButton(el, 0);
 
     doneStep.focus();
     doneStep.click();
@@ -101,7 +105,7 @@ describe('<ds-step-list>', () => {
   it('leaves the step the reader is already on out of the tab order in both layouts, and selects nothing', async () => {
     const el = await mountStepList({ currentIndex: 1 });
     const selected = collectSelections(el);
-    const step = getStepElements(el)[1].querySelector('button')!;
+    const step = getStepButton(el, 1);
     const segment = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('[part="segment"]')[1]!;
 
     step.click();

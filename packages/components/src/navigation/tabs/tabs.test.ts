@@ -51,14 +51,14 @@ describe('<ds-tabs>', () => {
     const panels = Array.from(el.querySelectorAll<DsTabPanel>('ds-tab-panel'));
 
     expect(el.value).toBe('overview');
-    expect(tabs[0].selected).toBe(true);
-    expect(tabs[0].tabIndex).toBe(0);
-    expect(tabs[1].selected).toBe(false);
-    expect(tabs[1].tabIndex).toBe(-1);
-    expect(tabs[0].getAttribute('aria-controls')).toContain('overview');
-    expect(panels[0].active).toBe(true);
-    expect(panels[1].active).toBe(false);
-    expect(panels[0].getAttribute('aria-labelledby')).toContain('overview');
+    expect(tabs[0]!.selected).toBe(true);
+    expect(tabs[0]!.tabIndex).toBe(0);
+    expect(tabs[1]!.selected).toBe(false);
+    expect(tabs[1]!.tabIndex).toBe(-1);
+    expect(tabs[0]!.getAttribute('aria-controls')).toContain('overview');
+    expect(panels[0]!.active).toBe(true);
+    expect(panels[1]!.active).toBe(false);
+    expect(panels[0]!.getAttribute('aria-labelledby')).toContain('overview');
   });
 
   it('changes value on ds-tab-activate and does not leak that event outside', async () => {

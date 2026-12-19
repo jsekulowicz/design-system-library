@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { DsBarChart } from './bar-chart.js';
-import type { BarChartSeries } from './types.js';
+import type { BarChartRow, BarChartSeries } from './types.js';
 import './define.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
 
@@ -16,7 +16,7 @@ beforeAll(() => {
   } as unknown as RO;
 });
 
-interface MetricRow {
+interface MetricRow extends BarChartRow {
   period: number;
   Website: number;
   Mobile: number;
@@ -130,7 +130,7 @@ describe('<ds-bar-chart>', () => {
     const table = el.shadowRoot!.querySelector('.visually-hidden table')!;
     const rows = table.querySelectorAll('tbody tr');
     expect(rows).toHaveLength(3);
-    const first = rows[0];
+    const first = rows[0]!;
     expect(first.querySelector('th')?.textContent?.trim()).toBe('1');
     expect(first.querySelectorAll('td')).toHaveLength(3);
   });
@@ -138,7 +138,7 @@ describe('<ds-bar-chart>', () => {
   it('includes a total column in the hidden table when stacked', async () => {
     const el = await mountBarChart({ stacked: true });
     const headerCells = el.shadowRoot!.querySelectorAll('.visually-hidden table thead th');
-    expect(headerCells[headerCells.length - 1].textContent?.trim()).toBe('Total');
+    expect(headerCells[headerCells.length - 1]!.textContent?.trim()).toBe('Total');
   });
 
   it('moves active group with ArrowRight / ArrowLeft / Home / End', async () => {

@@ -1,10 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { DsBarChart } from './bar-chart.js';
-import type { BarChartSeries } from './types.js';
+import type { BarChartRow, BarChartSeries } from './types.js';
 import './define.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
 
-interface MetricRow {
+interface MetricRow extends BarChartRow {
   period: number;
   Website: number;
   Mobile: number;

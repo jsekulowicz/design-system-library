@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { DsSearchableSelect } from './searchable-select.js';
 import './define.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
+import { stubAriaReflection } from '../../test-utils/jsdom-gaps.js';
 
 const OPTIONS = [
   { value: '', label: 'None' },
@@ -10,9 +11,7 @@ const OPTIONS = [
   { value: 'angular', label: 'Angular', disabled: true },
 ];
 beforeAll(() => {
-  const proto = DsSearchableSelect.prototype as unknown as Record<string, () => void>;
-  proto.setAriaLabel = () => {};
-  proto.setAriaDescription = () => {};
+  stubAriaReflection(DsSearchableSelect.prototype);
 });
 
 beforeEach(() => {

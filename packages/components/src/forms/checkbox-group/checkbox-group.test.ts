@@ -44,20 +44,20 @@ describe('<ds-checkbox-group>', () => {
 
     const checkboxes = Array.from(el.querySelectorAll<DsCheckbox>('ds-checkbox'));
     expect(checkboxes).toHaveLength(2);
-    expect(checkboxes[0].getAttribute('name')).toBe('feature');
-    expect(checkboxes[0].hasAttribute('required')).toBe(true);
-    expect(checkboxes[0].hasAttribute('disabled')).toBe(true);
+    expect(checkboxes[0]!.getAttribute('name')).toBe('feature');
+    expect(checkboxes[0]!.hasAttribute('required')).toBe(true);
+    expect(checkboxes[0]!.hasAttribute('disabled')).toBe(true);
 
     el.value = ['a'];
     await el.updateComplete;
-    expect(checkboxes[0].hasAttribute('checked')).toBe(true);
-    expect(checkboxes[1].hasAttribute('checked')).toBe(false);
+    expect(checkboxes[0]!.hasAttribute('checked')).toBe(true);
+    expect(checkboxes[1]!.hasAttribute('checked')).toBe(false);
 
     el.required = false;
     el.disabled = false;
     await el.updateComplete;
-    expect(checkboxes[0].hasAttribute('required')).toBe(false);
-    expect(checkboxes[0].hasAttribute('disabled')).toBe(false);
+    expect(checkboxes[0]!.hasAttribute('required')).toBe(false);
+    expect(checkboxes[0]!.hasAttribute('disabled')).toBe(false);
   });
 
   it('collects selected values on child ds-change and emits group ds-change', async () => {
@@ -68,14 +68,14 @@ describe('<ds-checkbox-group>', () => {
       </ds-checkbox-group>
     `);
     const checkboxes = Array.from(el.querySelectorAll<DsCheckbox>('ds-checkbox'));
-    checkboxes[0].checked = true;
-    checkboxes[1].checked = false;
+    checkboxes[0]!.checked = true;
+    checkboxes[1]!.checked = false;
     el.invalid = true;
 
     const events: CustomEvent[] = [];
     el.addEventListener('ds-change', (event) => events.push(event as CustomEvent));
 
-    checkboxes[0].dispatchEvent(new CustomEvent('ds-change', { bubbles: true, composed: true }));
+    checkboxes[0]!.dispatchEvent(new CustomEvent('ds-change', { bubbles: true, composed: true }));
     await el.updateComplete;
 
     expect(el.value).toEqual(['a']);
@@ -91,14 +91,14 @@ describe('<ds-checkbox-group>', () => {
       </ds-checkbox-group>
     `);
     const checkboxes = Array.from(el.querySelectorAll<DsCheckbox>('ds-checkbox')) as Array<
-      DsCheckbox & { checkboxValue?: string }
+      Omit<DsCheckbox, 'checkboxValue'> & { checkboxValue?: string }
     >;
-    checkboxes[0].checkboxValue = undefined;
-    checkboxes[1].checkboxValue = undefined;
-    checkboxes[0].checked = true;
-    checkboxes[1].checked = true;
+    checkboxes[0]!.checkboxValue = undefined;
+    checkboxes[1]!.checkboxValue = undefined;
+    checkboxes[0]!.checked = true;
+    checkboxes[1]!.checked = true;
 
-    checkboxes[0].dispatchEvent(new CustomEvent('ds-change', { bubbles: true, composed: true }));
+    checkboxes[0]!.dispatchEvent(new CustomEvent('ds-change', { bubbles: true, composed: true }));
     await el.updateComplete;
 
     expect(el.value).toEqual(['from-attr']);
@@ -119,8 +119,8 @@ describe('<ds-checkbox-group>', () => {
     await el.updateComplete;
 
     const checkboxes = Array.from(el.querySelectorAll<DsCheckbox>('ds-checkbox'));
-    expect(checkboxes[0].hasAttribute('checked')).toBe(false);
-    expect(checkboxes[1].hasAttribute('checked')).toBe(true);
+    expect(checkboxes[0]!.hasAttribute('checked')).toBe(false);
+    expect(checkboxes[1]!.hasAttribute('checked')).toBe(true);
   });
 
   it('ignores ds-change events dispatched by the group itself', async () => {
@@ -144,7 +144,9 @@ describe('<ds-checkbox-group>', () => {
         <ds-checkbox>A</ds-checkbox>
       </ds-checkbox-group>
     `);
-    const checkbox = el.querySelector<DsCheckbox>('ds-checkbox') as DsCheckbox & { checkboxValue?: string };
+    const checkbox = el.querySelector<DsCheckbox>('ds-checkbox') as Omit<DsCheckbox, 'checkboxValue'> & {
+      checkboxValue?: string;
+    };
     checkbox.checkboxValue = undefined;
     el.value = [];
     await el.updateComplete;

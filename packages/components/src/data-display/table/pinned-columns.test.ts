@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { resolvePinnedColumns } from './pinned-columns.js';
-import type { TableColumn } from './types.js';
+import type { TableColumn, TableRow } from './types.js';
 
-interface Row {
+interface Row extends TableRow {
   a: string;
   b: string;
   c: string;
@@ -54,7 +54,7 @@ describe('resolvePinnedColumns', () => {
     ];
     const resolved = resolvePinnedColumns(columns, ['a', 'b']);
     expect(getColumnOrder(resolved)).toEqual(['a', 'b']);
-    expect(resolved[0].indexInPinnedRegion).toBe(0);
-    expect(resolved[1].indexInPinnedRegion).toBeNull();
+    expect(resolved[0]!.indexInPinnedRegion).toBe(0);
+    expect(resolved[1]!.indexInPinnedRegion).toBeNull();
   });
 });

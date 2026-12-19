@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vite
 import { html } from 'lit';
 import { DsTable } from './table.js';
 import './define.js';
-import type { TableColumn, TableSortState } from './types.js';
+import type { TableColumn, TableRow, TableSortState } from './types.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
 
 beforeAll(() => {
@@ -11,7 +11,7 @@ beforeAll(() => {
   }
 });
 
-interface Person {
+interface Person extends TableRow {
   id: number;
   name: string;
   salary: number;
@@ -48,8 +48,8 @@ describe('<ds-table>', () => {
     const el = await mountTable();
     const rows = el.shadowRoot!.querySelectorAll('tbody tr');
     expect(rows).toHaveLength(2);
-    expect(rows[0].textContent).toContain('Ada');
-    expect(rows[0].textContent).toContain('100');
+    expect(rows[0]!.textContent).toContain('Ada');
+    expect(rows[0]!.textContent).toContain('100');
   });
 
   it('reflects the scroll-body attribute', async () => {
@@ -60,8 +60,8 @@ describe('<ds-table>', () => {
   it('applies align class to cells', async () => {
     const el = await mountTable();
     const cells = el.shadowRoot!.querySelectorAll('tbody tr:first-child td');
-    expect(cells[0].classList.contains('align-left')).toBe(true);
-    expect(cells[1].classList.contains('align-right')).toBe(true);
+    expect(cells[0]!.classList.contains('align-left')).toBe(true);
+    expect(cells[1]!.classList.contains('align-right')).toBe(true);
   });
 
   it('defaults to stacked responsive mode', async () => {
@@ -82,8 +82,8 @@ describe('<ds-table>', () => {
   it('adds column labels to cells for stacked mobile layout', async () => {
     const el = await mountTable();
     const cells = el.shadowRoot!.querySelectorAll('tbody tr:first-child td');
-    expect(cells[0].getAttribute('data-label')).toBe('Name');
-    expect(cells[1].getAttribute('data-label')).toBe('Salary');
+    expect(cells[0]!.getAttribute('data-label')).toBe('Name');
+    expect(cells[1]!.getAttribute('data-label')).toBe('Salary');
   });
 
   it('calls column.render(row, index) when provided', async () => {
@@ -186,27 +186,27 @@ describe('<ds-table>', () => {
     const sortState: TableSortState = { name: 'name', direction: 'asc' };
     const el = await mountTable({ sortState });
     const headers = el.shadowRoot!.querySelectorAll('thead th');
-    expect(headers[0].getAttribute('aria-sort')).toBe('ascending');
-    expect(headers[1].hasAttribute('aria-sort')).toBe(false);
+    expect(headers[0]!.getAttribute('aria-sort')).toBe('ascending');
+    expect(headers[1]!.hasAttribute('aria-sort')).toBe(false);
   });
 
   it('omits aria-sort on sortable columns when no sort state matches', async () => {
     const el = await mountTable();
     const headers = el.shadowRoot!.querySelectorAll('thead th');
-    expect(headers[0].hasAttribute('aria-sort')).toBe(false);
+    expect(headers[0]!.hasAttribute('aria-sort')).toBe(false);
   });
 
   it('treats a blank sort state as unsorted', async () => {
     const el = await mountTable({ sortState: { name: '', direction: null } });
     const headers = el.shadowRoot!.querySelectorAll('thead th');
-    expect(headers[0].hasAttribute('aria-sort')).toBe(false);
+    expect(headers[0]!.hasAttribute('aria-sort')).toBe(false);
   });
 
   it('sets aria-sort="descending" for desc sort direction', async () => {
     const sortState: TableSortState = { name: 'name', direction: 'desc' };
     const el = await mountTable({ sortState });
     const headers = el.shadowRoot!.querySelectorAll('thead th');
-    expect(headers[0].getAttribute('aria-sort')).toBe('descending');
+    expect(headers[0]!.getAttribute('aria-sort')).toBe('descending');
   });
 
   it('renders empty text for nullish cell values', async () => {

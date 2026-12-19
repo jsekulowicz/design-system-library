@@ -23,7 +23,7 @@ describe('<ds-skeleton>', () => {
     const el = await mountWithProps<DsSkeleton>('<ds-skeleton></ds-skeleton>', { lines: 3 });
     const items = el.shadowRoot!.querySelectorAll<HTMLElement>('[part="item"]');
     expect(items).toHaveLength(3);
-    expect(items[2].getAttribute('style')).toContain('--ds-skeleton-item-width: 72%');
+    expect(items[2]!.getAttribute('style')).toContain('--ds-skeleton-item-width: 72%');
   });
 
   it('applies custom dimensions through CSS properties', async () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { DsTable } from './table.js';
 import './define.js';
-import type { TableColumn } from './types.js';
+import type { TableColumn, TableRow } from './types.js';
 import { mountWithProps, resetTestDom } from '../../test-utils/mount.js';
 
 beforeAll(() => {
@@ -10,7 +10,7 @@ beforeAll(() => {
   }
 });
 
-interface Person {
+interface Person extends TableRow {
   id: number;
   name: string;
   salary: number;
@@ -95,8 +95,8 @@ describe('<ds-table>', () => {
       const el = await mountTable({ columns: WIDE, rows: WIDE_ROWS, pinnedColumns: ['salary'] });
       expect(getHeaderNames(el)).toEqual(['Salary', 'Name', 'Role']);
       const cells = el.shadowRoot!.querySelectorAll('tbody tr:first-child td');
-      expect(cells[0].classList.contains('pinned')).toBe(true);
-      expect(cells[1].classList.contains('pinned')).toBe(false);
+      expect(cells[0]!.classList.contains('pinned')).toBe(true);
+      expect(cells[1]!.classList.contains('pinned')).toBe(false);
     });
 
     it('preserves the original relative order of pinned columns', async () => {
@@ -107,10 +107,10 @@ describe('<ds-table>', () => {
     it('marks only the last pinned column with pin-edge and sets the left offset var', async () => {
       const el = await mountTable({ columns: WIDE, rows: WIDE_ROWS, pinnedColumns: ['name', 'salary'] });
       const headers = el.shadowRoot!.querySelectorAll('thead th');
-      expect(headers[0].classList.contains('pin-edge')).toBe(false);
-      expect(headers[0].getAttribute('style')).toContain('--ds-table-pin-left-0');
-      expect(headers[1].classList.contains('pin-edge')).toBe(true);
-      expect(headers[1].getAttribute('style')).toContain('--ds-table-pin-left-1');
+      expect(headers[0]!.classList.contains('pin-edge')).toBe(false);
+      expect(headers[0]!.getAttribute('style')).toContain('--ds-table-pin-left-0');
+      expect(headers[1]!.classList.contains('pin-edge')).toBe(true);
+      expect(headers[1]!.getAttribute('style')).toContain('--ds-table-pin-left-1');
     });
 
     it('reorders the colgroup to match the pinned order', async () => {
@@ -120,7 +120,7 @@ describe('<ds-table>', () => {
       ];
       const el = await mountTable({ columns, rows: WIDE_ROWS, pinnedColumns: ['salary'] });
       const cols = el.shadowRoot!.querySelectorAll('colgroup col');
-      expect(cols[0].getAttribute('style')).toContain('width: 80px');
+      expect(cols[0]!.getAttribute('style')).toContain('width: 80px');
     });
 
     it('ignores unknown and pinnable:false columns', async () => {

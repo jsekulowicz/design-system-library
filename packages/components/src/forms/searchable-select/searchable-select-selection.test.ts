@@ -79,8 +79,8 @@ describe('<ds-searchable-select>', () => {
       const el = await mountSearchableSelect({ multiple: true, values: ['react', 'vue'] });
       const tiles = el.shadowRoot!.querySelectorAll('.tile[data-value]');
       expect(tiles).toHaveLength(2);
-      expect(tiles[0].querySelector('.tile-label')?.textContent?.trim()).toBe('React');
-      expect(tiles[1].querySelector('.tile-label')?.textContent?.trim()).toBe('Vue');
+      expect(tiles[0]!.querySelector('.tile-label')?.textContent?.trim()).toBe('React');
+      expect(tiles[1]!.querySelector('.tile-label')?.textContent?.trim()).toBe('Vue');
     });
 
     it('removes a tile when its remove button is clicked', async () => {
