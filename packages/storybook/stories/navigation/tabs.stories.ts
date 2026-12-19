@@ -63,7 +63,9 @@ export const TabPlayground: Story = {
   },
   render: function render(args) {
     return html`
-      <ds-tab .value=${args['value']} ?selected=${args['selected']} ?disabled=${args['disabled']}> Overview </ds-tab>
+      <div role="tablist" aria-label="Tab preview">
+        <ds-tab .value=${args['value']} ?selected=${args['selected']} ?disabled=${args['disabled']}> Overview </ds-tab>
+      </div>
     `;
   },
 };
