@@ -84,7 +84,7 @@ describe('<ds-breadcrumb>', () => {
     expect(list.getAttribute('role')).toBe('list');
   });
 
-  it("seats trailing content in the trail's own row", async () => {
+  it('seats trailing content in the navigation row, right after the list', async () => {
     const el = await mountBreadcrumb(`
       <ds-breadcrumb-item href="/">Home</ds-breadcrumb-item>
       <ds-breadcrumb-item>Page</ds-breadcrumb-item>
@@ -92,17 +92,17 @@ describe('<ds-breadcrumb>', () => {
     `);
     const wrapper = el.shadowRoot!.querySelector('[part="trailing"]')!;
 
-    expect(wrapper.parentElement!.tagName).toBe('OL');
+    expect(wrapper.parentElement!.tagName).toBe('NAV');
     expect((wrapper.querySelector('slot') as HTMLSlotElement).assignedElements()).toHaveLength(1);
   });
 
-  it('keeps trailing content out of the list semantics', async () => {
+  it('keeps trailing content out of the list, where only list items are allowed', async () => {
     const el = await mountBreadcrumb(`
       <ds-breadcrumb-item>Page</ds-breadcrumb-item>
       <button slot="trailing">About</button>
     `);
 
-    expect(el.shadowRoot!.querySelector('[part="trailing"]')!.getAttribute('role')).toBe('none');
+    expect(el.shadowRoot!.querySelector('ol')!.querySelector('[part="trailing"]')).toBeNull();
   });
 
   it('leaves trailing content out of the crumb sync', async () => {

@@ -9,17 +9,20 @@ export const breadcrumbStyles = css`
   }
 
   nav {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-1);
   }
 
   ol {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--ds-space-1);
+    min-width: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
   ::slotted(ds-breadcrumb-item) {
