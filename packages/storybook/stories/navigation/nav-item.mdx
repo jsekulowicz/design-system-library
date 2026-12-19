@@ -14,13 +14,15 @@ A single navigation link. Renders an `<a>` (or `<span>` when disabled) with opti
 
 ## Anatomy
 
-The item is a navigation link with an optional `icon` slot and a text label. Its `current` state provides both the visible selection treatment and `aria-current="page"`.
+The item is a navigation link with an optional `icon` slot and a text label. Its `current` state provides both the visible selection treatment and `aria-current="page"`. Each item is a list item, so place it in a `ds-sidenav`, a `ds-nav-group`, or an element with `role="list"`.
 
 ```html
-<ds-nav-item href="/" current>
-  <ds-icon slot="icon" name="home" size="lg"></ds-icon>
-  Home
-</ds-nav-item>
+<div role="list">
+  <ds-nav-item href="/" current>
+    <ds-icon slot="icon" name="home" size="lg"></ds-icon>
+    Home
+  </ds-nav-item>
+</div>
 ```
 
 Items live in `ds-sidenav` as a flex column. When the closest ancestor is a `ds-sidenav[collapsed]`, the label is visually clipped - only the icon remains visible. The accessible name is preserved.

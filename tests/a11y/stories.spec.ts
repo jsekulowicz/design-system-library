@@ -1,56 +1,43 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readStoryIds } from './story-index';
 
-const stories = [
-  'actions-button--variants',
-  'data-display-badge--tones',
-  'actions-link--variants',
-  'data-display-list--navigation-links',
-  'navigation-menu--with-header-footer',
-  'data-display-divider--inline-with-text',
-  'forms-segmentedcontrol--with-icons',
-  'forms-segmentedcontrol--icon-only-options',
-  'overlays-tooltip--viewport-constraint',
-  'overlays-tooltip--inline-in-text',
-  'forms-textfield--playground',
-  'forms-rangeinput--playground',
-  'forms-rangeinput--with-value',
-  'forms-rangeinput--range',
-  'forms-rangeinput--range-with-named-steps',
-  'forms-checkbox--states',
-  'forms-checkbox--wrapping-label',
-  'forms-radio--group',
-  'forms-radio--wrapping-label',
-  'forms-select--playground',
-  'forms-select--multiple',
-  'forms-searchableselect--multiple-countries',
-  'forms-textfield--with-description',
-  'forms-textfield--clearable',
-  'data-display-card--playground',
-  'forms-colorpicker--playground',
-  'feedback-alert--tones',
-  'data-display-piechart--playground',
-  'data-display-piechart--donut',
-  'data-display-barchart--grouped',
-  'data-display-heatmapcalendar--activity',
-  'data-display-heatmapcalendar--day-details',
-  'forms-form--account-details',
-  'navigation-sidenav--collapse-toggle',
-  'foundations-spacing--scale',
-  'foundations-theming--overridable-tokens',
-  'foundations-tokens--shape',
-  'foundations-tokens--motion',
-  'foundations-tokens--breakpoints-and-z-index',
-  'foundations-typography--type-scale',
-  'foundations-typography--size-guidance',
-  'foundations-typography--font-weights',
-  'foundations-typography--letter-spacing',
+const reasonsForLeavingStoriesOut = new Map<string, string>();
+
+const storiesOpenedFirst = [
+  { id: 'overlays-dialog--playground', trigger: 'ds-button:has-text("Open dialog")', panel: 'ds-dialog dialog[open]' },
+  { id: 'overlays-drawer--playground', trigger: 'ds-button:has-text("Open drawer")', panel: 'ds-drawer dialog[open]' },
+  { id: 'navigation-menubutton--playground', trigger: '[slot="trigger"]', panel: 'ds-menu-item' },
+  {
+    id: 'overlays-popoverbutton--slotted-trigger',
+    trigger: '[slot="trigger"]',
+    panel: 'section[aria-label="Notifications"]',
+  },
 ];
+
+const storyIds = readStoryIds();
+const stories = storyIds.filter((id) => !reasonsForLeavingStoriesOut.has(id));
+
+test('@a11y the axe lists name only stories that exist in the Storybook index', () => {
+  const listedIds = [...reasonsForLeavingStoriesOut.keys(), ...storiesOpenedFirst.map(({ id }) => id)];
+
+  expect(listedIds.filter((id) => !storyIds.includes(id))).toEqual([]);
+});
 
 for (const id of stories) {
   test(`@a11y ${id} has no axe violations`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}&viewMode=story`);
     await page.locator('body').waitFor();
+    const results = await analyzeStory(page);
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+}
+
+for (const { id, trigger, panel } of storiesOpenedFirst) {
+  test(`@a11y ${id} has no axe violations while open`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${id}&viewMode=story`);
+    await page.locator(trigger).first().click();
+    await expect(page.locator(panel).first()).toBeVisible();
     const results = await analyzeStory(page);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });

@@ -40,35 +40,39 @@ type Story = StoryObj;
 export const Basic: Story = {
   render: function render(args) {
     return html`
-      <ds-nav-item
-        .href=${args['href']}
-        .target=${args['target']}
-        .rel=${args['rel']}
-        ?current=${args['current']}
-        ?disabled=${args['disabled']}
-        ?loading=${args['loading']}
-        ?compact=${args['compact']}
-        .compactHoverTooltipDelay=${args['compactHoverTooltipDelay']}
-      >
-        <ds-icon slot="icon" name="home" size="lg"></ds-icon>
-        Documentation
-      </ds-nav-item>
+      <div role="list">
+        <ds-nav-item
+          .href=${args['href']}
+          .target=${args['target']}
+          .rel=${args['rel']}
+          ?current=${args['current']}
+          ?disabled=${args['disabled']}
+          ?loading=${args['loading']}
+          ?compact=${args['compact']}
+          .compactHoverTooltipDelay=${args['compactHoverTooltipDelay']}
+        >
+          <ds-icon slot="icon" name="home" size="lg"></ds-icon>
+          Documentation
+        </ds-nav-item>
+      </div>
     `;
   },
 };
 
 export const WithIcon: Story = {
   render: () => html`
-    <ds-nav-item href="/">
-      <ds-icon slot="icon" name="home" size="lg"></ds-icon>
-      Home
-    </ds-nav-item>
+    <div role="list">
+      <ds-nav-item href="/">
+        <ds-icon slot="icon" name="home" size="lg"></ds-icon>
+        Home
+      </ds-nav-item>
+    </div>
   `,
 };
 
 export const Current: Story = {
   render: () => html`
-    <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
+    <div role="list" style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
       <ds-nav-item href="/">
         <ds-icon slot="icon" name="home" size="lg"></ds-icon>
         Home
@@ -83,22 +87,26 @@ export const Current: Story = {
 
 export const Disabled: Story = {
   render: () => html`
-    <ds-nav-item href="/billing" disabled>
-      <ds-icon slot="icon" name="cog-6-tooth" size="lg"></ds-icon>
-      Billing (coming soon)
-    </ds-nav-item>
+    <div role="list">
+      <ds-nav-item href="/billing" disabled>
+        <ds-icon slot="icon" name="cog-6-tooth" size="lg"></ds-icon>
+        Billing (coming soon)
+      </ds-nav-item>
+    </div>
   `,
 };
 
 export const NewTab: Story = {
   render: () => html`
-    <ds-nav-item href="https://example.com" target="_blank" rel="noopener"> External docs </ds-nav-item>
+    <div role="list">
+      <ds-nav-item href="https://example.com" target="_blank" rel="noopener"> External docs </ds-nav-item>
+    </div>
   `,
 };
 
 export const Compact: Story = {
   render: () => html`
-    <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:64px">
+    <div role="list" style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:64px">
       <ds-nav-item href="/" compact current compact-hover-tooltip-delay="1000">
         <ds-icon slot="icon" name="home" size="lg"></ds-icon>
         Home
@@ -117,7 +125,7 @@ export const Compact: Story = {
 
 export const RichCompactTooltip: Story = {
   render: () => html`
-    <div style="width:64px">
+    <div role="list" style="width:64px">
       <ds-nav-item href="/quick-play" compact compact-hover-tooltip-delay="0">
         <ds-icon slot="icon" name="home" size="lg"></ds-icon>
         Quick play
