@@ -21,6 +21,7 @@ export const semanticLight = {
     'bg-subtle': color.ink[900],
     'bg-muted': color.ink[800],
     'bg-inverse': color.ink[0],
+    backdrop: color.alpha.inkBackdrop,
     fg: color.ink[0],
     'fg-muted': color.ink[400],
     'fg-subtle': color.ink[300],

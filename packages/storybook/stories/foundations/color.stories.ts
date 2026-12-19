@@ -64,6 +64,11 @@ const GROUPS: Group[] = [
         label: 'Background inverse',
         desc: 'Reverse surface for tooltips and dark panels.',
       },
+      {
+        token: '--ds-color-backdrop',
+        label: 'Backdrop',
+        desc: 'Dims the page behind dialogs and drawers.',
+      },
     ],
   },
   {

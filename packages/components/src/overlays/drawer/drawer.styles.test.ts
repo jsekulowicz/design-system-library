@@ -19,4 +19,8 @@ describe('the drawer styles', () => {
   it("center the title text with flex so the heading's line height cannot inflate the row", () => {
     expect(getDeclarationsOf(drawerStyles, '.title-text')).toContain('display: flex');
   });
+
+  it('dim the page with the backdrop token, so themes can change it', () => {
+    expect(getDeclarationsOf(drawerStyles, 'dialog::backdrop')).toContain('background: var(--ds-color-backdrop)');
+  });
 });

@@ -55,7 +55,7 @@ export const drawerStyles = css`
     width: min(28rem, 90vw);
   }
   dialog::backdrop {
-    background: rgb(15 23 42 / 0.55);
+    background: var(--ds-color-backdrop);
   }
   ds-card {
     flex: 1;

@@ -15,6 +15,7 @@ export const semanticDark = {
     'bg-subtle': '#2B2D2E',
     'bg-muted': '#363839',
     'bg-inverse': color.ink[1000],
+    backdrop: color.alpha.blackBackdrop,
     fg: color.ink[900],
     'fg-muted': color.ink[600],
     'fg-subtle': color.ink[500],

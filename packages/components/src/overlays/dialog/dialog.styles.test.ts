@@ -11,4 +11,8 @@ describe('the dialog styles', () => {
   it('cap the card height explicitly, since percentage heights do not resolve through the block host of the card', () => {
     expect(getDeclarationsOf(dialogStyles, 'ds-card::part(card)')).toContain('max-height: var(--ds-dialog-max-height');
   });
+
+  it('dim the page with the backdrop token, so themes can change it', () => {
+    expect(getDeclarationsOf(dialogStyles, 'dialog::backdrop')).toContain('background: var(--ds-color-backdrop)');
+  });
 });

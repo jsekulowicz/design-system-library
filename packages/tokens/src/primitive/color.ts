@@ -46,6 +46,8 @@ export const color = {
     paperSubtle: 'rgba(242, 239, 234, 0.06)',
     focusRing: 'rgba(74, 114, 204, 0.35)',
     dangerFocusRing: 'rgba(178, 26, 10, 0.3)',
+    inkBackdrop: 'rgba(15, 23, 42, 0.55)',
+    blackBackdrop: 'rgba(0, 0, 0, 0.6)',
   },
 } as const;
 

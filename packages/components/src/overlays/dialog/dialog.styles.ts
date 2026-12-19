@@ -29,7 +29,7 @@ export const dialogStyles = css`
     max-width: var(--ds-dialog-max-width, 800px);
   }
   dialog::backdrop {
-    background: rgb(15 23 42 / 0.55);
+    background: var(--ds-color-backdrop);
   }
   ds-card {
     flex: 1;
