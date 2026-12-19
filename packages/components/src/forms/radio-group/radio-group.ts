@@ -4,6 +4,7 @@ import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { resolveRovingTarget } from '../../shared/roving-focus.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
+import { GroupDisabledTracker } from '../../shared/group-disabled.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 type RadioEl = HTMLElement & {
@@ -98,20 +99,11 @@ export class DsRadioGroup extends DsElement {
     return radio ? radio.hasAttribute('disabled') : true;
   };
 
-  #disabledByGroup = new WeakSet<RadioEl>();
-
-  #syncDisabled(radio: RadioEl): void {
-    if (this.disabled && !radio.hasAttribute('disabled')) {
-      this.#disabledByGroup.add(radio);
-      radio.setAttribute('disabled', '');
-    } else if (!this.disabled && this.#disabledByGroup.delete(radio)) {
-      radio.removeAttribute('disabled');
-    }
-  }
+  readonly #disabledTracker = new GroupDisabledTracker();
 
   #wireRadios = (syncChecked: boolean): void => {
     const radios = this._radios;
-    radios.forEach((radio) => this.#syncDisabled(radio));
+    radios.forEach((radio) => this.#disabledTracker.sync(radio, this.disabled));
     const selectedIndex = radios.findIndex((radio) => this.#radioValueOf(radio) === this.value);
     const firstEnabled = radios.findIndex((radio) => !radio.hasAttribute('disabled'));
     const selectedIsEnabled = selectedIndex >= 0 && !this.#isRadioDisabledAt(selectedIndex);

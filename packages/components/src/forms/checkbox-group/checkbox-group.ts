@@ -3,6 +3,7 @@ import { property, queryAssignedElements } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
+import { GroupDisabledTracker } from '../../shared/group-disabled.js';
 import type { ValuesChangeDetail } from '../../events.js';
 
 type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string };
@@ -37,6 +38,7 @@ export class DsCheckboxGroup extends DsElement {
 
   @queryAssignedElements({ selector: 'ds-checkbox' }) private _checkboxes!: CheckboxEl[];
 
+  readonly #disabledTracker = new GroupDisabledTracker();
   #defaultValue: string[] | null = null;
   #checkedNeedsResync = false;
 
@@ -85,11 +87,7 @@ export class DsCheckboxGroup extends DsElement {
       } else {
         el.removeAttribute('required');
       }
-      if (this.disabled) {
-        el.setAttribute('disabled', '');
-      } else {
-        el.removeAttribute('disabled');
-      }
+      this.#disabledTracker.sync(el, this.disabled);
       if (syncChecked) {
         const checkboxValue = el.checkboxValue ?? el.getAttribute('checkbox-value') ?? '';
         if (this.value.includes(checkboxValue)) {
