@@ -46,11 +46,18 @@ export interface FormControlHost {
 
 type LitCtor = Constructor<LitElement> & { formAssociated?: boolean };
 
+interface BuiltInValidity {
+  flags: ValidityStateFlags;
+  message: string;
+  anchor: HTMLElement | undefined;
+}
+
 export function FormControlMixin<TBase extends LitCtor>(
   Base: TBase,
 ): TBase & Constructor<FormControlHost & InstanceType<TBase>> {
   class FormControl extends Base implements FormControlHost {
     static override readonly formAssociated = true;
+    static readonly emptyValue: FormDataEntryValue | null = null;
 
     readonly #internals: ElementInternals;
     #value: FormDataEntryValue | null = null;
@@ -60,6 +67,8 @@ export function FormControlMixin<TBase extends LitCtor>(
     #ownDisabled = false;
     #disabledByForm = false;
     #submitErrorJustShown = false;
+    #customError = '';
+    #builtInValidity: BuiltInValidity = { flags: {}, message: '', anchor: undefined };
 
     @property({ reflect: true }) name = '';
     @property({ type: Boolean, reflect: true }) required = false;
@@ -68,6 +77,12 @@ export function FormControlMixin<TBase extends LitCtor>(
     constructor(...args: any[]) {
       super(...args);
       this.#internals = (this as unknown as HTMLElement).attachInternals();
+      this.#value = this.#findEmptyValue();
+      this.setSubmittedValue(this.#value);
+    }
+
+    #findEmptyValue(): FormDataEntryValue | null {
+      return (this.constructor as { emptyValue?: FormDataEntryValue | null }).emptyValue ?? null;
     }
 
     override connectedCallback(): void {
@@ -176,11 +191,22 @@ export function FormControlMixin<TBase extends LitCtor>(
     }
 
     setCustomValidity(message: string): void {
-      this.#internals.setValidity(message ? { customError: true } : {}, message);
+      this.#customError = message;
+      this.#applyValidity();
     }
 
-    setValidity(flags: ValidityStateFlags, message?: string, anchor?: HTMLElement): void {
+    setValidity(flags: ValidityStateFlags, message = '', anchor?: HTMLElement): void {
+      this.#builtInValidity = { flags, message, anchor };
+      this.#applyValidity();
+    }
+
+    #applyValidity(): void {
       if (typeof this.#internals.setValidity !== 'function') {
+        return;
+      }
+      const { flags, message, anchor } = this.#builtInValidity;
+      if (this.#customError) {
+        this.#internals.setValidity({ ...flags, customError: true }, this.#customError, anchor);
         return;
       }
       this.#internals.setValidity(flags, message, anchor);
@@ -248,7 +274,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     }
 
     restoreDefaultValue(): void {
-      this.value = (this as unknown as HTMLElement).getAttribute('value');
+      this.value = (this as unknown as HTMLElement).getAttribute('value') ?? this.#findEmptyValue();
     }
 
     formResetCallback(): void {

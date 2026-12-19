@@ -67,7 +67,7 @@ describe('<ds-text-area>', () => {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
 
-    expect(el.value).toBeNull();
+    expect(el.value).toBe('');
     expect(events).toHaveLength(0);
   });
 

@@ -26,6 +26,7 @@ export type TextAreaResize = 'none' | 'vertical';
  */
 export class DsTextArea extends FormControlMixin(DsElement) {
   static override styles = [...DsElement.styles, formFieldStyles, fieldControlStyles, textAreaStyles];
+  static readonly emptyValue = '';
   static override shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
     delegatesFocus: false,

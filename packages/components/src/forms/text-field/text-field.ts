@@ -35,6 +35,7 @@ export type TextFieldSize = 'sm' | 'md' | 'lg';
  * @csspart input - The inner input element.
  */
 export class DsTextField extends FormControlMixin(DsElement) {
+  static readonly emptyValue = '';
   static override styles = [
     ...DsElement.styles,
     formFieldStyles,
