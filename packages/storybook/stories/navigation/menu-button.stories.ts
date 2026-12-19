@@ -122,7 +122,7 @@ export const SlottedIconTrigger: Story = {
   name: 'With slotted icon trigger',
   render: () => html`
     <ds-menu-button menu-label="Row actions" @ds-select=${logSelect}>
-      <ds-button slot="trigger" variant="ghost" size="sm" aria-label="Row actions">
+      <ds-button slot="trigger" variant="ghost" size="sm" label="Row actions">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <circle cx="3" cy="8" r="1.5" />
           <circle cx="8" cy="8" r="1.5" />
