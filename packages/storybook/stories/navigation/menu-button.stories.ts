@@ -73,7 +73,7 @@ export const Playground: Story = {
     docs: {
       description: {
         story:
-          'Use `slot="trigger"` to put a `ds-button` (or any element) inside the trigger. The component wires up `aria-haspopup`, `aria-expanded`, `aria-controls`, click, and keyboard handling automatically - so the slotted button is free to use its own `leading` / `trailing` slots for icons.',
+          'Use `slot="trigger"` to put a `ds-button` (or any element) inside the trigger. The component wires up `aria-haspopup`, `aria-expanded`, click, and keyboard handling automatically - so the slotted button is free to use its own `leading` / `trailing` slots for icons.',
       },
       source: { code: PLAYGROUND_SOURCE },
     },

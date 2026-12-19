@@ -1,5 +1,4 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { property, query, state } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { PopoverController, syncPopoverPanel } from '../../shared/popover-controller.js';
@@ -74,7 +73,7 @@ export class DsPopoverButton extends DsElement {
   }
 
   override updated(): void {
-    this.#slottedTrigger.syncAria(PANEL_ID);
+    this.#slottedTrigger.syncAria();
     syncPopoverPanel(this._panelEl, this.#popover.open);
   }
 
@@ -114,7 +113,6 @@ export class DsPopoverButton extends DsElement {
       size=${this.size}
       ?disabled=${this.disabled}
       aria-expanded=${this.#popover.open ? 'true' : 'false'}
-      aria-controls=${ifDefined(this.#popover.open ? PANEL_ID : undefined)}
       @ds-click=${this.#onClick}
       @keydown=${this.#popover.onEscapeKeydown}
     >

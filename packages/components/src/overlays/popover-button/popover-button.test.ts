@@ -38,7 +38,7 @@ describe('<ds-popover-button>', () => {
     clickTrigger(element);
     await element.updateComplete;
     expect(element.open).toBe(true);
-    expect(trigger(element).getAttribute('aria-controls')).toBe('panel');
+    expect(trigger(element).getAttribute('aria-expanded')).toBe('true');
     expect(getPanel(element)).not.toBeNull();
     expect(element.textContent).toContain('Settings');
 
@@ -64,7 +64,21 @@ describe('<ds-popover-button>', () => {
     custom.click();
     await element.updateComplete;
     expect(custom.getAttribute('aria-expanded')).toBe('true');
-    expect(custom.getAttribute('aria-controls')).toBe('panel');
+  });
+
+  it('does not point aria-controls at the panel, since an id cannot be referenced across shadow roots', async () => {
+    const element = await mount<DsPopoverButton>(`
+      <ds-popover-button label="Preferences">
+        <button slot="trigger" type="button" id="custom">Open</button>
+        <div>Panel</div>
+      </ds-popover-button>
+    `);
+    const custom = element.querySelector<HTMLButtonElement>('#custom')!;
+
+    custom.click();
+    await element.updateComplete;
+
+    expect(custom.hasAttribute('aria-controls')).toBe(false);
   });
 
   it('closes on Escape and returns focus to the trigger', async () => {

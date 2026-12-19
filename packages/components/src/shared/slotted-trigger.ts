@@ -39,7 +39,7 @@ export class SlottedTriggerController {
     this.delegate.onSlotChange(!!next);
   };
 
-  syncAria(panelId: string, hasPopup?: 'menu'): void {
+  syncAria(hasPopup?: 'menu'): void {
     if (!this.#element) {
       return;
     }
@@ -49,11 +49,6 @@ export class SlottedTriggerController {
       this.#element.removeAttribute('aria-haspopup');
     }
     this.#element.setAttribute('aria-expanded', this.delegate.isOpen() ? 'true' : 'false');
-    if (this.delegate.isOpen()) {
-      this.#element.setAttribute('aria-controls', panelId);
-    } else {
-      this.#element.removeAttribute('aria-controls');
-    }
   }
 
   focus(): void {

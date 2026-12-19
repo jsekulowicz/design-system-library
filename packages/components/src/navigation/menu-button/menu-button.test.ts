@@ -159,6 +159,6 @@ describe('<ds-menu-button>', () => {
     await el.updateComplete;
     expect(el.open).toBe(true);
     expect(custom.getAttribute('aria-expanded')).toBe('true');
-    expect(custom.getAttribute('aria-controls')).toBe('panel');
+    expect(custom.hasAttribute('aria-controls')).toBe(false);
   });
 });

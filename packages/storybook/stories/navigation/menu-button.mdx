@@ -11,7 +11,7 @@ Pairs a trigger button with `ds-menu` and owns the WAI-ARIA Menu Button pattern:
 
 ## Anatomy
 
-A trigger sits in front of a popover panel containing a `ds-menu`. By default, the trigger is a `ds-button` rendered from `label` / `variant` / `size` props. For icon-only or avatar triggers, supply your own button via `slot="trigger"` - the component wires `aria-haspopup`, `aria-expanded`, `aria-controls`, click, and keyboard handling automatically.
+A trigger sits in front of a popover panel containing a `ds-menu`. By default, the trigger is a `ds-button` rendered from `label` / `variant` / `size` props. For icon-only or avatar triggers, supply your own button via `slot="trigger"` - the component wires `aria-haspopup`, `aria-expanded`, click, and keyboard handling automatically.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -45,7 +45,7 @@ A trigger sits in front of a popover panel containing a `ds-menu`. By default, t
       </ul>
       <h3>Accessibility</h3>
       <ul>
-        <li>Trigger exposes <code>aria-haspopup="menu"</code> and reflects <code>aria-expanded</code> / <code>aria-controls</code>.</li>
+        <li>Trigger exposes <code>aria-haspopup="menu"</code> and reflects <code>aria-expanded</code>. It does not set <code>aria-controls</code>, because the menu is inside the component's shadow DOM and an id cannot be referenced from outside it.</li>
         <li><code>ArrowDown</code>, <code>Enter</code>, or <code>Space</code> on the trigger opens the menu and focuses the first enabled item.</li>
         <li><code>Escape</code> closes the menu and returns focus to the trigger.</li>
         <li>Selecting an item closes the menu and returns focus to the trigger; the underlying <code>ds-select</code> event bubbles to consumers.</li>

@@ -85,7 +85,7 @@ export class DsMenuButton extends DsElement {
   }
 
   override updated(): void {
-    this.#slottedTrigger.syncAria(PANEL_ID, 'menu');
+    this.#slottedTrigger.syncAria('menu');
     syncPopoverPanel(this._panelEl, this.#popover.open);
   }
 
@@ -145,7 +145,6 @@ export class DsMenuButton extends DsElement {
       ?disabled=${this.disabled}
       aria-haspopup="menu"
       aria-expanded=${this.#popover.open ? 'true' : 'false'}
-      aria-controls=${ifDefined(this.#popover.open ? PANEL_ID : undefined)}
       @ds-click=${this.#onDsClick}
       @keydown=${this.#onTriggerKeydown}
     >
