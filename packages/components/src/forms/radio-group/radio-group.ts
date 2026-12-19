@@ -27,6 +27,7 @@ type RadioEl = HTMLElement & {
  */
 export class DsRadioGroup extends DsElement {
   static override styles = [...DsElement.styles, formFieldStyles, fieldGroupStyles];
+  static readonly formAssociated = true;
 
   @property() label = '';
   @property() name = '';
@@ -43,9 +44,17 @@ export class DsRadioGroup extends DsElement {
   @queryAssignedElements({ selector: 'ds-radio' }) private _radios!: RadioEl[];
 
   #radiosObserver: MutationObserver | undefined;
+  #defaultValue: string | null = null;
+  #checkedNeedsResync = false;
+
+  constructor() {
+    super();
+    this.attachInternals();
+  }
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this.#defaultValue ??= this.value;
     if (!this.label) {
       console.warn('<ds-radio-group>: the `label` property is required for accessibility.');
     }
@@ -65,7 +74,15 @@ export class DsRadioGroup extends DsElement {
   }
 
   override updated(changed: Map<string, unknown>): void {
-    this.#wireRadios(changed.has('value'));
+    const resync = changed.has('value') || this.#checkedNeedsResync;
+    this.#checkedNeedsResync = false;
+    this.#wireRadios(resync);
+  }
+
+  formResetCallback(): void {
+    this.value = this.#defaultValue ?? '';
+    this.#checkedNeedsResync = this.value !== '';
+    this.requestUpdate();
   }
 
   #onSlotChange = (): void => {

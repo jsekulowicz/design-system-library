@@ -21,6 +21,7 @@ type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string };
  */
 export class DsCheckboxGroup extends DsElement {
   static override styles = [...DsElement.styles, formFieldStyles, fieldGroupStyles];
+  static readonly formAssociated = true;
 
   @property() label = '';
   @property() name = '';
@@ -36,8 +37,17 @@ export class DsCheckboxGroup extends DsElement {
 
   @queryAssignedElements({ selector: 'ds-checkbox' }) private _checkboxes!: CheckboxEl[];
 
+  #defaultValue: string[] | null = null;
+  #checkedNeedsResync = false;
+
+  constructor() {
+    super();
+    this.attachInternals();
+  }
+
   override connectedCallback(): void {
     super.connectedCallback();
+    this.#defaultValue ??= [...this.value];
     if (!this.label) {
       console.warn('<ds-checkbox-group>: the `label` property is required for accessibility.');
     }
@@ -50,7 +60,15 @@ export class DsCheckboxGroup extends DsElement {
   }
 
   override updated(changed: Map<string, unknown>): void {
-    this.#wireCheckboxes(changed.has('value'));
+    const resync = changed.has('value') || this.#checkedNeedsResync;
+    this.#checkedNeedsResync = false;
+    this.#wireCheckboxes(resync);
+  }
+
+  formResetCallback(): void {
+    this.value = [...(this.#defaultValue ?? [])];
+    this.#checkedNeedsResync = this.value.length > 0;
+    this.requestUpdate();
   }
 
   #onSlotChange = (): void => {
