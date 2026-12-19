@@ -66,14 +66,6 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
     }
   }
 
-  override formResetCallback(): void {
-    super.formResetCallback();
-    const next = this.clearAutoInvalid(this.invalid);
-    if (next !== null) {
-      this.invalid = next;
-    }
-  }
-
   override syncValidity(): void {
     const selected = this.#findSelectedOption();
     this.setSubmittedValue(selected ? selected.value : null);

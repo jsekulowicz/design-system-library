@@ -13,6 +13,7 @@ type Constructor<T = object> = new (...args: any[]) => T;
 
 export interface FormControlHost {
   value: FormDataEntryValue | null;
+  readonly submittedValue: FormDataEntryValue | null;
   name: string;
   disabled: boolean;
   required: boolean;
@@ -32,6 +33,7 @@ export interface FormControlHost {
   showValidity(): void;
   setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void;
   setSubmittedValue(value: FormDataEntryValue | null): void;
+  restoreDefaultValue(): void;
   setAriaLabel(label: string | null): void;
   setAriaDescription(description: string | null): void;
   formResetCallback(): void;
@@ -49,6 +51,7 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     readonly #internals: ElementInternals;
     #value: FormDataEntryValue | null = null;
+    #submittedValue: FormDataEntryValue | null = null;
     #interacted = false;
     #autoInvalid = false;
     #ownDisabled = false;
@@ -120,6 +123,7 @@ export function FormControlMixin<TBase extends LitCtor>(
       }
     }
 
+    @property()
     get value(): FormDataEntryValue | null {
       return this.#value;
     }
@@ -127,10 +131,12 @@ export function FormControlMixin<TBase extends LitCtor>(
     set value(next: FormDataEntryValue | null) {
       const old = this.#value;
       this.#value = next;
-      if (typeof this.#internals.setFormValue === 'function') {
-        this.#internals.setFormValue(next);
-      }
+      this.setSubmittedValue(next);
       this.requestUpdate('value', old);
+    }
+
+    get submittedValue(): FormDataEntryValue | null {
+      return this.#submittedValue;
     }
 
     get form(): HTMLFormElement | null {
@@ -210,6 +216,7 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void {
       this.#value = value;
+      this.#submittedValue = value;
       if (typeof this.#internals.setFormValue !== 'function') {
         return;
       }
@@ -217,6 +224,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     }
 
     setSubmittedValue(value: FormDataEntryValue | null): void {
+      this.#submittedValue = value;
       if (typeof this.#internals.setFormValue !== 'function') {
         return;
       }
@@ -231,8 +239,24 @@ export function FormControlMixin<TBase extends LitCtor>(
       this.#internals.ariaDescription = description;
     }
 
+    restoreDefaultValue(): void {
+      this.value = (this as unknown as HTMLElement).getAttribute('value');
+    }
+
     formResetCallback(): void {
-      this.value = null;
+      this.restoreDefaultValue();
+      this.#hideAutoInvalid();
+    }
+
+    #hideAutoInvalid(): void {
+      const host = this as unknown as { invalid?: unknown };
+      if (typeof host.invalid !== 'boolean') {
+        return;
+      }
+      const next = this.clearAutoInvalid(host.invalid);
+      if (next !== null) {
+        host.invalid = next;
+      }
     }
 
     formDisabledCallback(disabled: boolean): void {
