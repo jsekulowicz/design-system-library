@@ -41,6 +41,11 @@
   overflow-x: auto;
 }
 
+.ds-brand-example-code:focus-visible {
+  outline: 2px solid var(--ds-color-focus);
+  outline-offset: -2px;
+}
+
 .ds-api-table thead th {
   border-bottom: 1px solid var(--ds-color-border) !important;
   background: var(--ds-color-bg-subtle) !important;

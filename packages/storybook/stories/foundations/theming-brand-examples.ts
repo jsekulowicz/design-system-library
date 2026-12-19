@@ -78,7 +78,12 @@ function renderBrandExample(example: BrandExample): TemplateResult {
   return html`<section style="display:grid;gap:var(--ds-space-3);align-content:start;min-width:0">
     <h3 style=${GROUP_LABEL}>${example.name}</h3>
     ${renderComponentShowcase(example.tokens)}
-    <pre class="ds-brand-example-code"><code>${tokenCode(example.tokens)}</code></pre>
+    <pre
+      class="ds-brand-example-code"
+      tabindex="0"
+      role="region"
+      aria-label="${example.name} tokens"
+    ><code>${tokenCode(example.tokens)}</code></pre>
   </section>`;
 }
 
