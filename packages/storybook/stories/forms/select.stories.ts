@@ -201,7 +201,7 @@ export const Sizes: Story = {
         code: buildSource(
           `  \${['sm', 'md', 'lg'].map(
     (size) => html\`
-      <ds-select size=\${size} label="" placeholder=\${size} .options=\${options}>
+      <ds-select size=\${size} input-label="Category" placeholder=\${size} .options=\${options}>
 ${PLACEHOLDER_LEADING_ICON}
       </ds-select>
     \`,
@@ -212,13 +212,13 @@ ${PLACEHOLDER_LEADING_ICON}
   },
   render: () => html`
     <div style="display:flex;gap:var(--ds-space-3);align-items:flex-start">
-      <ds-select size="sm" label="" placeholder="Small" .options=${options}>
+      <ds-select size="sm" input-label="Category" placeholder="Small" .options=${options}>
         <ds-icon slot="leading" name="squares-2x2"></ds-icon>
       </ds-select>
-      <ds-select size="md" label="" placeholder="Medium" .options=${options}>
+      <ds-select size="md" input-label="Category" placeholder="Medium" .options=${options}>
         <ds-icon slot="leading" name="squares-2x2"></ds-icon>
       </ds-select>
-      <ds-select size="lg" label="" placeholder="Large" .options=${options}>
+      <ds-select size="lg" input-label="Category" placeholder="Large" .options=${options}>
         <ds-icon slot="leading" name="squares-2x2"></ds-icon>
       </ds-select>
     </div>
