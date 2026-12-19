@@ -168,41 +168,49 @@ function renderSettingsPage() {
   return html`
     <ds-settings-page heading="Settings" description="Studio preferences, billing, and the other plumbing.">
       <section id="profile" style="display:grid;gap:var(--ds-space-4)">
-        <ds-form header="Profile">
-          <ds-text-field label="Display name" value="Jan Sekułowicz"></ds-text-field>
-          <ds-text-field label="Email" value="jan@example.com" type="email"></ds-text-field>
-          <ds-select label="Timezone" .options=${timezones} .value=${'waw'}></ds-select>
-          <ds-text-field label="Bio" value="Design systems engineer."></ds-text-field>
-          <ds-button slot="actions" variant="primary" size="sm">Save profile</ds-button>
-        </ds-form>
+        <form>
+          <ds-form title="Profile">
+            <ds-text-field label="Display name" value="Jan Sekułowicz"></ds-text-field>
+            <ds-text-field label="Email" value="jan@example.com" type="email"></ds-text-field>
+            <ds-select label="Timezone" .options=${timezones} .value=${'waw'}></ds-select>
+            <ds-text-field label="Bio" value="Design systems engineer."></ds-text-field>
+            <ds-button slot="actions" variant="primary" size="sm">Save profile</ds-button>
+          </ds-form>
+        </form>
       </section>
       <section id="security" style="display:grid;gap:var(--ds-space-4)">
-        <ds-form header="Security">
-          <ds-text-field label="Current password" type="password"></ds-text-field>
-          <ds-text-field label="New password" type="password"></ds-text-field>
-          <ds-text-field label="Confirm new password" type="password"></ds-text-field>
-          <ds-button slot="actions" variant="primary" size="sm">Update password</ds-button>
-        </ds-form>
+        <form>
+          <ds-form title="Security">
+            <ds-text-field label="Current password" type="password"></ds-text-field>
+            <ds-text-field label="New password" type="password"></ds-text-field>
+            <ds-text-field label="Confirm new password" type="password"></ds-text-field>
+            <ds-button slot="actions" variant="primary" size="sm">Update password</ds-button>
+          </ds-form>
+        </form>
       </section>
       <section id="notifications" style="display:grid;gap:var(--ds-space-4)">
-        <ds-form header="Notifications">
-          <ds-checkbox checked>Digest email on Mondays</ds-checkbox>
-          <ds-checkbox>Ping me on build failures</ds-checkbox>
-          <ds-checkbox checked>Weekly activity summary</ds-checkbox>
-          <ds-button slot="actions" variant="primary" size="sm">Save preferences</ds-button>
-        </ds-form>
+        <form>
+          <ds-form title="Notifications">
+            <ds-checkbox checked>Digest email on Mondays</ds-checkbox>
+            <ds-checkbox>Ping me on build failures</ds-checkbox>
+            <ds-checkbox checked>Weekly activity summary</ds-checkbox>
+            <ds-button slot="actions" variant="primary" size="sm">Save preferences</ds-button>
+          </ds-form>
+        </form>
       </section>
       <section id="billing" style="display:grid;gap:var(--ds-space-4)">
-        <ds-form header="Billing">
-          <ds-text-field label="Billing email" value="billing@example.com" type="email"></ds-text-field>
-          <p style="margin:0;color:var(--ds-color-fg-muted);font-size:var(--ds-font-size-body-md)">
-            Studio plan · renews 30 April 2027.
-          </p>
-          <div slot="actions" style="display:flex;gap:var(--ds-space-2)">
-            <ds-button variant="secondary" size="sm">Manage billing</ds-button>
-            <ds-button variant="ghost" size="sm">Cancel plan</ds-button>
-          </div>
-        </ds-form>
+        <form>
+          <ds-form title="Billing">
+            <ds-text-field label="Billing email" value="billing@example.com" type="email"></ds-text-field>
+            <p style="margin:0;color:var(--ds-color-fg-muted);font-size:var(--ds-font-size-body-md)">
+              Studio plan · renews 30 April 2027.
+            </p>
+            <div slot="actions" style="display:flex;gap:var(--ds-space-2)">
+              <ds-button variant="secondary" size="sm">Manage billing</ds-button>
+              <ds-button variant="ghost" size="sm">Cancel plan</ds-button>
+            </div>
+          </ds-form>
+        </form>
       </section>
     </ds-settings-page>
   `;

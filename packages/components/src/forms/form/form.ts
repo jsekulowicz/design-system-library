@@ -9,79 +9,60 @@ export interface FormSubmitDetail {
 
 /**
  * @tag ds-form
- * @summary Layout + behavior shell for native <form> submission with slotted ds-field content.
- * @slot default - ds-field or raw fieldset markup.
+ * @summary Layout and events for the native `<form>` that wraps it.
+ * @slot default - The form fields.
  * @slot actions - Submit / cancel button row.
- * @csspart form - The native `<form>` element.
  * @csspart title - The heading, when one is set.
  * @csspart section - The wrapper around the slotted fields.
  * @csspart actions - The button row below the fields.
- * @event {CustomEvent<FormSubmitDetail>} ds-submit - Fires on successful form submit with FormData detail.
- * @event ds-invalid - Fires when submit is prevented by invalid fields.
+ * @event {CustomEvent<FormSubmitDetail>} ds-submit - Fires instead of the native submit, with the form's data.
+ * @event ds-invalid - Fires once when the browser blocks a submit because of invalid fields.
  */
 export class DsForm extends DsElement {
   static override styles = [...DsElement.styles, formStyles];
 
-  @property() action = '';
-  @property() method: 'get' | 'post' | 'dialog' = 'post';
-  // eslint-disable-next-line lit/attribute-names -- native <form> spells it novalidate.
-  @property({ attribute: 'novalidate', type: Boolean }) noValidate = false;
   // eslint-disable-next-line lit/attribute-names -- deliberately surfaced as title.
   @property({ attribute: 'title' }) header = '';
 
+  #form: HTMLFormElement | null = null;
+  #invalidReported = false;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#form = this.closest('form');
+    this.#form?.addEventListener('submit', this.#onSubmit);
+    this.#form?.addEventListener('invalid', this.#onInvalid, true);
+  }
+
+  override disconnectedCallback(): void {
+    this.#form?.removeEventListener('submit', this.#onSubmit);
+    this.#form?.removeEventListener('invalid', this.#onInvalid, true);
+    this.#form = null;
+    super.disconnectedCallback();
+  }
+
   #onSubmit = (event: SubmitEvent): void => {
     event.preventDefault();
-    const controls = this.#collectControls();
-    const invalid = controls.some((control) => !control.checkValidity?.());
-    if (!this.noValidate && invalid) {
-      this.#revealErrorsOnUnvisitedFields(controls);
-      this.emit('ds-invalid', { detail: null });
-      return;
-    }
-    this.emit<FormSubmitDetail>('ds-submit', { detail: { data: this.#buildFormData(controls) } });
+    const data = new FormData(event.target as HTMLFormElement, event.submitter);
+    this.emit<FormSubmitDetail>('ds-submit', { detail: { data } });
   };
 
-  #collectControls(): ReadonlyArray<{
-    name?: string;
-    value?: unknown;
-    checkValidity?: () => boolean;
-    showValidity?: () => void;
-  }> {
-    return Array.from(this.querySelectorAll<HTMLElement>('[name]')) as never;
-  }
-
-  #revealErrorsOnUnvisitedFields(controls: ReadonlyArray<{ showValidity?: () => void }>): void {
-    for (const control of controls) {
-      control.showValidity?.();
+  #onInvalid = (): void => {
+    if (this.#invalidReported) {
+      return;
     }
-  }
-
-  #buildFormData(controls: ReadonlyArray<{ name?: string; value?: unknown }>): FormData {
-    const data = new FormData();
-    for (const control of controls) {
-      if (!control.name) {
-        continue;
-      }
-      const value = control.value ?? null;
-      if (value === null || value === '') {
-        continue;
-      }
-      data.append(control.name, value instanceof File ? value : String(value));
-    }
-    return data;
-  }
+    this.#invalidReported = true;
+    queueMicrotask(() => {
+      this.#invalidReported = false;
+    });
+    this.emit('ds-invalid', { detail: null });
+  };
 
   override render(): TemplateResult {
-    return html`<form
-      part="form"
-      action=${this.action}
-      method=${this.method}
-      ?novalidate=${this.noValidate}
-      @submit=${this.#onSubmit}
-    >
+    return html`
       ${this.header ? html`<h2 class="title" part="title">${this.header}</h2>` : nothing}
       <div class="section" part="section"><slot></slot></div>
       <div class="actions" part="actions"><slot name="actions"></slot></div>
-    </form>`;
+    `;
   }
 }

@@ -1,170 +1,77 @@
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { DsForm } from './form.js';
-import { DsTextField } from '../text-field/text-field.js';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { DsForm } from './form.js';
 import './define.js';
-import '../text-field/define.js';
 import { mount, resetTestDom } from '../../test-utils/mount.js';
-
-beforeAll(() => {
-  if (!customElements.get('ds-form')) {
-    customElements.define('ds-form', DsForm);
-  }
-  if (!customElements.get('ds-text-field')) {
-    customElements.define('ds-text-field', DsTextField);
-  }
-  if (!customElements.get('test-number-control')) {
-    class TestNumberControl extends HTMLElement {
-      value = 42;
-
-      get name(): string {
-        return this.getAttribute('name') ?? '';
-      }
-
-      checkValidity(): boolean {
-        return true;
-      }
-    }
-    customElements.define('test-number-control', TestNumberControl);
-  }
-  if (!customElements.get('test-file-control')) {
-    class TestFileControl extends HTMLElement {
-      value = new File(['resume'], 'resume.txt', { type: 'text/plain' });
-
-      get name(): string {
-        return this.getAttribute('name') ?? '';
-      }
-
-      checkValidity(): boolean {
-        return true;
-      }
-    }
-    customElements.define('test-file-control', TestFileControl);
-  }
-});
 
 beforeEach(() => {
   resetTestDom();
 });
 
-function getNativeForm(el: DsForm): HTMLFormElement {
-  return el.shadowRoot!.querySelector('form') as HTMLFormElement;
+async function mountForm(fields: string, formAttributes = ''): Promise<{ form: HTMLFormElement; host: DsForm }> {
+  const form = await mount<HTMLFormElement>(`<form ${formAttributes}><ds-form>${fields}</ds-form></form>`);
+  const host = form.querySelector<DsForm>('ds-form')!;
+  await host.updateComplete;
+  return { form, host };
+}
+
+function recordEvents(host: DsForm, type: string): Event[] {
+  const events: Event[] = [];
+  host.addEventListener(type, (event) => events.push(event));
+  return events;
 }
 
 describe('<ds-form>', () => {
-  it('renders action, method and optional title', async () => {
-    const el = await mount<DsForm>('<ds-form action="/save" method="get" title="Account"></ds-form>');
-    const form = getNativeForm(el);
+  it('renders the title as a heading above the fields', async () => {
+    const form = await mount<HTMLFormElement>('<form><ds-form title="Account"></ds-form></form>');
+    const host = form.querySelector<DsForm>('ds-form')!;
+    await host.updateComplete;
 
-    expect(form.getAttribute('action')).toBe('/save');
-    expect(form.getAttribute('method')).toBe('get');
-    expect(el.shadowRoot!.querySelector('.title')?.textContent?.trim()).toBe('Account');
-
-    el.header = '';
-    await el.updateComplete;
-    expect(el.shadowRoot!.querySelector('.title')).toBeNull();
+    expect(host.shadowRoot!.querySelector('h2')!.textContent).toBe('Account');
   });
 
-  it('emits ds-invalid when invalid controls exist and noValidate is false', async () => {
-    const el = await mount<DsForm>(`
-      <ds-form>
-        <input name="email" type="email" value="invalid" />
-      </ds-form>
-    `);
+  it('emits ds-submit with the data of the form around it instead of letting the browser submit', async () => {
+    const { form, host } = await mountForm('<input name="city" value="Oslo" /><input name="note" value="" />');
+    const submits = recordEvents(host, 'ds-submit') as CustomEvent<{ data: FormData }>[];
+    const nativeSubmit = new SubmitEvent('submit', { cancelable: true });
 
-    let invalidEvents = 0;
-    let submitEvents = 0;
-    el.addEventListener('ds-invalid', () => {
-      invalidEvents += 1;
-    });
-    el.addEventListener('ds-submit', () => {
-      submitEvents += 1;
-    });
+    form.dispatchEvent(nativeSubmit);
 
-    getNativeForm(el).requestSubmit();
-
-    expect(invalidEvents).toBe(1);
-    expect(submitEvents).toBe(0);
+    expect(nativeSubmit.defaultPrevented).toBe(true);
+    expect(submits).toHaveLength(1);
+    expect(Array.from(submits[0]!.detail.data.entries())).toEqual([
+      ['city', 'Oslo'],
+      ['note', ''],
+    ]);
   });
 
-  it('reveals the error styling of untouched controls when a native input rejects the submit, the one check jsdom wires up', async () => {
-    const el = await mount<DsForm>(`
-      <ds-form>
-        <input name="email" type="email" value="invalid" />
-        <ds-text-field name="fullname" label="Name" required></ds-text-field>
-      </ds-form>
-    `);
-    const field = el.querySelector('ds-text-field') as DsTextField;
-    await field.updateComplete;
-    expect(field.invalid).toBe(false);
+  it('emits ds-invalid once when the browser reports several invalid fields in one submit', async () => {
+    const { form, host } = await mountForm('<input name="first" required /><input name="second" required />');
+    const invalids = recordEvents(host, 'ds-invalid');
 
-    getNativeForm(el).requestSubmit();
-    await field.updateComplete;
+    form.reportValidity();
+    await Promise.resolve();
 
-    expect(field.invalid).toBe(true);
+    expect(invalids).toHaveLength(1);
   });
 
-  it('emits ds-submit with FormData and skips empty values', async () => {
-    const el = await mount<DsForm>(`
-      <ds-form>
-        <input name="name" value="Jane" />
-        <input name="empty" value="" />
-        <div name="ghost"></div>
-        <test-number-control name="extra"></test-number-control>
-      </ds-form>
-    `);
-    const ghost = el.querySelector('div[name="ghost"]') as HTMLElement & { checkValidity?: () => boolean };
-    ghost.checkValidity = () => true;
+  it('emits ds-invalid again for the next submit that fails', async () => {
+    const { form, host } = await mountForm('<input name="first" required />');
+    const invalids = recordEvents(host, 'ds-invalid');
 
-    let payload: FormData | null = null;
-    el.addEventListener('ds-submit', (event) => {
-      payload = (event as CustomEvent<{ data: FormData }>).detail.data;
-    });
+    form.reportValidity();
+    await Promise.resolve();
+    form.reportValidity();
 
-    getNativeForm(el).requestSubmit();
-
-    expect(payload).toBeInstanceOf(FormData);
-    expect(payload!.get('name')).toBe('Jane');
-    expect(payload!.get('empty')).toBeNull();
-    expect(payload!.get('ghost')).toBeNull();
-    expect(payload!.get('extra')).toBe('42');
+    expect(invalids).toHaveLength(2);
   });
 
-  it('submits even with invalid controls when noValidate is true', async () => {
-    const el = await mount<DsForm>(`
-      <ds-form novalidate>
-        <input name="email" type="email" value="invalid" />
-      </ds-form>
-    `);
+  it('stops listening to the form once it leaves it', async () => {
+    const { form, host } = await mountForm('<input name="city" value="Oslo" />');
+    const submits = recordEvents(host, 'ds-submit');
+    host.remove();
 
-    let invalidEvents = 0;
-    let submitEvents = 0;
-    el.addEventListener('ds-invalid', () => {
-      invalidEvents += 1;
-    });
-    el.addEventListener('ds-submit', () => {
-      submitEvents += 1;
-    });
+    form.dispatchEvent(new SubmitEvent('submit', { cancelable: true }));
 
-    getNativeForm(el).requestSubmit();
-
-    expect(invalidEvents).toBe(0);
-    expect(submitEvents).toBe(1);
-  });
-
-  it('keeps File objects in FormData', async () => {
-    const el = await mount<DsForm>(`
-      <ds-form>
-        <test-file-control name="attachment"></test-file-control>
-      </ds-form>
-    `);
-    let payload: FormData | null = null;
-    el.addEventListener('ds-submit', (event) => {
-      payload = (event as CustomEvent<{ data: FormData }>).detail.data;
-    });
-
-    getNativeForm(el).requestSubmit();
-
-    expect(payload).toBeInstanceOf(FormData);
-    expect(payload!.get('attachment')).toBeInstanceOf(File);
+    expect(submits).toHaveLength(0);
   });
 });

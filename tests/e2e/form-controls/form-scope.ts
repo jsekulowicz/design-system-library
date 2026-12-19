@@ -12,12 +12,10 @@ const STORY_URL = '/iframe.html?id=forms-textfield--playground&viewMode=story';
 export async function mountInForm(page: Page, container: FormContainer, markup: string): Promise<void> {
   await page.goto(STORY_URL);
   await page.locator('ds-text-field').first().waitFor();
-  await page.evaluate(
-    ({ tag, content }) => {
-      document.querySelector('#storybook-root')!.innerHTML = `<${tag} id="scope">${content}</${tag}>`;
-    },
-    { tag: container, content: markup },
-  );
+  const content = container === 'ds-form' ? `<ds-form>${markup}</ds-form>` : markup;
+  await page.evaluate((html) => {
+    document.querySelector('#storybook-root')!.innerHTML = `<form id="scope">${html}</form>`;
+  }, content);
   await waitForControlsToSettle(page);
 }
 
@@ -33,8 +31,8 @@ export async function waitForControlsToSettle(page: Page): Promise<void> {
 
 export async function submitAndRead(page: Page): Promise<SubmitResult> {
   const result = await page.evaluate(() => {
-    const scope = document.getElementById('scope')!;
-    const form = scope instanceof HTMLFormElement ? scope : scope.shadowRoot!.querySelector('form')!;
+    const form = document.getElementById('scope') as HTMLFormElement;
+    const dsForm = form.querySelector('ds-form');
     let outcome: { blocked: boolean; entries: string[] } = { blocked: true, entries: [] };
     function recordEntries(data: FormData): void {
       outcome = { blocked: false, entries: data.getAll('field').map(String) };
@@ -46,14 +44,14 @@ export async function submitAndRead(page: Page): Promise<SubmitResult> {
     function recordDsSubmit(event: Event): void {
       recordEntries((event as CustomEvent<{ data: FormData }>).detail.data);
     }
-    if (scope === form) {
-      form.addEventListener('submit', recordPlainSubmit, { once: true });
+    if (dsForm) {
+      dsForm.addEventListener('ds-submit', recordDsSubmit, { once: true });
     } else {
-      scope.addEventListener('ds-submit', recordDsSubmit, { once: true });
+      form.addEventListener('submit', recordPlainSubmit, { once: true });
     }
     form.requestSubmit();
     form.removeEventListener('submit', recordPlainSubmit);
-    scope.removeEventListener('ds-submit', recordDsSubmit);
+    dsForm?.removeEventListener('ds-submit', recordDsSubmit);
     return outcome;
   });
   await waitForControlsToSettle(page);
@@ -62,9 +60,7 @@ export async function submitAndRead(page: Page): Promise<SubmitResult> {
 
 export async function resetForm(page: Page): Promise<void> {
   await page.evaluate(() => {
-    const scope = document.getElementById('scope')!;
-    const form = scope instanceof HTMLFormElement ? scope : scope.shadowRoot!.querySelector('form')!;
-    form.reset();
+    (document.getElementById('scope') as HTMLFormElement).reset();
   });
   await waitForControlsToSettle(page);
 }

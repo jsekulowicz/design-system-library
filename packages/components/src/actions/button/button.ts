@@ -82,7 +82,7 @@ export class DsButton extends DsElement {
   };
 
   #submitHostForm(): void {
-    const form = this.closest('form') ?? this.#findShadowForm();
+    const form = this.closest('form');
     if (!form) {
       return;
     }
@@ -91,11 +91,6 @@ export class DsButton extends DsElement {
     } else {
       form.reset();
     }
-  }
-
-  #findShadowForm(): HTMLFormElement | null {
-    const host = this.closest('ds-form');
-    return host?.shadowRoot?.querySelector('form') ?? null;
   }
 
   #isInoperable(): boolean {

@@ -73,14 +73,12 @@ describe('<ds-button>', () => {
     expect(resetSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('falls back to ds-form shadow form when no native ancestor form exists', async () => {
-    document.body.innerHTML = '<ds-form><ds-button type="submit">Send</ds-button></ds-form>';
-    const formHost = document.querySelector('ds-form') as DsForm;
-    await formHost.updateComplete;
-    const btn = formHost.querySelector('ds-button') as DsButton;
+  it('submits the native form around the ds-form it sits in', async () => {
+    document.body.innerHTML =
+      '<form><ds-form><ds-button slot="actions" type="submit">Send</ds-button></ds-form></form>';
+    const btn = document.querySelector('ds-button') as DsButton;
     await btn.updateComplete;
-    const shadowForm = formHost.shadowRoot!.querySelector('form') as HTMLFormElement;
-    const submitSpy = vi.spyOn(shadowForm, 'requestSubmit');
+    const submitSpy = vi.spyOn(document.querySelector('form')!, 'requestSubmit');
 
     btn.shadowRoot!.querySelector('button')!.click();
 
@@ -292,11 +290,11 @@ describe('<ds-button href>', () => {
   });
 
   it('never submits a surrounding form, even when type says submit', async () => {
-    const el = await mount<DsButton>('<ds-form><ds-button href="/x" type="submit">Go</ds-button></ds-form>').then(
+    const el = await mount<HTMLFormElement>('<form><ds-button href="/x" type="submit">Go</ds-button></form>').then(
       (form) => form.querySelector('ds-button') as DsButton,
     );
     const submit = vi.fn((event: Event) => event.preventDefault());
-    (el.closest('ds-form') as DsForm).shadowRoot!.querySelector('form')!.addEventListener('submit', submit);
+    el.closest('form')!.addEventListener('submit', submit);
 
     el.shadowRoot!.querySelector('a')!.click();
 

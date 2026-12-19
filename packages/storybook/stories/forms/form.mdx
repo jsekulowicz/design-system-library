@@ -7,11 +7,23 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Form
 
-Wraps form controls, orchestrates validation across them, and emits `ds-submit` and `ds-invalid` on the host.
+Gives a native `<form>` its layout: a title, a box for the fields, and a row of actions. It also emits `ds-submit` and `ds-invalid` on the host.
 
 ## Anatomy
 
-A native `<form>` in shadow DOM. Child controls participate via `ElementInternals`; submission walks the DOM to collect validity state before emitting `ds-submit` with a `FormData` payload.
+Place `ds-form` inside a native `<form>`. The fields and buttons are children of `ds-form`, so they are also inside the `<form>`, and the browser treats them as its controls. The browser checks the fields, resets them, submits the form when the user presses Enter in a text field, and collects the form data, the same way it does for native inputs.
+
+```html
+<form>
+  <ds-form title="Account details">
+    <ds-text-field label="Email" type="email" name="email" required></ds-text-field>
+    <ds-button slot="actions" type="reset">Cancel</ds-button>
+    <ds-button slot="actions" variant="primary" type="submit">Save</ds-button>
+  </ds-form>
+</form>
+```
+
+When the form is submitted, `ds-form` stops the browser from sending it and emits `ds-submit` with the form's `FormData` instead. The data is exactly what the browser would send, so empty fields are included as empty strings. When the browser blocks a submit because some fields are invalid, `ds-form` emits `ds-invalid` once, and each invalid field shows its error. Set `action`, `method` and `novalidate` on the `<form>` itself.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -37,7 +49,7 @@ A native `<form>` in shadow DOM. Child controls participate via `ElementInternal
       </ul>
       <h3>Accessibility</h3>
       <ul>
-        <li>Rendered as a native <code>&lt;form&gt;</code>, so browser autofill and submission work out of the box.</li>
+        <li>The fields sit in a native <code>&lt;form&gt;</code>, so browser autofill, validation and submission work as they do for native inputs.</li>
         <li><code>ds-invalid</code> fires before submission blocks so you can focus the first invalid control.</li>
         <li>The <code>title</code> renders as a visible heading; the native <code>title</code> attribute is stripped to avoid a duplicate hover tooltip.</li>
       </ul>

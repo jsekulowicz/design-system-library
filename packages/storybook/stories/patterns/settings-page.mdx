@@ -27,10 +27,12 @@ Full-page settings layout with a sticky section nav and scrollable form regions,
     .sections=${[{ id: 'profile', label: 'Profile' }]}
   >
     <section id="profile">
-      <ds-form header="Profile">
-        <ds-text-field label="Display name"></ds-text-field>
-        <ds-button slot="actions" variant="primary" size="sm">Save</ds-button>
-      </ds-form>
+      <form>
+        <ds-form title="Profile">
+          <ds-text-field label="Display name"></ds-text-field>
+          <ds-button slot="actions" variant="primary" size="sm">Save</ds-button>
+        </ds-form>
+      </form>
     </section>
   </ds-settings-page>
   <ds-footer slot="footer">

@@ -5,12 +5,9 @@ const belowTabletBreakpoint = unsafeCSS(`calc(${breakpoint.md} - 0.02px)`);
 
 export const formStyles = css`
   :host {
-    display: block;
-    container-type: inline-size;
-  }
-  form {
     display: flex;
     flex-direction: column;
+    container-type: inline-size;
   }
   .section {
     display: flex;

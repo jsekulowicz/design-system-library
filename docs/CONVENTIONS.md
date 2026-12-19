@@ -69,8 +69,8 @@ set nothing at all - so every multi-word property names its attribute outright:
 ```
 
 `lit/attribute-names` enforces this with `convention: 'kebab'`. Disable it per-line only where
-the attribute has to keep a name the platform chose - `aria-controls` and `role` on `ds-button`,
-`novalidate` on `ds-form` - which is why those properties carry an `Attr` suffix.
+the attribute has to keep a name the platform chose - `aria-controls` and `role` on `ds-button` -
+which is why those properties carry an `Attr` suffix.
 
 Note `settings.lit.elementBaseClasses` in `eslint.config.js`: eslint-plugin-lit only recognizes
 classes extending `LitElement`, and everything here extends `DsElement`. Without that setting
