@@ -87,8 +87,30 @@ export class DsRadioGroup extends DsElement {
   }
 
   #onSlotChange = (): void => {
+    this.#adoptValueOfCheckedRadio(this._radios);
     this.#wireRadios(this.value !== '');
   };
+
+  override willUpdate(): void {
+    if (!this.hasUpdated) {
+      const children = Array.from(this.children).filter((child) => child.localName === 'ds-radio');
+      this.#adoptValueOfCheckedRadio(children as RadioEl[]);
+    }
+  }
+
+  #adoptValueOfCheckedRadio(radios: RadioEl[]): void {
+    if (this.value !== '') {
+      return;
+    }
+    const checked = radios.find((radio) => radio.checked === true || radio.hasAttribute('checked'));
+    if (!checked) {
+      return;
+    }
+    this.value = this.#radioValueOf(checked);
+    if (!this.#defaultValue) {
+      this.#defaultValue = this.value;
+    }
+  }
 
   #radioValueOf(radio: RadioEl): string {
     return radio.radioValue ?? radio.getAttribute('radio-value') ?? '';

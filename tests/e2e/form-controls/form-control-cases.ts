@@ -1,3 +1,5 @@
+import { RADIO_CASES } from './radio-cases.js';
+
 export interface FormControlCase {
   title: string;
   filled: string;
@@ -75,33 +77,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
       checkbox.checked = !checkbox.checked;
     },
   },
-  {
-    title: 'ds-radio inside ds-radio-group',
-    filled: `<ds-radio-group label="Field" name="field" value="beta">
-      <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
-    </ds-radio-group>`,
-    emptyRequired: `<ds-radio-group label="Field" name="field" required>
-      <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
-    </ds-radio-group>`,
-    filledEntries: ['beta'],
-    changedEntries: ['alpha'],
-    changeValue: () => {
-      document.querySelector<HTMLElement & { value: string }>('#scope ds-radio-group')!.value = 'alpha';
-    },
-  },
-  {
-    title: 'ds-radio checked in its markup',
-    filled: `<ds-radio name="field" radio-value="alpha">Alpha</ds-radio>
-      <ds-radio name="field" radio-value="beta" checked>Beta</ds-radio>`,
-    emptyRequired: `<ds-radio name="field" radio-value="alpha" required>Alpha</ds-radio>
-      <ds-radio name="field" radio-value="beta">Beta</ds-radio>`,
-    filledEntries: ['beta'],
-    changedEntries: ['alpha'],
-    changeValue: () => {
-      document.querySelector<HTMLElement & { checked: boolean }>('#scope ds-radio[radio-value="alpha"]')!.checked =
-        true;
-    },
-  },
+  ...RADIO_CASES,
   {
     title: 'ds-checkbox-group',
     filled: `<ds-checkbox-group label="Field" name="field" value='["email"]'>
