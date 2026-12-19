@@ -6,6 +6,11 @@ export const navItemStyles = [
   navControlStyles,
   spinnerStyles,
   css`
+    :host(:not([compact])):host-context(ds-nav-group) .nav-control {
+      display: flex;
+      width: 100%;
+      padding-inline-start: var(--ds-space-5);
+    }
     :host([current]) .link {
       background: var(--ds-color-accent-subtle);
       color: var(--ds-color-accent-active);

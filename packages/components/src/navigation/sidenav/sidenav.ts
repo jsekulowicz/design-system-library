@@ -1,5 +1,6 @@
 import { html, type PropertyValues, type TemplateResult } from 'lit';
-import { property } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { sidenavStyles } from './sidenav.styles.js';
 import { scrollFadeStyles } from '../../shared/scroll-fade.styles.js';
@@ -13,7 +14,7 @@ const COMPACT_TARGETS = 'ds-nav-item, ds-nav-group';
  * @summary Vertical sidebar navigation. Hosts ds-nav-item / ds-nav-group children. Supports an icon-only collapsed mode.
  * @slot header - Logo / app name (top).
  * @slot default - ds-nav-item and ds-nav-group children.
- * @slot footer - Bottom region (settings, sign-out, theme toggle, etc.).
+ * @slot footer - Bottom region (settings, sign-out, theme toggle, etc.). When it holds only ds-nav-item / ds-nav-group children, it is exposed as a second list.
  * @csspart nav - The internal `<nav>` element.
  * @csspart header - The header wrapper.
  * @csspart list - The default-slot list wrapper.
@@ -24,6 +25,8 @@ export class DsSidenav extends DsElement {
 
   @property() label = 'Secondary';
   @property({ type: Boolean, reflect: true }) collapsed = false;
+
+  @state() private _footerIsNavList = false;
 
   readonly #slots = new SlotPresenceController(this, ['header', 'footer']);
 
@@ -46,6 +49,12 @@ export class DsSidenav extends DsElement {
     this.#syncCompact();
   };
 
+  #onFooterSlotChange = (event: Event): void => {
+    this.#slots.handleSlotChange(event);
+    const footerItems = (event.currentTarget as HTMLSlotElement).assignedElements();
+    this._footerIsNavList = footerItems.length > 0 && footerItems.every((el) => el.matches(COMPACT_TARGETS));
+  };
+
   override render(): TemplateResult {
     return html`<nav class="scroll-fade" part="nav" aria-label=${this.label}>
       <div class="header" part="header" ?hidden=${!this.#slots.has('header')}>
@@ -54,8 +63,13 @@ export class DsSidenav extends DsElement {
       <div class="list" part="list" role="list">
         <slot @slotchange=${this.#onDefaultSlotChange}></slot>
       </div>
-      <div class="footer" part="footer" ?hidden=${!this.#slots.has('footer')}>
-        <slot name="footer" @slotchange=${this.#slots.handleSlotChange}></slot>
+      <div
+        class="footer"
+        part="footer"
+        role=${ifDefined(this._footerIsNavList ? 'list' : undefined)}
+        ?hidden=${!this.#slots.has('footer')}
+      >
+        <slot name="footer" @slotchange=${this.#onFooterSlotChange}></slot>
       </div>
     </nav>`;
   }

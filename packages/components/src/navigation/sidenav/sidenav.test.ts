@@ -124,4 +124,27 @@ describe('<ds-sidenav>', () => {
     expect(item.hasAttribute('compact')).toBe(false);
     expect(group.hasAttribute('compact')).toBe(false);
   });
+
+  it('exposes a footer of nav items as a list, which those list items need as their parent', async () => {
+    const el = await mount<DsSidenav>(`
+      <ds-sidenav>
+        <ds-nav-item href="/">Home</ds-nav-item>
+        <ds-nav-item slot="footer" href="/help">Help</ds-nav-item>
+      </ds-sidenav>
+    `);
+
+    expect(el.shadowRoot!.querySelector('[part="footer"]')!.getAttribute('role')).toBe('list');
+  });
+
+  it('leaves a footer with other content as a plain region', async () => {
+    const el = await mount<DsSidenav>(`
+      <ds-sidenav>
+        <ds-nav-item href="/">Home</ds-nav-item>
+        <ds-nav-item slot="footer" href="/help">Help</ds-nav-item>
+        <button slot="footer">Sign out</button>
+      </ds-sidenav>
+    `);
+
+    expect(el.shadowRoot!.querySelector('[part="footer"]')!.hasAttribute('role')).toBe(false);
+  });
 });

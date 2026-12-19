@@ -33,7 +33,10 @@ type Story = StoryObj;
 export const Basic: Story = {
   render: function render(args) {
     return html`
-      <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:${args['compact'] ? '64px' : '240px'}">
+      <div
+        role="list"
+        style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:${args['compact'] ? '64px' : '240px'}"
+      >
         <ds-nav-group
           .label=${args['label']}
           ?expanded=${args['expanded']}
@@ -57,7 +60,7 @@ export const Basic: Story = {
 
 export const WithIcon: Story = {
   render: () => html`
-    <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
+    <div role="list" style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
       <ds-nav-group label="Workspace" expanded>
         <ds-icon slot="icon" name="briefcase" size="lg"></ds-icon>
         <ds-nav-item href="/settings">
@@ -75,7 +78,7 @@ export const WithIcon: Story = {
 
 export const Collapsed: Story = {
   render: () => html`
-    <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
+    <div role="list" style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:240px">
       <ds-nav-group label="Workspace">
         <ds-icon slot="icon" name="briefcase" size="lg"></ds-icon>
         <ds-nav-item href="/settings">
@@ -89,7 +92,7 @@ export const Collapsed: Story = {
 
 export const Compact: Story = {
   render: () => html`
-    <div style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:64px">
+    <div role="list" style="display:flex;flex-direction:column;gap:var(--ds-space-1);width:64px">
       <ds-nav-group label="Workspace" compact expanded compact-hover-tooltip-delay="1000">
         <ds-icon slot="icon" name="briefcase" size="lg"></ds-icon>
         <ds-nav-item href="/settings" compact>

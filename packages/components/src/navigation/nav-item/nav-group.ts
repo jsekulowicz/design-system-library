@@ -10,7 +10,7 @@ export interface NavGroupToggleDetail {
 
 /**
  * @tag ds-nav-group
- * @summary Collapsible heading + nested ds-nav-item children. Uses the disclosure pattern.
+ * @summary Collapsible heading + nested ds-nav-item children. Uses the disclosure pattern. Place it in a list, like ds-nav-item.
  * @slot default - ds-nav-item children.
  * @slot icon - Optional leading icon for the heading. Required when `compact` is set.
  * @event {CustomEvent<NavGroupToggleDetail>} ds-group-toggle - Fires when the user toggles the heading. Detail: `{ expanded: boolean }`.
@@ -35,6 +35,11 @@ export class DsNavGroup extends DsElement {
   compactHoverTooltipDelay = 1000;
 
   @state() private _hasIcon = false;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.setAttribute('role', 'listitem');
+  }
 
   override updated(changed: PropertyValues): void {
     if (changed.has('compact') || changed.has('_hasIcon')) {

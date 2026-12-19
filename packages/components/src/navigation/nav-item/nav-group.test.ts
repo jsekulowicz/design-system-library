@@ -14,6 +14,12 @@ beforeEach(() => {
 });
 
 describe('<ds-nav-group>', () => {
+  it('exposes role="listitem" on the host, so its heading and nested list are valid list content', async () => {
+    const el = await mount<DsNavGroup>('<ds-nav-group label="Workspace"></ds-nav-group>');
+
+    expect(el.getAttribute('role')).toBe('listitem');
+  });
+
   it('exposes the heading label as a part, the way a nav item does', async () => {
     const el = await mount<DsNavGroup>('<ds-nav-group label="Workspace"></ds-nav-group>');
 
@@ -202,5 +208,12 @@ describe('<ds-nav-group>', () => {
     } finally {
       console.error = originalError;
     }
+  });
+
+  it('has no style for being inside a nav group, because :host-context also matches the group itself', () => {
+    const css = (DsNavGroup as unknown as { styles: { cssText: string }[] }).styles
+      .map((style) => style.cssText)
+      .join('\n');
+    expect(css).not.toContain(':host-context(ds-nav-group)');
   });
 });

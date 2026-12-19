@@ -14,14 +14,16 @@ The heading uses the same interaction styling as `ds-nav-item`. The chevron is t
 
 ## Anatomy
 
-The group combines a button-like heading, an optional leading icon, a disclosure chevron, and a collapsible region of nested navigation items.
+The group combines a button-like heading, an optional leading icon, a disclosure chevron, and a collapsible region of nested navigation items. The group is a list item, like `ds-nav-item`, so place it in a `ds-sidenav` or an element with `role="list"`.
 
 ```html
-<ds-nav-group label="Workspace" expanded>
-  <ds-icon slot="icon" name="briefcase" size="lg"></ds-icon>
-  <ds-nav-item href="/settings">General</ds-nav-item>
-  <ds-nav-item href="/members">Members</ds-nav-item>
-</ds-nav-group>
+<div role="list">
+  <ds-nav-group label="Workspace" expanded>
+    <ds-icon slot="icon" name="briefcase" size="lg"></ds-icon>
+    <ds-nav-item href="/settings">General</ds-nav-item>
+    <ds-nav-item href="/members">Members</ds-nav-item>
+  </ds-nav-group>
+</div>
 ```
 
 <ds-tabs value="api">
