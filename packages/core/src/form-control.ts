@@ -29,6 +29,7 @@ export interface FormControlHost {
   markInteracted(): void;
   resolveInvalid(current: boolean, fromValidity: boolean): boolean | null;
   clearAutoInvalid(current: boolean): boolean | null;
+  clearAutoInvalidOnFocus(current: boolean): boolean | null;
   syncValidity(): void;
   showValidity(): void;
   setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void;
@@ -56,6 +57,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     #autoInvalid = false;
     #ownDisabled = false;
     #disabledByForm = false;
+    #submitErrorJustShown = false;
 
     @property({ reflect: true }) name = '';
     @property({ type: Boolean, reflect: true }) required = false;
@@ -80,6 +82,10 @@ export function FormControlMixin<TBase extends LitCtor>(
 
     #showValidityOnInvalid = (): void => {
       this.showValidity();
+      this.#submitErrorJustShown = true;
+      setTimeout(() => {
+        this.#submitErrorJustShown = false;
+      });
     };
 
     #handleImplicitSubmit = (event: KeyboardEvent): void => {
@@ -200,6 +206,13 @@ export function FormControlMixin<TBase extends LitCtor>(
       this.#interacted = false;
       this.#autoInvalid = false;
       return false;
+    }
+
+    clearAutoInvalidOnFocus(current: boolean): boolean | null {
+      if (this.#submitErrorJustShown) {
+        return null;
+      }
+      return this.clearAutoInvalid(current);
     }
 
     /** Refreshes `invalid` from the control's own validity; controls

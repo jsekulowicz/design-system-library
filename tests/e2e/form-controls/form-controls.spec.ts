@@ -90,6 +90,18 @@ for (const container of CONTAINERS) {
         expect(await countVisibleErrors(page)).toBe(0);
         expect(await readVisibleState(page)).toEqual(startingState);
       });
+
+      if (control.hasNoErrorState) {
+        return;
+      }
+
+      test('shows its error when a required submit fails', async ({ page }) => {
+        await mountInForm(page, container, emptyRequired);
+
+        await submitAndRead(page);
+
+        expect(await countVisibleErrors(page)).toBeGreaterThan(0);
+      });
     });
   }
 }

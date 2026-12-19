@@ -83,7 +83,7 @@ export class DsTextField extends FormControlMixin(DsElement) {
   };
 
   #onFocus = (): void => {
-    const next = this.clearAutoInvalid(this.invalid);
+    const next = this.clearAutoInvalidOnFocus(this.invalid);
     if (next !== null) {
       this.invalid = next;
     }

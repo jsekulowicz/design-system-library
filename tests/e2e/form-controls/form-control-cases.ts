@@ -7,6 +7,7 @@ export interface FormControlCase {
   filledEntries: string[];
   changedEntries: string[];
   changeValue: () => void;
+  hasNoErrorState?: boolean;
 }
 
 const OPTIONS = JSON.stringify([

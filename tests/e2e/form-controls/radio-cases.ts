@@ -6,7 +6,7 @@ export const RADIO_CASES: FormControlCase[] = [
     filled: `<ds-radio-group label="Field" name="field" value="beta">
       <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
     </ds-radio-group>`,
-    emptyRequired: `<ds-radio-group label="Field" name="field" required>
+    emptyRequired: `<ds-radio-group label="Field" name="field" error="Choose one." required>
       <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
     </ds-radio-group>`,
     filledEntries: ['beta'],
@@ -27,6 +27,7 @@ export const RADIO_CASES: FormControlCase[] = [
       document.querySelector<HTMLElement & { checked: boolean }>('#scope ds-radio[radio-value="alpha"]')!.checked =
         true;
     },
+    hasNoErrorState: true,
   },
   {
     title: 'ds-radio checked in its markup inside ds-radio-group',
