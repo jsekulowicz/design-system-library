@@ -19,7 +19,7 @@ export const colorPickerSwatchStyles = css`
     box-shadow: var(--ds-shadow-focus);
   }
 
-  :host([disabled]) {
+  :host(:is([disabled], :disabled)) {
     opacity: 0.4;
     cursor: not-allowed;
   }

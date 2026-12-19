@@ -19,7 +19,7 @@ export const fieldControlStyles = css`
   :host([invalid]) .field-control:is(:focus-visible, :focus-within) {
     box-shadow: var(--ds-shadow-focus-danger);
   }
-  :host([disabled]) .field-control {
+  :host(:is([disabled], :disabled)) .field-control {
     opacity: 0.5;
     cursor: not-allowed;
     background: var(--ds-color-bg-subtle);

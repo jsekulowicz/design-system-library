@@ -25,7 +25,7 @@ export const inputColorStyles = css`
     box-shadow: var(--ds-shadow-focus);
   }
 
-  :host([disabled]) input {
+  :host(:is([disabled], :disabled)) input {
     opacity: 0.5;
     cursor: not-allowed;
   }

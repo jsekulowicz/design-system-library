@@ -28,7 +28,7 @@ export const selectOptionStyles = css`
   :host([selected]:hover) {
     background: var(--ds-color-bg-subtle);
   }
-  :host([disabled]) {
+  :host(:is([disabled], :disabled)) {
     opacity: 0.5;
     cursor: not-allowed;
   }

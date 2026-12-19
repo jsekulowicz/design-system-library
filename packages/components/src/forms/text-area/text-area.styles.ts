@@ -27,7 +27,7 @@ export const textAreaStyles = css`
   textarea::placeholder {
     color: var(--ds-color-fg-muted);
   }
-  :host([disabled]) textarea {
+  :host(:is([disabled], :disabled)) textarea {
     resize: none;
   }
   :host([size='sm']) textarea {

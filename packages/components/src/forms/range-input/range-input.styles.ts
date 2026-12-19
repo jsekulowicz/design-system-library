@@ -131,16 +131,16 @@ export const rangeInputStyles = css`
   :host([invalid]) .thumb::-moz-range-thumb {
     border-color: var(--ds-color-danger);
   }
-  :host([disabled]) {
+  :host(:is([disabled], :disabled)) {
     opacity: 0.5;
   }
-  :host([disabled]) .wrap {
+  :host(:is([disabled], :disabled)) .wrap {
     cursor: not-allowed;
   }
-  :host([disabled]) .thumb::-webkit-slider-thumb {
+  :host(:is([disabled], :disabled)) .thumb::-webkit-slider-thumb {
     cursor: not-allowed;
   }
-  :host([disabled]) .thumb::-moz-range-thumb {
+  :host(:is([disabled], :disabled)) .thumb::-moz-range-thumb {
     cursor: not-allowed;
   }
   .captions {

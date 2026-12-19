@@ -71,7 +71,7 @@ export const colorPickerStyles = css`
     border-color: var(--ds-color-danger);
     background: var(--ds-color-danger-subtle);
   }
-  :host([disabled]) .trigger::part(button) {
+  :host(:is([disabled], :disabled)) .trigger::part(button) {
     opacity: 0.5;
     background: var(--ds-color-bg-subtle);
     cursor: not-allowed;

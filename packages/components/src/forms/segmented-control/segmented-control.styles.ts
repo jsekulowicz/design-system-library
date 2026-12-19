@@ -7,7 +7,7 @@ export const segmentedControlStyles = css`
     gap: var(--ds-space-1);
     max-width: 100%;
   }
-  :host([disabled]) {
+  :host(:is([disabled], :disabled)) {
     cursor: not-allowed;
     opacity: 0.6;
   }

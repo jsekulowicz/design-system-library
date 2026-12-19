@@ -68,6 +68,37 @@ describe('FormControlMixin', () => {
     expect(el.disabled).toBe(false);
   });
 
+  it('leaves its own disabled attribute alone while a fieldset disables it, so enabling the fieldset enables the control again', () => {
+    const el = mount();
+    el.formDisabledCallback(true);
+    expect(el.hasAttribute('disabled')).toBe(false);
+  });
+
+  it('stays disabled after the fieldset is enabled again when it was disabled on its own', () => {
+    const el = mount();
+    el.disabled = true;
+    el.formDisabledCallback(true);
+    el.formDisabledCallback(false);
+    expect(el.disabled).toBe(true);
+    expect(el.hasAttribute('disabled')).toBe(true);
+  });
+
+  it('turns its disabled attribute into the disabled property', async () => {
+    const el = mount();
+    el.setAttribute('disabled', '');
+    await el.updateComplete;
+    expect(el.disabled).toBe(true);
+    el.removeAttribute('disabled');
+    expect(el.disabled).toBe(false);
+  });
+
+  it('reveals its validity when the form reports it invalid, so a plain form shows the inline error too', () => {
+    const el = mount();
+    const showValidity = vi.spyOn(el, 'showValidity');
+    el.dispatchEvent(new Event('invalid'));
+    expect(showValidity).toHaveBeenCalledOnce();
+  });
+
   it('restores browser-persisted state', () => {
     const el = mount();
     el.formStateRestoreCallback('restored');

@@ -8,7 +8,7 @@ export const toggleControlStyles = css`
     font-size: var(--ds-font-size-body-lg);
     color: var(--ds-color-fg);
   }
-  :host([disabled]) {
+  :host(:is([disabled], :disabled)) {
     cursor: not-allowed;
     opacity: 0.5;
   }

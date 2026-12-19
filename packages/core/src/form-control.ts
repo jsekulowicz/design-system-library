@@ -31,8 +31,12 @@ export interface FormControlHost {
   syncValidity(): void;
   showValidity(): void;
   setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void;
+  setSubmittedValue(value: FormDataEntryValue | null): void;
   setAriaLabel(label: string | null): void;
   setAriaDescription(description: string | null): void;
+  formResetCallback(): void;
+  formDisabledCallback(disabled: boolean): void;
+  formStateRestoreCallback(state: FormDataEntryValue | null): void;
 }
 
 type LitCtor = Constructor<LitElement> & { formAssociated?: boolean };
@@ -47,9 +51,10 @@ export function FormControlMixin<TBase extends LitCtor>(
     #value: FormDataEntryValue | null = null;
     #interacted = false;
     #autoInvalid = false;
+    #ownDisabled = false;
+    #disabledByForm = false;
 
     @property({ reflect: true }) name = '';
-    @property({ type: Boolean, reflect: true }) disabled = false;
     @property({ type: Boolean, reflect: true }) required = false;
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a TypeScript mixin constructor must take any[]
@@ -61,12 +66,18 @@ export function FormControlMixin<TBase extends LitCtor>(
     override connectedCallback(): void {
       super.connectedCallback();
       (this as unknown as HTMLElement).addEventListener('keydown', this.#handleImplicitSubmit);
+      (this as unknown as HTMLElement).addEventListener('invalid', this.#showValidityOnInvalid);
     }
 
     override disconnectedCallback(): void {
       (this as unknown as HTMLElement).removeEventListener('keydown', this.#handleImplicitSubmit);
+      (this as unknown as HTMLElement).removeEventListener('invalid', this.#showValidityOnInvalid);
       super.disconnectedCallback();
     }
+
+    #showValidityOnInvalid = (): void => {
+      this.showValidity();
+    };
 
     #handleImplicitSubmit = (event: KeyboardEvent): void => {
       if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) {
@@ -96,6 +107,18 @@ export function FormControlMixin<TBase extends LitCtor>(
         form.submit();
       }
     };
+
+    @property({ type: Boolean })
+    get disabled(): boolean {
+      return this.#ownDisabled || this.#disabledByForm;
+    }
+
+    set disabled(next: boolean) {
+      this.#ownDisabled = next;
+      if ((this as unknown as HTMLElement).hasAttribute('disabled') !== next) {
+        (this as unknown as HTMLElement).toggleAttribute('disabled', next);
+      }
+    }
 
     get value(): FormDataEntryValue | null {
       return this.#value;
@@ -193,6 +216,13 @@ export function FormControlMixin<TBase extends LitCtor>(
       this.#internals.setFormValue(value, state);
     }
 
+    setSubmittedValue(value: FormDataEntryValue | null): void {
+      if (typeof this.#internals.setFormValue !== 'function') {
+        return;
+      }
+      this.#internals.setFormValue(value);
+    }
+
     setAriaLabel(label: string | null): void {
       this.#internals.ariaLabel = label;
     }
@@ -206,7 +236,9 @@ export function FormControlMixin<TBase extends LitCtor>(
     }
 
     formDisabledCallback(disabled: boolean): void {
-      this.disabled = disabled;
+      const old = this.disabled;
+      this.#disabledByForm = disabled;
+      this.requestUpdate('disabled', old);
     }
 
     formStateRestoreCallback(state: FormDataEntryValue | null): void {

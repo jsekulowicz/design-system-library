@@ -21,6 +21,8 @@ describe('the range input styles', () => {
   });
 
   it.each(THUMB_PSEUDO_ELEMENTS)('show not-allowed over a disabled %s, as over the rest of the track', (pseudo) => {
-    expect(getDeclarationsOf(rangeInputStyles, `:host([disabled]) .thumb${pseudo}`)).toContain('cursor: not-allowed');
+    expect(getDeclarationsOf(rangeInputStyles, `:host(:is([disabled], :disabled)) .thumb${pseudo}`)).toContain(
+      'cursor: not-allowed',
+    );
   });
 });

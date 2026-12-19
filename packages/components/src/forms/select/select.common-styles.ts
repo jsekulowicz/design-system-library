@@ -32,7 +32,7 @@ export const selectCommonStyles = css`
     height: var(--ds-select-size);
     padding: 0 var(--ds-space-3);
   }
-  :host([disabled]) .trigger {
+  :host(:is([disabled], :disabled)) .trigger {
     pointer-events: none;
   }
   .trigger-multiple {
