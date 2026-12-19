@@ -5,6 +5,7 @@ import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/f
 import { resolveRovingTarget } from '../../shared/roving-focus.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 type RadioEl = HTMLElement & {
@@ -47,6 +48,7 @@ export class DsRadioGroup extends DsElement {
   #radiosObserver: MutationObserver | undefined;
   #defaultValue: string | null = null;
   #checkedNeedsResync = false;
+  readonly #ownInvalid = new OwnInvalidTracker(this);
 
   constructor() {
     super();
@@ -60,6 +62,7 @@ export class DsRadioGroup extends DsElement {
       console.warn('<ds-radio-group>: the `label` property is required for accessibility.');
     }
     this.addEventListener('ds-change', this.#onRadioChange);
+    this.addEventListener('invalid', this.#showValidityOnInvalid, true);
     this.#radiosObserver = new MutationObserver((mutations) => {
       if (mutations.some(({ target }) => target instanceof HTMLElement && target.localName === 'ds-radio')) {
         this.#wireRadios(false);
@@ -71,6 +74,7 @@ export class DsRadioGroup extends DsElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('ds-change', this.#onRadioChange);
+    this.removeEventListener('invalid', this.#showValidityOnInvalid, true);
     this.#radiosObserver?.disconnect();
   }
 
@@ -84,7 +88,20 @@ export class DsRadioGroup extends DsElement {
     this.value = this.#defaultValue ?? '';
     this.#checkedNeedsResync = this.value !== '';
     this.requestUpdate();
+    this.#ownInvalid.hideOwn();
   }
+
+  showValidity(): void {
+    if (this.required && !this._radios.some((radio) => radio.checked === true)) {
+      this.#ownInvalid.show();
+    }
+  }
+
+  #showValidityOnInvalid = (event: Event): void => {
+    if (event.target !== this) {
+      this.showValidity();
+    }
+  };
 
   #onSlotChange = (): void => {
     this.#adoptValueOfCheckedRadio(this._radios);
@@ -172,7 +189,7 @@ export class DsRadioGroup extends DsElement {
     const value = this.#radioValueOf(radio);
     if (value !== this.value) {
       this.value = value;
-      this.invalid = false;
+      this.#ownInvalid.hide();
       this.dispatchEvent(
         new CustomEvent<ValueChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { value } }),
       );
@@ -187,7 +204,7 @@ export class DsRadioGroup extends DsElement {
     event.stopImmediatePropagation();
     const { value } = (event as CustomEvent<{ value: string }>).detail;
     this.value = value;
-    this.invalid = false;
+    this.#ownInvalid.hide();
     this.dispatchEvent(
       new CustomEvent<ValueChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { value } }),
     );
