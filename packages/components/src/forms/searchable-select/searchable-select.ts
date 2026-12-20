@@ -16,7 +16,7 @@ import {
   activateBeforeTriggerTakesKey,
 } from '../select/select.shared.js';
 import { DropdownController } from '../select/dropdown-controller.js';
-import { readDefaultValues, syncValueWithValues } from '../select/multiple-values.js';
+import { buildSubmittedEntries, readDefaultValues, syncValueWithValues } from '../select/multiple-values.js';
 import { dropdownKeydown } from '../select/dropdown-keydown.js';
 import { selectCommonStyles } from '../select/select.common-styles.js';
 import { searchableSelectStyles } from './searchable-select.styles.js';
@@ -168,6 +168,13 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
     if (this.multiple && ['values', 'multiple', 'name'].some((name) => changed.has(name))) {
       syncValueWithValues(this);
     }
+    if (['multiple', 'name'].some((name) => changed.has(name))) {
+      this.setSubmittedValue(this.buildSubmittedValue());
+    }
+  }
+
+  override buildSubmittedValue(): FormData | FormDataEntryValue | null {
+    return this.multiple ? buildSubmittedEntries(this.name, this.values) : this.value;
   }
 
   override restoreDefaultValue(): void {

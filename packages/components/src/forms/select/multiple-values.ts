@@ -1,10 +1,7 @@
-import type { SubmittedFormValue } from '@jsekulowicz/ds-core';
-
 interface MultipleValueHost {
   name: string;
   values: string[];
   value: FormDataEntryValue | null;
-  setSubmittedValue(value: SubmittedFormValue): void;
 }
 
 export function readDefaultValues(element: HTMLElement): string[] {
@@ -26,5 +23,4 @@ export function buildSubmittedEntries(name: string, values: readonly string[]): 
 
 export function syncValueWithValues(host: MultipleValueHost): void {
   host.value = host.values.join(',');
-  host.setSubmittedValue(buildSubmittedEntries(host.name, host.values));
 }
