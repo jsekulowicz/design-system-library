@@ -68,7 +68,8 @@ A shadow-DOM fieldset that coordinates a set of radios sharing the same `name`. 
       <ul>
         <li>Rendered as a native <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
         <li>Arrow keys move selection; <code>Tab</code> moves focus in and out of the group.</li>
-        <li><code>required</code> / <code>invalid</code> reflect to ARIA on the children and wire <code>aria-describedby</code> to the error.</li>
+        <li>The message shown below the group - the <code>error</code> while invalid, else the <code>warning</code> or the <code>description</code> - describes the fieldset through <code>aria-describedby</code>, so a screen reader reads it when focus enters the group.</li>
+        <li><code>required</code> marks each radio as required.</li>
       </ul>
     </ds-tab-panel>
 

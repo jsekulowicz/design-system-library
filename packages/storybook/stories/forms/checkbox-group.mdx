@@ -70,8 +70,8 @@ A shadow-DOM fieldset that wraps any number of `ds-checkbox` children. The group
       <h3>Accessibility</h3>
       <ul>
         <li>Rendered as a native <code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code> for the label.</li>
-        <li><code>description</code> and <code>error</code> are wired to each checkbox via <code>aria-describedby</code>.</li>
-        <li><code>required</code> adds <code>aria-required</code>; <code>invalid</code> adds <code>aria-invalid</code>.</li>
+        <li>The message shown below the group - the <code>error</code> while invalid, else the <code>warning</code> or the <code>description</code> - describes the fieldset through <code>aria-describedby</code>, so a screen reader reads it when focus enters the group.</li>
+        <li><code>required</code> marks each checkbox as required.</li>
       </ul>
     </ds-tab-panel>
 

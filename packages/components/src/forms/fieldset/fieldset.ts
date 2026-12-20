@@ -1,7 +1,8 @@
 import { html, nothing, type TemplateResult } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { property } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
-import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
+import { formFieldStyles, renderHighestPriorityMessageRow, findFieldMessageId } from '../../shared/form-field.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { fieldsetStyles } from './fieldset.styles.js';
 
@@ -44,7 +45,7 @@ export class DsFieldset extends DsElement {
 
   override render(): TemplateResult {
     return html`
-      <fieldset class="fieldset" part="fieldset">
+      <fieldset class="fieldset" part="fieldset" aria-describedby=${ifDefined(findFieldMessageId(this))}>
         <legend class="label" part="legend label">
           ${this.label} ${this.required ? html`<span class="required" aria-hidden="true"> *</span>` : nothing}
         </legend>

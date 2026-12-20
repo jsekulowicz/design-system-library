@@ -1,7 +1,8 @@
 import { html, nothing, type TemplateResult } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { property, queryAssignedElements } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
-import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
+import { formFieldStyles, renderHighestPriorityMessageRow, findFieldMessageId } from '../../shared/form-field.js';
 import { resolveRovingTarget } from '../../shared/roving-focus.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { GroupDisabledTracker } from '../../shared/group-disabled.js';
@@ -234,7 +235,12 @@ export class DsRadioGroup extends DsElement {
 
   override render(): TemplateResult {
     return html`
-      <fieldset class="fieldset" part="fieldset" @keydown=${this.#onKeydown}>
+      <fieldset
+        class="fieldset"
+        part="fieldset"
+        aria-describedby=${ifDefined(findFieldMessageId(this))}
+        @keydown=${this.#onKeydown}
+      >
         <legend class="label" part="legend label">
           ${this.label} ${this.required ? html`<span class="required" aria-hidden="true"> *</span>` : nothing}
         </legend>

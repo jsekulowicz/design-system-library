@@ -60,3 +60,27 @@ describe('a required checkbox group whose only checked box goes away', () => {
     expect(setValidity.mock.lastCall?.[0]).toEqual({});
   });
 });
+
+describe('the inner checkboxes of a required group', () => {
+  function readRequired(value: string): boolean {
+    return findCheckbox(value).shadowRoot!.querySelector('input')!.required;
+  }
+
+  it('are all required while nothing is checked', async () => {
+    await mount(`
+      <ds-checkbox-group label="Channels" name="channel" required>
+        <ds-checkbox checkbox-value="email"></ds-checkbox>
+        <ds-checkbox checkbox-value="sms"></ds-checkbox>
+      </ds-checkbox-group>
+    `);
+
+    expect([readRequired('email'), readRequired('sms')]).toEqual([true, true]);
+  });
+
+  it('stop being required once one box is checked, since the group is then filled', async () => {
+    await mountGroupWithEmailChecked();
+    await findCheckbox('sms').updateComplete;
+
+    expect([readRequired('email'), readRequired('sms')]).toEqual([false, false]);
+  });
+});

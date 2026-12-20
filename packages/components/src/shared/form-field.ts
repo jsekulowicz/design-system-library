@@ -125,6 +125,14 @@ export interface FieldMessages {
   descriptionLines?: number;
 }
 
+const FIELD_MESSAGE_ID = 'field-message';
+
+export function findFieldMessageId(field: FieldMessages): string | undefined {
+  const { description = '', error = '', invalid = false, warning = '' } = field;
+  const showsMessage = (invalid && error !== '') || warning !== '' || description !== '';
+  return showsMessage ? FIELD_MESSAGE_ID : undefined;
+}
+
 function buildMinHeightOfRenderedRows(lines: number): string {
   return lines > 0 ? `min-height:calc(${lines} * 1lh)` : '';
 }
@@ -142,7 +150,7 @@ const MESSAGE_ROWS = {
 function renderMessageRow(kind: keyof typeof MESSAGE_ROWS, text: string, reserveRows: string): TemplateResult {
   const { role, path } = MESSAGE_ROWS[kind];
   return html`
-    <p class=${kind} role=${role} style=${reserveRows}>
+    <p id=${FIELD_MESSAGE_ID} class=${kind} role=${role} style=${reserveRows}>
       <svg class="${kind}-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path fill-rule="evenodd" clip-rule="evenodd" d=${path} />
       </svg>
@@ -168,7 +176,7 @@ export function renderHighestPriorityMessageRow(field: FieldMessages): TemplateR
     return renderMessageRow('warning', warning, reserveRows);
   }
   if (description) {
-    return html`<p class="description" style=${reserveRows}>
+    return html`<p id=${FIELD_MESSAGE_ID} class="description" style=${reserveRows}>
       <slot name="description">${description}</slot>
     </p>`;
   }

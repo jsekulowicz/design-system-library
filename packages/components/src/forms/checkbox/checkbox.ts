@@ -1,5 +1,5 @@
 import { html, svg, type PropertyValues, type TemplateResult } from 'lit';
-import { property } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import { DsElement, FormControlMixin, hasInteractiveSlottedOrigin } from '@jsekulowicz/ds-core';
 import { DEFAULT_SLOT, SlotPresenceController } from '../../shared/slot-presence.js';
 import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
@@ -35,6 +35,8 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
   @property() warning = '';
   @property() error = '';
   @property({ type: Boolean, attribute: 'message-space', reflect: true }) messageSpace = false;
+
+  @state() private _innerRequired = false;
 
   #defaultChecked: boolean | null = null;
 
@@ -91,6 +93,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
 
   override syncValidity(): void {
     const missing = this.required && !this.checked && !this.#isAnyGroupMateSendingItsValue();
+    this._innerRequired = this.closest('ds-checkbox-group') ? missing : this.required;
     const input = this.renderRoot.querySelector<HTMLInputElement>('input') ?? undefined;
     this.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Please check this box.' : '', input);
     const next = this.resolveInvalid(this.invalid, missing);
@@ -140,7 +143,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
           name=${this.name || ''}
           .checked=${this.checked}
           .indeterminate=${this.indeterminate}
-          ?required=${this.required}
+          ?required=${this._innerRequired}
           aria-disabled=${this.disabled ? 'true' : 'false'}
           aria-invalid=${this.invalid ? 'true' : 'false'}
           @change=${this.#onInput}
