@@ -68,7 +68,7 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
 
   override syncValidity(): void {
     const selected = this.#findSelectedOption();
-    this.setSubmittedValue(selected ? selected.value : null);
+    this.setSubmittedValue(this.buildSubmittedValue());
     const missing = this.required && !selected;
     this.setValidity(
       missing ? { valueMissing: true } : {},
@@ -79,6 +79,10 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
     if (next !== null) {
       this.invalid = next;
     }
+  }
+
+  override buildSubmittedValue(): string | null {
+    return this.#findSelectedOption()?.value ?? null;
   }
 
   #findSelectedOption(): SegmentedControlOption | undefined {

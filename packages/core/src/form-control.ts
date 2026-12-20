@@ -36,6 +36,7 @@ export interface FormControlHost {
   showValidity(): void;
   setFormValue(value: FormDataEntryValue | null, state?: FormDataEntryValue): void;
   setSubmittedValue(value: SubmittedFormValue, state?: FormDataEntryValue): void;
+  buildSubmittedValue(): SubmittedFormValue;
   restoreDefaultValue(): void;
   setAriaLabel(label: string | null): void;
   setAriaDescription(description: string | null): void;
@@ -154,7 +155,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     set value(next: FormDataEntryValue | null) {
       const old = this.#value;
       this.#value = next;
-      this.setSubmittedValue(next);
+      this.setSubmittedValue(this.buildSubmittedValue());
       this.requestUpdate('value', old);
     }
 
@@ -263,6 +264,12 @@ export function FormControlMixin<TBase extends LitCtor>(
         return;
       }
       this.#internals.setFormValue(value, state);
+    }
+
+    /** The entry the form gets for the current `value`. Controls that send
+     *  only some values, or send them in another form, override this. */
+    buildSubmittedValue(): SubmittedFormValue {
+      return this.#value;
     }
 
     setAriaLabel(label: string | null): void {

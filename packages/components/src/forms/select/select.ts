@@ -146,9 +146,13 @@ export class DsSelect extends FormControlMixin(DsElement) {
       syncValueWithValues(this);
     }
     if (['value', 'values', 'options', 'multiple', 'name'].some((name) => changed.has(name))) {
-      this.setSubmittedValue(buildKnownSubmission(this));
+      this.setSubmittedValue(this.buildSubmittedValue());
       this.syncValidity();
     }
+  }
+
+  override buildSubmittedValue(): FormData | string | null {
+    return buildKnownSubmission(this);
   }
 
   override restoreDefaultValue(): void {
