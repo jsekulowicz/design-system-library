@@ -33,7 +33,8 @@ A native `<button>` lives in shadow DOM, styled via `::part(button)`. Slots for 
       <h3>Custom primary palettes</h3>
       <div className="ds-doc-paragraph">
         Set <code>--ds-button-bg</code> and <code>--ds-button-fg</code> on a primary button.
-        Hover and active backgrounds are derived by mixing 8% and 16% toward the foreground;
+        Hover and active backgrounds are derived by mixing 12% and 22% away from the foreground, so the
+        contrast grows when the button is hovered or pressed;
         set <code>--ds-button-bg-hover</code> or <code>--ds-button-bg-active</code> when a palette
         needs explicit states.
       </div>

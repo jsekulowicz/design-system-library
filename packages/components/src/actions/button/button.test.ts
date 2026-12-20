@@ -197,14 +197,15 @@ describe('<ds-button>', () => {
     expect(el.shadowRoot!.querySelector('.spinner')).toBeNull();
   });
 
-  it('derives primary interaction colors from the public palette', () => {
+  it('moves the primary background away from its text on hover and press, so the contrast grows', () => {
     expect(buttonStyles.cssText).toContain('--ds-button-bg: var(--ds-color-accent)');
     expect(buttonStyles.cssText).toContain('--ds-button-fg: var(--ds-color-accent-fg)');
+    expect(buttonStyles.cssText).toContain('--ds-button-away-from-fg: oklch(from var(--ds-button-fg) calc(1 - l) 0 0)');
     expect(buttonStyles.cssText).toMatch(
-      /--ds-button-bg-hover:\s*color-mix\(\s*in oklab,\s*var\(--ds-button-bg\) 92%,\s*var\(--ds-button-fg\)/s,
+      /--ds-button-bg-hover:\s*color-mix\(\s*in oklab,\s*var\(--ds-button-bg\) 88%,\s*var\(--ds-button-away-from-fg\)/s,
     );
     expect(buttonStyles.cssText).toMatch(
-      /--ds-button-bg-active:\s*color-mix\(\s*in oklab,\s*var\(--ds-button-bg\) 84%,\s*var\(--ds-button-fg\)/s,
+      /--ds-button-bg-active:\s*color-mix\(\s*in oklab,\s*var\(--ds-button-bg\) 78%,\s*var\(--ds-button-away-from-fg\)/s,
     );
   });
 

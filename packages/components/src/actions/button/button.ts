@@ -27,8 +27,8 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  * @csspart spinner - The loading spinner SVG.
  * @cssprop --ds-button-bg - Primary variant background.
  * @cssprop --ds-button-fg - Primary variant foreground.
- * @cssprop --ds-button-bg-hover - Primary hover background; derived from background and foreground by default.
- * @cssprop --ds-button-bg-active - Primary active background; derived from background and foreground by default.
+ * @cssprop --ds-button-bg-hover - Primary hover background; by default the background mixed 12% away from the foreground, so contrast grows.
+ * @cssprop --ds-button-bg-active - Primary active background; by default the background mixed 22% away from the foreground.
  * @cssprop --ds-spinner-size - Loading spinner diameter. With `loading-label`, defaults to ds-icon's `lg` size so the label does not shift; override it when the leading icon is a different size.
  * @cssprop --ds-button-solid - Legacy primary background override.
  * @cssprop --ds-button-solid-hover - Legacy primary hover background override.

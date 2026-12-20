@@ -6,8 +6,9 @@ export const buttonStyles = css`
     --ds-button-min-width: 4.5rem;
     --ds-button-bg: var(--ds-color-accent);
     --ds-button-fg: var(--ds-color-accent-fg);
-    --ds-button-bg-hover: color-mix(in oklab, var(--ds-button-bg) 92%, var(--ds-button-fg));
-    --ds-button-bg-active: color-mix(in oklab, var(--ds-button-bg) 84%, var(--ds-button-fg));
+    --ds-button-away-from-fg: oklch(from var(--ds-button-fg) calc(1 - l) 0 0);
+    --ds-button-bg-hover: color-mix(in oklab, var(--ds-button-bg) 88%, var(--ds-button-away-from-fg));
+    --ds-button-bg-active: color-mix(in oklab, var(--ds-button-bg) 78%, var(--ds-button-away-from-fg));
     --ds-button-solid: var(--ds-button-bg);
     --ds-button-solid-hover: var(--ds-button-bg-hover);
     --ds-button-solid-active: var(--ds-button-bg-active);
