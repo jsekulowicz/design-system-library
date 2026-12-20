@@ -1,7 +1,7 @@
 import { defineCustomElement } from '../../registration.js';
 import '../../data-display/icon/define.js';
 import { DsSearchableSelect } from './searchable-select.js';
-import '../select/define.js';
+import '../select/option/define.js';
 
 defineCustomElement('ds-searchable-select', DsSearchableSelect);
 
