@@ -1,6 +1,7 @@
 import type { LitElement, PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import { hasInteractiveSlottedOrigin } from './utils/interactive-origin.js';
+import { submitImplicitly } from './utils/implicit-submit.js';
 
 const WHAT_VALIDITY_READS = [
   'value',
@@ -142,11 +143,7 @@ export function FormControlMixin<TBase extends LitCtor>(
         return;
       }
       event.preventDefault();
-      if (typeof form.requestSubmit === 'function') {
-        form.requestSubmit();
-      } else {
-        form.submit();
-      }
+      submitImplicitly(form);
     };
 
     @property({ type: Boolean })
