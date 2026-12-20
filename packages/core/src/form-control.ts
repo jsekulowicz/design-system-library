@@ -2,7 +2,21 @@ import type { LitElement, PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import { hasInteractiveSlottedOrigin } from './utils/interactive-origin.js';
 
-const WHAT_VALIDITY_READS = ['value', 'values', 'checked', 'required'];
+const WHAT_VALIDITY_READS = [
+  'value',
+  'values',
+  'checked',
+  'required',
+  'disabled',
+  'readonly',
+  'type',
+  'pattern',
+  'minLength',
+  'maxLength',
+  'min',
+  'max',
+  'step',
+];
 
 export function hasValidityInputChanged(changed: PropertyValues): boolean {
   return WHAT_VALIDITY_READS.some((name) => changed.has(name));

@@ -85,6 +85,26 @@ test.describe('a form control changed after it is on the page', () => {
     expect(await submitAndRead(page)).toEqual({ blocked: false, entries: ['alpha'] });
   });
 
+  test('blocks the submit of a required, empty text area once its disabled fieldset is enabled', async ({ page }) => {
+    await mountInForm(
+      page,
+      'form',
+      '<fieldset disabled><ds-text-area label="Field" name="field" required></ds-text-area></fieldset>',
+    );
+    await setFieldsetDisabled(page, false);
+
+    expect((await submitAndRead(page)).blocked).toBe(true);
+  });
+
+  test('blocks the submit of a text field whose value stops matching a pattern set later', async ({ page }) => {
+    await mountInForm(page, 'form', '<ds-text-field label="Field" name="field" value="abc"></ds-text-field>');
+    await changeFromCode(page, () => {
+      document.querySelector<HTMLElement & { pattern: string }>('#scope ds-text-field')!.pattern = '[0-9]+';
+    });
+
+    expect((await submitAndRead(page)).blocked).toBe(true);
+  });
+
   test('submits the value a range input shows when its markup value is above the maximum', async ({ page }) => {
     await mountInForm(
       page,
