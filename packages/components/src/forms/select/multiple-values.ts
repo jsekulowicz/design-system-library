@@ -15,16 +15,16 @@ export function readDefaultValues(element: HTMLElement): string[] {
   return (JSON.parse(text) as unknown[]).map(String);
 }
 
-function buildSubmittedEntries(host: MultipleValueHost): FormData | null {
-  if (host.values.length === 0 || !host.name) {
+export function buildSubmittedEntries(name: string, values: readonly string[]): FormData | null {
+  if (values.length === 0 || !name) {
     return null;
   }
   const entries = new FormData();
-  host.values.forEach((value) => entries.append(host.name, value));
+  values.forEach((value) => entries.append(name, value));
   return entries;
 }
 
 export function syncValueWithValues(host: MultipleValueHost): void {
   host.value = host.values.join(',');
-  host.setSubmittedValue(buildSubmittedEntries(host));
+  host.setSubmittedValue(buildSubmittedEntries(host.name, host.values));
 }

@@ -114,7 +114,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
     getElementKeepingDropdownOpen: () => this._inputEl,
     applyValues: (next) => {
       this.values = next;
-      this.value = next.join(',');
+      syncValueWithValues(this);
       this.markInteracted();
       this.syncValidity();
       this.emit<SelectionChangeDetail>('ds-change', { detail: { values: next } });
@@ -276,7 +276,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
         ? this.values.filter((value) => value !== option.value)
         : [...this.values, option.value];
       this.values = next;
-      this.value = next.join(',');
+      syncValueWithValues(this);
       this._search = '';
       this.markInteracted();
       this.syncValidity();

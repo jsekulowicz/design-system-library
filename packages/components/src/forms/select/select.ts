@@ -15,6 +15,7 @@ import {
 } from './select.shared.js';
 import { DropdownController } from './dropdown-controller.js';
 import { readDefaultValues, syncValueWithValues } from './multiple-values.js';
+import { buildKnownSubmission, findKnownValues } from './known-values.js';
 import { dropdownKeydown } from './dropdown-keydown.js';
 import { selectCommonStyles } from './select.common-styles.js';
 import { selectStyles } from './select.styles.js';
@@ -105,7 +106,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
     getElementKeepingDropdownOpen: () => this._triggerEl,
     applyValues: (next) => {
       this.values = next;
-      this.value = next.join(',');
+      syncValueWithValues(this);
       this.markInteracted();
       this.syncValidity();
       this.emit<SelectionChangeDetail>('ds-change', { detail: { values: next } });
@@ -143,6 +144,10 @@ export class DsSelect extends FormControlMixin(DsElement) {
   override willUpdate(changed: PropertyValues): void {
     if (this.multiple && ['values', 'multiple', 'name'].some((name) => changed.has(name))) {
       syncValueWithValues(this);
+    }
+    if (['value', 'values', 'options', 'multiple', 'name'].some((name) => changed.has(name))) {
+      this.setSubmittedValue(buildKnownSubmission(this));
+      this.syncValidity();
     }
   }
 
@@ -202,8 +207,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
   }
 
   override syncValidity(): void {
-    const empty = this.multiple ? this.values.length === 0 : !this.value;
-    const missing = this.required && empty;
+    const missing = this.required && !findKnownValues(this).some((value) => value !== '');
     this.setValidity(
       missing ? { valueMissing: true } : {},
       missing ? 'Please select an option.' : '',
@@ -224,7 +228,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
         ? this.values.filter((value) => value !== option.value)
         : [...this.values, option.value];
       this.values = next;
-      this.value = next.join(',');
+      syncValueWithValues(this);
       this.markInteracted();
       this.syncValidity();
       this.emit<SelectionChangeDetail>('ds-change', { detail: { values: next } });

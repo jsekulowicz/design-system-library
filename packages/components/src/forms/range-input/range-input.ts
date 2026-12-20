@@ -98,6 +98,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
       this.value = this.getAttribute('value') ?? String(this.min);
     }
     if (['range', 'value', 'min', 'max', 'step'].some((name) => changed.has(name))) {
+      this.value = String(this.valueAsNumber);
       this.#thumbs.placeOnValue(this.valueAsNumber);
     }
   }
