@@ -15,7 +15,7 @@ const meta: Meta = {
     labelAlign: { control: { type: 'inline-radio' }, options: ['start', 'center', 'end'] },
     color: { control: { type: 'color' } },
   },
-  args: { value: 45, max: 100, labelAlign: 'center', color: '#4a72cc' },
+  args: { value: 45, max: 100, labelAlign: 'center', color: '#456ecb' },
 };
 
 export default meta;

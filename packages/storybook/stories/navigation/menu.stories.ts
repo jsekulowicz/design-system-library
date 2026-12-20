@@ -18,7 +18,7 @@ const AVATAR = joinStyles(
   'border-radius:50%',
   'background:var(--ds-color-accent-subtle)',
   'align-items:center;justify-content:center',
-  'color:var(--ds-color-accent);font-weight:600',
+  'color:var(--ds-color-accent-active);font-weight:600',
 );
 
 export default meta;

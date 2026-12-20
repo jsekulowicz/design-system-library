@@ -19,7 +19,7 @@ test('Theming shows clearly labeled brand examples with their token overrides', 
   await expect(page.getByRole('heading', { name: 'Brand examples' })).toBeVisible();
   await expect(page.getByText(/not themes included with the design system/)).toBeVisible();
   await expect(page.locator('.ds-brand-example-code')).toHaveCount(3);
-  await expect(page.locator('.ds-brand-example-code').filter({ hasText: '--ds-color-accent: #4A72CC;' })).toBeVisible();
+  await expect(page.locator('.ds-brand-example-code').filter({ hasText: '--ds-color-accent: #456ECB;' })).toBeVisible();
   await expect(page.locator('.ds-brand-example-code').filter({ hasText: '--ds-radius-xs: 12px;' })).toBeVisible();
 });
 

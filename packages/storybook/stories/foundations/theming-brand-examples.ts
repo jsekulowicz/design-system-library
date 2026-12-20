@@ -10,7 +10,7 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
   {
     name: 'Cobalt',
     tokens: [
-      ['--ds-color-accent', '#4A72CC'],
+      ['--ds-color-accent', '#456ECB'],
       ['--ds-color-accent-hover', '#3860B8'],
       ['--ds-color-accent-active', '#2750A2'],
       ['--ds-color-accent-subtle', '#E8EEF9'],
@@ -19,9 +19,9 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
   {
     name: 'Vermilion',
     tokens: [
-      ['--ds-color-accent', '#E2341D'],
-      ['--ds-color-accent-hover', '#C12613'],
-      ['--ds-color-accent-active', '#9A1B0C'],
+      ['--ds-color-accent', '#C12613'],
+      ['--ds-color-accent-hover', '#9A1B0C'],
+      ['--ds-color-accent-active', '#7A1509'],
       ['--ds-color-accent-subtle', 'rgba(226, 52, 29, 0.1)'],
     ],
   },

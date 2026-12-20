@@ -4,6 +4,12 @@ import { readStoryIds } from './story-index';
 
 const reasonsForLeavingStoriesOut = new Map<string, string>();
 
+const DISABLED_TEXT_IS_EXEMPT = 'WCAG 1.4.3 exempts the text of a control that is disabled';
+const reasonsForSkippingContrast = new Map<string, string>([
+  ['forms-rangeinput--disabled', DISABLED_TEXT_IS_EXEMPT],
+  ['forms-rangeinput--range-disabled', DISABLED_TEXT_IS_EXEMPT],
+]);
+
 const storiesOpenedFirst = [
   { id: 'overlays-dialog--playground', trigger: 'ds-button:has-text("Open dialog")', panel: 'ds-dialog dialog[open]' },
   { id: 'overlays-drawer--playground', trigger: 'ds-button:has-text("Open drawer")', panel: 'ds-drawer dialog[open]' },
@@ -19,7 +25,11 @@ const storyIds = readStoryIds();
 const stories = storyIds.filter((id) => !reasonsForLeavingStoriesOut.has(id));
 
 test('@a11y the axe lists name only stories that exist in the Storybook index', () => {
-  const listedIds = [...reasonsForLeavingStoriesOut.keys(), ...storiesOpenedFirst.map(({ id }) => id)];
+  const listedIds = [
+    ...reasonsForLeavingStoriesOut.keys(),
+    ...reasonsForSkippingContrast.keys(),
+    ...storiesOpenedFirst.map(({ id }) => id),
+  ];
 
   expect(listedIds.filter((id) => !storyIds.includes(id))).toEqual([]);
 });
@@ -28,7 +38,7 @@ for (const id of stories) {
   test(`@a11y ${id} has no axe violations`, async ({ page }) => {
     await page.goto(`/iframe.html?id=${id}&viewMode=story`);
     await page.locator('body').waitFor();
-    const results = await analyzeStory(page);
+    const results = await analyzeStory(page, id);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 }
@@ -38,17 +48,18 @@ for (const { id, trigger, panel } of storiesOpenedFirst) {
     await page.goto(`/iframe.html?id=${id}&viewMode=story`);
     await page.locator(trigger).first().click();
     await expect(page.locator(panel).first()).toBeVisible();
-    const results = await analyzeStory(page);
+    const results = await analyzeStory(page, id);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 }
 
-async function analyzeStory(page: Page) {
+async function analyzeStory(page: Page, id: string) {
+  const skippedRules = reasonsForSkippingContrast.has(id) ? ['color-contrast'] : [];
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       return await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .disableRules(['color-contrast'])
+        .disableRules(skippedRules)
         .analyze();
     } catch (error) {
       if (!String(error).includes('Axe is already running') || attempt === 2) {
