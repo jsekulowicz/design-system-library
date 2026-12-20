@@ -14,6 +14,7 @@ import { clearButtonStyles, renderClearButton } from '../../shared/clear-button.
 import { fieldControlStyles } from '../../shared/field-control.styles.js';
 import { SlotPresenceController } from '../../shared/slot-presence.js';
 import { textFieldStyles } from './text-field.styles.js';
+import { toNativeInputValue } from './native-input-value.js';
 import type { ValueChangeDetail } from '../../events.js';
 
 export type TextFieldType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
@@ -141,7 +142,14 @@ export class DsTextField extends FormControlMixin(DsElement) {
     }
   };
 
+  override buildSubmittedValue(): string {
+    return toNativeInputValue(this.type ?? 'text', typeof this.value === 'string' ? this.value : '');
+  }
+
   override updated(changed: PropertyValues): void {
+    if (changed.has('type')) {
+      this.setSubmittedValue(this.buildSubmittedValue());
+    }
     if (hasValidityInputChanged(changed)) {
       this.syncValidity();
     }
