@@ -24,7 +24,7 @@ export const formStyles = css`
     justify-content: flex-start;
     margin-top: var(--ds-space-5);
   }
-  @media (max-width: ${belowTabletBreakpoint}) {
+  @container (max-width: ${belowTabletBreakpoint}) {
     .actions {
       justify-content: flex-end;
     }
