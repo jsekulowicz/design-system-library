@@ -23,7 +23,7 @@ Place `ds-form` inside a native `<form>`. The fields and buttons are children of
 </form>
 ```
 
-When the form is submitted, `ds-form` stops the browser from sending it and emits `ds-submit` with the form's `FormData` instead. The data is exactly what the browser would send, so empty fields are included as empty strings. When the browser blocks a submit because some fields are invalid, `ds-form` emits `ds-invalid` once, and each invalid field shows its error. Set `action`, `method` and `novalidate` on the `<form>` itself.
+When the form is submitted, `ds-form` stops the browser from sending it and emits `ds-submit` with the form's `FormData` instead. The data is exactly what the browser would send, so empty fields are included as empty strings. When the browser blocks a submit because some fields are invalid, `ds-form` emits `ds-invalid` once, and each invalid field shows its error. Like the native `invalid` event, `ds-invalid` also fires when code calls `checkValidity()` or `reportValidity()` on the form and some fields are invalid. Set `action`, `method` and `novalidate` on the `<form>` itself.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>

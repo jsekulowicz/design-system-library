@@ -16,7 +16,7 @@ export interface FormSubmitDetail {
  * @csspart section - The wrapper around the slotted fields.
  * @csspart actions - The button row below the fields.
  * @event {CustomEvent<FormSubmitDetail>} ds-submit - Fires instead of the native submit, with the form's data.
- * @event ds-invalid - Fires once when the browser blocks a submit because of invalid fields.
+ * @event ds-invalid - Fires once each time the form finds invalid fields: when the browser blocks a submit, and when code calls `checkValidity()` or `reportValidity()` on the form, as the native `invalid` event does.
  */
 export class DsForm extends DsElement {
   static override styles = [...DsElement.styles, formStyles];
@@ -52,7 +52,7 @@ export class DsForm extends DsElement {
       return;
     }
     this.#invalidReported = true;
-    queueMicrotask(() => {
+    setTimeout(() => {
       this.#invalidReported = false;
     });
     this.emit('ds-invalid', { detail: null });

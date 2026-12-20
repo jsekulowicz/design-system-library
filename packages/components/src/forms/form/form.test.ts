@@ -59,7 +59,7 @@ describe('<ds-form>', () => {
     const invalids = recordEvents(host, 'ds-invalid');
 
     form.reportValidity();
-    await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve));
     form.reportValidity();
 
     expect(invalids).toHaveLength(2);
