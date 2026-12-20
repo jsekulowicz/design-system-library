@@ -137,7 +137,7 @@ describe('<ds-carousel>', () => {
     expect(el.shadowRoot!.querySelector('section')!.getAttribute('aria-roledescription')).toBe('carrusel');
   });
 
-  it('keeps watching its size after it moves to another parent', async () => {
+  it('keeps watching its own size and its items after it moves to another parent', async () => {
     const observed: Element[] = [];
     vi.stubGlobal(
       'ResizeObserver',
@@ -145,14 +145,18 @@ describe('<ds-carousel>', () => {
         observe(target: Element): void {
           observed.push(target);
         }
+        unobserve(): void {}
         disconnect(): void {}
       },
     );
     const el = await mountCarousel();
+    const [firstItem] = Array.from(el.children);
+    observed.length = 0;
 
     document.body.append(document.createElement('div'));
     document.body.lastElementChild!.append(el);
 
-    expect(observed).toEqual([el, el]);
+    expect(observed[0]).toBe(el);
+    expect(observed).toContain(firstItem);
   });
 });

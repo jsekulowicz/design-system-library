@@ -38,6 +38,7 @@ export class DsCarousel extends DsElement {
   @query('.track') private _trackEl?: HTMLElement;
 
   #resizeObserver: ResizeObserver | null = null;
+  #observedItems: Element[] = [];
   #handFocusToTheOtherButton = false;
 
   override connectedCallback(): void {
@@ -47,11 +48,13 @@ export class DsCarousel extends DsElement {
     }
     this.#resizeObserver = new ResizeObserver(this.#measureEdges);
     this.#resizeObserver.observe(this);
+    this.#observeItems(this.shadowRoot?.querySelector('slot')?.assignedElements() ?? []);
   }
 
   override disconnectedCallback(): void {
     this.#resizeObserver?.disconnect();
     this.#resizeObserver = null;
+    this.#observedItems = [];
     super.disconnectedCallback();
   }
 
@@ -75,6 +78,17 @@ export class DsCarousel extends DsElement {
     this._atEnd = travelled >= scrollWidth - clientWidth - EDGE_TOLERANCE_PX;
     this._overflows = scrollWidth - clientWidth > EDGE_TOLERANCE_PX;
   };
+
+  #onSlotChange = (event: Event): void => {
+    this.#observeItems((event.target as HTMLSlotElement).assignedElements());
+    this.#measureEdges();
+  };
+
+  #observeItems(items: Element[]): void {
+    this.#observedItems.forEach((item) => this.#resizeObserver?.unobserve(item));
+    this.#observedItems = items;
+    items.forEach((item) => this.#resizeObserver?.observe(item));
+  }
 
   #focusedButtonHidesThisUpdate(): boolean {
     const focused = this.shadowRoot?.activeElement;
@@ -115,7 +129,7 @@ export class DsCarousel extends DsElement {
         tabindex=${ifDefined(this._overflows ? 0 : undefined)}
         @scroll=${this.#measureEdges}
       >
-        <slot @slotchange=${this.#measureEdges}></slot>
+        <slot @slotchange=${this.#onSlotChange}></slot>
       </div>
       ${this.#renderButton(-1)} ${this.#renderButton(1)}
     </section>`;
