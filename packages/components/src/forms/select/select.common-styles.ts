@@ -38,7 +38,7 @@ export const selectCommonStyles = css`
   .trigger-multiple {
     --ds-select-trigger-block-padding: max(
       1px,
-      calc((var(--ds-select-size) - (var(--ds-select-tile-height) + 2px)) / 2),
+      calc((var(--ds-select-size) - (var(--ds-select-tile-height) + 2 * var(--ds-border-hairline))) / 2),
       calc(min(1, var(--ds-select-min-lines) - 1) * var(--ds-space-2))
     );
     --ds-select-caret-size: 1.25rem;
@@ -53,7 +53,7 @@ export const selectCommonStyles = css`
       var(--ds-select-size),
       calc(
         var(--ds-select-min-lines) * var(--ds-select-tile-height) + var(--ds-select-min-lines-gaps) + 2 *
-          var(--ds-select-trigger-block-padding) + 2px
+          var(--ds-select-trigger-block-padding) + 2 * var(--ds-border-hairline)
       )
     );
     padding: var(--ds-select-trigger-block-padding) var(--ds-space-3);

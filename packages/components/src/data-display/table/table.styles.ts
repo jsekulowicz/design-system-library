@@ -8,7 +8,9 @@ export const tableStyles = css`
     color: var(--ds-color-fg);
     font-family: var(--ds-font-body);
     font-size: var(--ds-font-size-body-lg);
-    --ds-table-header-height: calc(var(--ds-space-2) * 2 + var(--ds-font-size-body-lg) * 1.5 + 1px);
+    --ds-table-header-height: calc(
+      var(--ds-space-2) * 2 + var(--ds-font-size-body-lg) * 1.5 + var(--ds-border-hairline)
+    );
   }
 
   .toolbar {
@@ -77,10 +79,10 @@ export const tableStyles = css`
     border-bottom: 0;
   }
   tbody tr:last-child td:first-child {
-    border-bottom-left-radius: calc(var(--ds-radius-xs) - 1px);
+    border-bottom-left-radius: calc(var(--ds-radius-xs) - var(--ds-border-hairline));
   }
   tbody tr:last-child td:last-child {
-    border-bottom-right-radius: calc(var(--ds-radius-xs) - 1px);
+    border-bottom-right-radius: calc(var(--ds-radius-xs) - var(--ds-border-hairline));
   }
 
   tbody tr:nth-child(even) td {

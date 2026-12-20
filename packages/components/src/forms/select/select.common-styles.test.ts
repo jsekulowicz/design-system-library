@@ -3,9 +3,9 @@ import { getDeclarationsOf } from '../../shared/css-rules.test-helpers.js';
 import { selectCommonStyles } from './select.common-styles.js';
 
 describe('selectCommonStyles', () => {
-  it('fits one selected tile inside each configured control size', () => {
+  it('fits one selected tile inside each configured control size, counting the border width a theme sets', () => {
     expect(selectCommonStyles.cssText).toMatch(
-      /padding:\s*max\(\s*1px,\s*calc\(\(var\(--ds-select-size\)\s*-\s*\(var\(--ds-select-tile-height\)\s*\+\s*2px\)\)\s*\/\s*2\),/,
+      /padding:\s*max\(\s*1px,\s*calc\(\(var\(--ds-select-size\)\s*-\s*\(var\(--ds-select-tile-height\)\s*\+\s*2 \* var\(--ds-border-hairline\)\)\)\s*\/\s*2\),/,
     );
   });
 
