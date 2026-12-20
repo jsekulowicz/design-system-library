@@ -95,6 +95,19 @@ test.describe('a form control changed after it is on the page', () => {
     expect(await submitAndRead(page)).toEqual({ blocked: false, entries: ['100'] });
   });
 
+  test('submits the same value as a native range input when max does not fall on a step', async ({ page }) => {
+    await mountInForm(page, 'form', '<input type="range" name="field" max="10" step="3" value="18">');
+    const native = await submitAndRead(page);
+    await mountInForm(
+      page,
+      'form',
+      '<ds-range-input label="Field" name="field" max="10" step="3" value="18"></ds-range-input>',
+    );
+
+    expect(await submitAndRead(page)).toEqual(native);
+    expect(native).toEqual({ blocked: false, entries: ['9'] });
+  });
+
   test('blocks the submit of a required select whose value is not one of its options', async ({ page }) => {
     const options = JSON.stringify([{ value: 'alpha', label: 'Alpha' }]);
     await mountInForm(

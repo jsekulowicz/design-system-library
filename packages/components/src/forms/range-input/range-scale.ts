@@ -21,9 +21,17 @@ function roundToTheScale(scale: RangeScale, value: number): number {
   return Number(value.toFixed(Math.max(countDecimals(scale.min), countDecimals(scale.step))));
 }
 
+function countStepsAcross(scale: RangeScale): number {
+  return Math.max(0, Math.floor((scale.max - scale.min) / scale.step + FLOAT_TOLERANCE));
+}
+
 export function snapToStep(scale: RangeScale, value: number): number {
-  const steps = scale.step > 0 ? Math.round((value - scale.min) / scale.step) : 0;
-  return Math.min(scale.max, Math.max(scale.min, roundToTheScale(scale, scale.min + steps * scale.step)));
+  if (scale.step <= 0) {
+    return scale.min;
+  }
+  const nearest = Math.round((value - scale.min) / scale.step);
+  const steps = Math.min(countStepsAcross(scale), Math.max(0, nearest));
+  return roundToTheScale(scale, scale.min + steps * scale.step);
 }
 
 export function toFraction(scale: RangeScale, value: number): number {
@@ -36,8 +44,7 @@ export function toValueAtFraction(scale: RangeScale, fraction: number): number {
 }
 
 export function listTicks(scale: RangeScale): number[] {
-  const stepsAcross = Math.floor((scale.max - scale.min) / scale.step + FLOAT_TOLERANCE);
-  const count = scale.step > 0 && scale.max > scale.min ? stepsAcross + 1 : 0;
+  const count = scale.step > 0 && scale.max > scale.min ? countStepsAcross(scale) + 1 : 0;
   return Array.from({ length: count }, (_unused, index) => roundToTheScale(scale, scale.min + index * scale.step));
 }
 

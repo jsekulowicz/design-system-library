@@ -22,6 +22,13 @@ describe('the range scale', () => {
     expect(snapToStep(EVEN_STEPS, 99)).toBe(10);
   });
 
+  it('snaps to the last step below max when max does not fall on a step, as a native range input does', () => {
+    const thirds = { min: 0, max: 10, step: 3 };
+    expect(snapToStep(thirds, 18)).toBe(9);
+    expect(snapToStep(thirds, 10)).toBe(9);
+    expect(snapToStep(thirds, 7)).toBe(6);
+  });
+
   it('clamps without snapping when the step is not positive', () => {
     expect(snapToStep({ min: 0, max: 10, step: 0 }, 7)).toBe(0);
   });

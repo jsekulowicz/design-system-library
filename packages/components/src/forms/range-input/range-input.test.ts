@@ -80,6 +80,16 @@ describe('<ds-range-input>', () => {
     expect(output?.textContent?.trim()).toBe('33');
   });
 
+  it('shows and submits the same step when max does not fall on a step', async () => {
+    const el = await mount<DsRangeInput>(
+      '<ds-range-input name="rating" max="10" step="3" value="18" show-value></ds-range-input>',
+    );
+
+    expect(el.shadowRoot!.querySelector('input')!.value).toBe('9');
+    expect(el.shadowRoot!.querySelector('output')?.textContent?.trim()).toBe('9');
+    expect(el.submittedValue).toBe('9');
+  });
+
   it('points the shown value at its one thumb', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input show-value></ds-range-input>');
 
