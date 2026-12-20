@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { FORM_CONTROL_CASES } from './form-control-cases.js';
 import {
-  isFocusInsideScope,
+  isFocusOnFirstInvalidControl,
   mountInForm,
   readVisibleErrors,
   readFormControlStates,
@@ -96,12 +96,12 @@ for (const container of CONTAINERS) {
         return;
       }
 
-      test('moves focus into itself when a required submit fails', async ({ page }) => {
+      test('moves focus onto its first invalid control when a required submit fails', async ({ page }) => {
         await mountInForm(page, container, emptyRequired);
 
         await submitAndRead(page);
 
-        expect(await isFocusInsideScope(page)).toBe(true);
+        expect(await isFocusOnFirstInvalidControl(page)).toBe(true);
       });
 
       test('shows its error message when a required submit fails', async ({ page }) => {

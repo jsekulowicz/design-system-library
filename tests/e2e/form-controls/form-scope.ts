@@ -23,14 +23,23 @@ export async function mountInForm(page: Page, container: FormContainer, markup: 
   await mountPage(page, `<form id="scope">${content}</form>`);
 }
 
+const MOST_UPDATE_ROUNDS = 20;
+
 export async function waitForControlsToSettle(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    for (let round = 0; round < 3; round++) {
+  const settled = await page.evaluate(async (mostRounds) => {
+    for (let round = 0; round < mostRounds; round++) {
       const elements = Array.from(document.querySelectorAll<HTMLElement & { updateComplete?: Promise<unknown> }>('*'));
-      await Promise.all(elements.map((element) => element.updateComplete));
+      const finished = await Promise.all(elements.map((element) => element.updateComplete));
       await new Promise(requestAnimationFrame);
+      if (finished.every((done) => done !== false)) {
+        return true;
+      }
     }
-  });
+    return false;
+  }, MOST_UPDATE_ROUNDS);
+  if (!settled) {
+    throw new Error(`The controls were still updating after ${MOST_UPDATE_ROUNDS} rounds.`);
+  }
 }
 
 export async function submitAndRead(page: Page): Promise<SubmitResult> {
@@ -80,7 +89,9 @@ export function readFormControlStates(page: Page): Promise<{ disabled: boolean; 
   return page.evaluate(() => {
     const elements = Array.from(document.querySelectorAll('#scope *'));
     const controls = elements.filter(
-      (element) => (element.constructor as { formAssociated?: boolean }).formAssociated === true,
+      (element) =>
+        (element.constructor as { formAssociated?: boolean }).formAssociated === true ||
+        element.matches('input, select, textarea'),
     );
     return controls.map((control) => ({
       disabled: control.matches(':disabled'),
@@ -97,6 +108,10 @@ export function readVisibleErrors(page: Page): Promise<string[]> {
   });
 }
 
-export function isFocusInsideScope(page: Page): Promise<boolean> {
-  return page.evaluate(() => document.activeElement?.closest('#scope') !== null);
+export function isFocusOnFirstInvalidControl(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const elements = Array.from(document.querySelectorAll('#scope *'));
+    const firstInvalid = elements.find((element) => element.matches(':invalid') && !element.matches('form, fieldset'));
+    return firstInvalid !== undefined && document.activeElement === firstInvalid;
+  });
 }

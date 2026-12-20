@@ -4,6 +4,9 @@ export function readVisibleState(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const lines: string[] = [];
     function describeElement(element: Element): void {
+      if (element instanceof HTMLSelectElement) {
+        lines.push(`${element.localName}:${element.value}`);
+      }
       if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
         const checked = element instanceof HTMLInputElement ? element.checked : false;
         lines.push(`${element.localName}:${element.value}:${checked}`);
@@ -14,11 +17,19 @@ export function readVisibleState(page: Page): Promise<string[]> {
         }
       }
     }
+    function isShown(element: Element | null): boolean {
+      let boxed = element;
+      while (boxed && getComputedStyle(boxed).display === 'contents') {
+        boxed = boxed.parentElement ?? ((boxed.getRootNode() as ShadowRoot).host || null);
+      }
+      return boxed === null || boxed.checkVisibility({ visibilityProperty: true });
+    }
     function describeText(root: Node): void {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const text = node.textContent?.trim();
-        if (text) {
+        const shown = isShown(node.parentElement);
+        if (text && shown) {
           lines.push(`text:${text}`);
         }
       }

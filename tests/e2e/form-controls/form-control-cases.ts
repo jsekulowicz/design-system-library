@@ -1,3 +1,4 @@
+import { NATIVE_CASES } from './native-cases.js';
 import { RADIO_CASES } from './radio-cases.js';
 
 export interface FormControlCase {
@@ -136,4 +137,5 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
       document.querySelector<HTMLElement & { value: string }>('#scope ds-color-picker')!.value = '#00ff00';
     },
   },
+  ...NATIVE_CASES,
 ];
