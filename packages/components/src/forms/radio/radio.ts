@@ -20,7 +20,20 @@ export class DsRadio extends FormControlMixin(DsElement) {
 
   readonly #slots = new SlotPresenceController(this, [DEFAULT_SLOT]);
 
-  @property({ type: Boolean, reflect: true }) checked = false;
+  #checked = false;
+  #lastMembers: DsRadio[] = [];
+
+  @property({ type: Boolean, reflect: true })
+  get checked(): boolean {
+    return this.#checked;
+  }
+
+  set checked(next: boolean) {
+    const old = this.#checked;
+    this.#checked = next;
+    this.#submitValueWhileChecked();
+    this.requestUpdate('checked', old);
+  }
   @property({ attribute: 'radio-value' }) radioValue = '';
   /** On by default so a standalone radio is reachable; `ds-radio-group` keeps it on for one radio only. */
   @property({ type: Boolean, attribute: 'tab-stop' }) tabStop = true;
@@ -37,7 +50,7 @@ export class DsRadio extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
-    if (changed.has('checked')) {
+    if (changed.has('checked') || changed.has('radioValue')) {
       this.#submitValueWhileChecked();
     }
     if (changed.has('checked') && this.checked) {
@@ -53,8 +66,14 @@ export class DsRadio extends FormControlMixin(DsElement) {
     this.#submitValueWhileChecked();
   }
 
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#lastMembers.filter((member) => member !== this).forEach((member) => member.syncValidity());
+  }
+
   override syncValidity(): void {
     const members = findRadioGroupMembers(this);
+    this.#lastMembers = members;
     const missing = members.some((radio) => radio.required) && !members.some((radio) => radio.checked);
     const input = this.renderRoot.querySelector<HTMLInputElement>('input') ?? undefined;
     this.setValidity(
@@ -88,6 +107,7 @@ export class DsRadio extends FormControlMixin(DsElement) {
     }
     this.checked = true;
     this.#uncheckSiblings();
+    findRadioGroupMembers(this).forEach((radio) => radio.syncValidity());
     this.emit<ValueChangeDetail>('ds-change', { detail: { value: this.radioValue } });
   };
 

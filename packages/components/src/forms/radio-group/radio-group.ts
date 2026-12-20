@@ -10,6 +10,7 @@ import type { ValueChangeDetail } from '../../events.js';
 
 type RadioEl = HTMLElement & {
   checked?: boolean;
+  syncValidity?: () => void;
   radioValue?: string;
   tabStop?: boolean;
   focus(options?: FocusOptions): void;
@@ -82,6 +83,13 @@ export class DsRadioGroup extends DsElement {
     const resync = changed.has('value') || this.#checkedNeedsResync;
     this.#checkedNeedsResync = false;
     this.#wireRadios(resync);
+    if (changed.has('value') && this.value !== '') {
+      this.#ownInvalid.hideOwn();
+    }
+  }
+
+  #isDisabledByAnyone(): boolean {
+    return this.disabled || this.matches(':disabled');
   }
 
   formResetCallback(): void {
@@ -135,7 +143,7 @@ export class DsRadioGroup extends DsElement {
 
   #isRadioDisabledAt = (index: number): boolean => {
     const radio = this._radios[index];
-    return radio ? radio.hasAttribute('disabled') : true;
+    return radio ? radio.matches(':disabled') || radio.hasAttribute('disabled') : true;
   };
 
   readonly #disabledTracker = new GroupDisabledTracker();
@@ -168,7 +176,7 @@ export class DsRadioGroup extends DsElement {
   };
 
   #onKeydown = (event: KeyboardEvent): void => {
-    if (this.disabled) {
+    if (this.#isDisabledByAnyone()) {
       return;
     }
     const radios = this._radios;
@@ -189,6 +197,8 @@ export class DsRadioGroup extends DsElement {
     const value = this.#radioValueOf(radio);
     if (value !== this.value) {
       this.value = value;
+      this.#wireRadios(true);
+      radios.forEach((member) => member.syncValidity?.());
       this.#ownInvalid.hide();
       this.dispatchEvent(
         new CustomEvent<ValueChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { value } }),

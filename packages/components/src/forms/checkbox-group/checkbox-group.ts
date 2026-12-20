@@ -4,6 +4,7 @@ import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValuesChangeDetail } from '../../events.js';
 
 type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string };
@@ -41,6 +42,7 @@ export class DsCheckboxGroup extends DsElement {
   readonly #disabledTracker = new GroupDisabledTracker();
   #defaultValue: string[] | null = null;
   #checkedNeedsResync = false;
+  readonly #ownInvalid = new OwnInvalidTracker(this);
 
   constructor() {
     super();
@@ -54,24 +56,42 @@ export class DsCheckboxGroup extends DsElement {
       console.warn('<ds-checkbox-group>: the `label` property is required for accessibility.');
     }
     this.addEventListener('ds-change', this.#onCheckboxChange);
+    this.addEventListener('invalid', this.#showValidityOnInvalid, true);
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('ds-change', this.#onCheckboxChange);
+    this.removeEventListener('invalid', this.#showValidityOnInvalid, true);
   }
 
   override updated(changed: Map<string, unknown>): void {
     const resync = changed.has('value') || this.#checkedNeedsResync;
     this.#checkedNeedsResync = false;
     this.#wireCheckboxes(resync);
+    if (changed.has('value') && this.value.length > 0) {
+      this.#ownInvalid.hideOwn();
+    }
   }
 
   formResetCallback(): void {
     this.value = [...(this.#defaultValue ?? [])];
     this.#checkedNeedsResync = this.value.length > 0;
     this.requestUpdate();
+    this.#ownInvalid.hideOwn();
   }
+
+  showValidity(): void {
+    if (this.required && !this._checkboxes.some((el) => el.checked === true)) {
+      this.#ownInvalid.show();
+    }
+  }
+
+  #showValidityOnInvalid = (event: Event): void => {
+    if (event.target !== this) {
+      this.showValidity();
+    }
+  };
 
   #onSlotChange = (): void => {
     this.#wireCheckboxes(this.value.length > 0);
@@ -109,7 +129,7 @@ export class DsCheckboxGroup extends DsElement {
       .map((el) => el.checkboxValue ?? el.getAttribute('checkbox-value') ?? '')
       .filter(Boolean);
     this.value = values;
-    this.invalid = false;
+    this.#ownInvalid.hide();
     this.dispatchEvent(
       new CustomEvent<ValuesChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { values } }),
     );

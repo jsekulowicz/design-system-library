@@ -44,7 +44,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
-    if (changed.has('checked') || changed.has('indeterminate') || changed.has('checkboxValue')) {
+    if (['checked', 'indeterminate', 'checkboxValue', 'required'].some((name) => changed.has(name))) {
       this.#submitValueWhileChecked();
       this.syncValidity();
     }
@@ -53,10 +53,24 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
     }
   }
 
+  override firstUpdated(): void {
+    this.syncValidity();
+  }
+
   override restoreDefaultValue(): void {
     this.checked = this.#defaultChecked ?? false;
     this.indeterminate = false;
     this.#submitValueWhileChecked();
+  }
+
+  #changeChecked(next: boolean): void {
+    this.markInteracted();
+    this.checked = next;
+    this.indeterminate = false;
+    this.#submitValueWhileChecked();
+    this.syncValidity();
+    this.#findGroupMates().forEach((mate) => mate.syncValidity());
+    this.emit<CheckedChangeDetail>('ds-change', { detail: { checked: this.checked } });
   }
 
   #submitValueWhileChecked(): void {
@@ -77,7 +91,8 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
 
   override syncValidity(): void {
     const missing = this.required && !this.checked && !this.#isAnyGroupMateChecked();
-    this.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Please check this box.' : '');
+    const input = this.renderRoot.querySelector<HTMLInputElement>('input') ?? undefined;
+    this.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Please check this box.' : '', input);
     const next = this.resolveInvalid(this.invalid, missing);
     if (next !== null) {
       this.invalid = next;
@@ -88,11 +103,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
     if (this.disabled) {
       return;
     }
-    const target = event.target as HTMLInputElement;
-    this.markInteracted();
-    this.checked = target.checked;
-    this.indeterminate = false;
-    this.emit<CheckedChangeDetail>('ds-change', { detail: { checked: this.checked } });
+    this.#changeChecked((event.target as HTMLInputElement).checked);
   };
 
   #onKey = (event: KeyboardEvent): void => {
@@ -106,9 +117,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
     if (this.disabled) {
       return;
     }
-    this.markInteracted();
-    this.checked = !this.checked;
-    this.emit<CheckedChangeDetail>('ds-change', { detail: { checked: this.checked } });
+    this.#changeChecked(!this.checked);
   };
 
   #blockClickWhenDisabled = (event: MouseEvent): void => {
