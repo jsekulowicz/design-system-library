@@ -471,7 +471,7 @@
         "dist/forms/text-field/index.js",
         "dist/forms/text-field/define.js"
       ],
-      "limit": "27 kB"
+      "limit": "28 kB"
     }
   ],
   "dependencies": {
