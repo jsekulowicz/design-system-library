@@ -94,8 +94,34 @@ export class DsCheckboxGroup extends DsElement {
   };
 
   #onSlotChange = (): void => {
+    this.#adoptValuesOfCheckedBoxes(this._checkboxes);
     this.#wireCheckboxes(this.value.length > 0);
   };
+
+  override willUpdate(): void {
+    if (!this.hasUpdated) {
+      const children = Array.from(this.children).filter((child) => child.localName === 'ds-checkbox');
+      this.#adoptValuesOfCheckedBoxes(children as CheckboxEl[]);
+    }
+  }
+
+  #adoptValuesOfCheckedBoxes(boxes: CheckboxEl[]): void {
+    if (this.value.length > 0) {
+      return;
+    }
+    const checked = boxes.filter((box) => box.checked === true || box.hasAttribute('checked'));
+    if (checked.length === 0) {
+      return;
+    }
+    this.value = checked.map((box) => this.#checkboxValueOf(box)).filter(Boolean);
+    if (!this.#defaultValue || this.#defaultValue.length === 0) {
+      this.#defaultValue = [...this.value];
+    }
+  }
+
+  #checkboxValueOf(box: CheckboxEl): string {
+    return box.checkboxValue ?? box.getAttribute('checkbox-value') ?? '';
+  }
 
   #wireCheckboxes = (syncChecked: boolean): void => {
     this._checkboxes.forEach((el) => {
@@ -109,8 +135,7 @@ export class DsCheckboxGroup extends DsElement {
       }
       this.#disabledTracker.sync(el, this.disabled);
       if (syncChecked) {
-        const checkboxValue = el.checkboxValue ?? el.getAttribute('checkbox-value') ?? '';
-        if (this.value.includes(checkboxValue)) {
+        if (this.value.includes(this.#checkboxValueOf(el))) {
           el.setAttribute('checked', '');
         } else {
           el.removeAttribute('checked');
@@ -126,7 +151,7 @@ export class DsCheckboxGroup extends DsElement {
     event.stopImmediatePropagation();
     const values = this._checkboxes
       .filter((el) => el.checked === true)
-      .map((el) => el.checkboxValue ?? el.getAttribute('checkbox-value') ?? '')
+      .map((el) => this.#checkboxValueOf(el))
       .filter(Boolean);
     this.value = values;
     this.#ownInvalid.hide();
