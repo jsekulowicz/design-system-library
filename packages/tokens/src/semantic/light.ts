@@ -42,7 +42,7 @@ export const semanticLight = {
     'success-fg': color.ink[1000],
     warning: color.warning[500],
     'warning-subtle': color.warning[100],
-    'warning-text': color.warning[500],
+    'warning-text': color.warning[600],
     'warning-fg': color.ink[1000],
     danger: color.danger[500],
     'danger-subtle': color.danger[100],

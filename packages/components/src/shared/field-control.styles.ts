@@ -13,7 +13,7 @@ export const fieldControlStyles = css`
     border-color: var(--ds-color-fg-subtle);
   }
   :host([invalid]) .field-control {
-    border-color: var(--ds-color-danger);
+    border-color: var(--ds-color-danger-text);
     background: var(--ds-color-danger-subtle);
   }
   :host([invalid]) .field-control:is(:focus-visible, :focus-within) {

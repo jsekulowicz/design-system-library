@@ -18,15 +18,15 @@ export const noticeStyles = css`
     background: var(--ds-color-accent-subtle);
   }
   :host([tone='success']) .notice {
-    border-left-color: var(--ds-color-success);
+    border-left-color: var(--ds-color-success-text);
     background: var(--ds-color-success-subtle);
   }
   :host([tone='warning']) .notice {
-    border-left-color: var(--ds-color-warning);
+    border-left-color: var(--ds-color-warning-text);
     background: var(--ds-color-warning-subtle);
   }
   :host([tone='danger']) .notice {
-    border-left-color: var(--ds-color-danger);
+    border-left-color: var(--ds-color-danger-text);
     background: var(--ds-color-danger-subtle);
   }
   .content {

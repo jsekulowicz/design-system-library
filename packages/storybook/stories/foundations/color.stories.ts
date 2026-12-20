@@ -144,7 +144,7 @@ const GROUPS: Group[] = [
         desc: 'Tinted background for warning banners and badges.',
       },
       { token: '--ds-color-danger', label: 'Danger', desc: 'Fill for errors and destructive actions.' },
-      { token: '--ds-color-danger-text', label: 'Danger text', desc: 'Error text on the page or the tint.' },
+      { token: '--ds-color-danger-text', label: 'Danger text', desc: 'Error text and the border of an invalid field.' },
       { token: '--ds-color-danger-fg', label: 'Danger foreground', desc: 'Text on a solid danger fill.' },
       {
         token: '--ds-color-danger-subtle',

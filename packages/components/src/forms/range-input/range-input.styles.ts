@@ -126,10 +126,10 @@ export const rangeInputStyles = css`
     background: var(--ds-color-danger);
   }
   :host([invalid]) .thumb::-webkit-slider-thumb {
-    border-color: var(--ds-color-danger);
+    border-color: var(--ds-color-danger-text);
   }
   :host([invalid]) .thumb::-moz-range-thumb {
-    border-color: var(--ds-color-danger);
+    border-color: var(--ds-color-danger-text);
   }
   :host(:is([disabled], :disabled)) {
     opacity: 0.5;

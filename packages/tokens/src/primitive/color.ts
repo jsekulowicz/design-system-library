@@ -34,6 +34,7 @@ export const color = {
   warning: {
     100: '#FBF0DA',
     500: '#9F5E0B',
+    600: '#9A5B0A',
   },
   danger: {
     100: '#FBE7E4',

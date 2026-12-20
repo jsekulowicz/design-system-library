@@ -27,6 +27,10 @@ describe('the component styles', () => {
     expect(findDeclarations(/^\s*font-size:\s*(0\.75rem|0\.875rem|1rem|12px|14px|16px)\s*;/)).toEqual([]);
   });
 
+  it('draw success, warning and danger borders with the status text colors, since the base ones fall below 3:1 in the dark theme', () => {
+    expect(findDeclarations(/^\s*border[a-z-]*:.*var\(--ds-color-(success|warning|danger)\)/)).toEqual([]);
+  });
+
   it('round pills with the full radius token', () => {
     expect(findDeclarations(/^\s*border-radius:\s*9{3,}px/)).toEqual([]);
   });

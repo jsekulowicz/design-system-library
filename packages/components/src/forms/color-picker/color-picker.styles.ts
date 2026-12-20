@@ -68,7 +68,7 @@ export const colorPickerStyles = css`
     border-color: var(--color-picker-compact-fg, var(--ds-color-fg-subtle));
   }
   :host([invalid]) .trigger::part(button) {
-    border-color: var(--ds-color-danger);
+    border-color: var(--ds-color-danger-text);
     background: var(--ds-color-danger-subtle);
   }
   :host(:is([disabled], :disabled)) .trigger::part(button) {

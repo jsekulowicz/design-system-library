@@ -16,7 +16,7 @@ export const checkboxStyles = css`
     border-color: var(--ds-color-accent);
   }
   :host([invalid]) .control {
-    border-color: var(--ds-color-danger);
+    border-color: var(--ds-color-danger-text);
   }
   .check {
     width: 1rem;
