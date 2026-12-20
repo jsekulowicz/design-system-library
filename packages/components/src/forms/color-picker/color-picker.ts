@@ -165,11 +165,7 @@ export class DsColorPicker extends FormControlMixin(DsElement) {
     const missing = this.required && !this.#currentValue();
     const validationMessage = message || (missing ? 'Please select a color.' : '');
     const flags = message ? { customError: true } : missing ? { valueMissing: true } : {};
-    if (this._triggerEl) {
-      this.setValidity(flags, validationMessage, this._triggerEl);
-    } else {
-      this.setValidity(flags, validationMessage);
-    }
+    this.setValidity(flags, validationMessage, this.#findTriggerButton());
     const next = this.resolveInvalid(this.invalid, Boolean(validationMessage));
     if (next !== null) {
       this.invalid = next;
@@ -180,9 +176,17 @@ export class DsColorPicker extends FormControlMixin(DsElement) {
     return this.label || (this.compact ? this.placeholder || this.compactLabel : null);
   }
 
+  #findTriggerButton(): HTMLElement | undefined {
+    return this._triggerEl?.shadowRoot?.querySelector<HTMLButtonElement>('button') ?? this._triggerEl ?? undefined;
+  }
+
   #focusTrigger(): void {
-    const button = this._triggerEl?.shadowRoot?.querySelector<HTMLButtonElement>('button');
-    (button ?? this._triggerEl)?.focus();
+    this.#findTriggerButton()?.focus();
+  }
+
+  override async firstUpdated(): Promise<void> {
+    await (this._triggerEl as { updateComplete?: Promise<unknown> } | undefined)?.updateComplete;
+    this.syncValidity();
   }
 
   #clear = (): void => {
