@@ -87,27 +87,17 @@ describe('<ds-radio>', () => {
     expect(el.checked).toBe(true);
   });
 
-  it('uses CSS.escape when available while selecting siblings', async () => {
-    const originalCss = globalThis.CSS;
-    const calls: string[] = [];
-    globalThis.CSS = {
-      escape: (value: string) => {
-        calls.push(value);
-        return value;
-      },
-    } as never;
+  it('unchecks the other radios of a group whose name holds quotes', async () => {
+    await mount(
+      `<div><ds-radio name='say "hi"' radio-value="a" checked>A</ds-radio><ds-radio name='say "hi"' radio-value="b">B</ds-radio></div>`,
+    );
+    const [first, second] = Array.from(document.body.querySelectorAll<DsRadio>('ds-radio'));
 
-    try {
-      await mount(
-        '<div><ds-radio name="plan" radio-value="a">A</ds-radio><ds-radio name="plan" radio-value="b">B</ds-radio></div>',
-      );
-      const first = document.body.querySelector<DsRadio>('ds-radio[radio-value="a"]')!;
-      first.shadowRoot!.querySelector('label')!.click();
-      await first.updateComplete;
-      expect(calls).toContain('plan');
-    } finally {
-      globalThis.CSS = originalCss;
-    }
+    second!.shadowRoot!.querySelector('label')!.click();
+    await second!.updateComplete;
+
+    expect(first!.checked).toBe(false);
+    expect(second!.checked).toBe(true);
   });
 
   it('keeps selection logic safe when root scope is not queryable', async () => {

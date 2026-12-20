@@ -59,6 +59,14 @@ export class DsRadio extends FormControlMixin(DsElement) {
     if (['checked', 'required', 'name'].some((name) => changed.has(name))) {
       findRadioGroupMembers(this).forEach((radio) => radio.syncValidity());
     }
+    this.#syncGroupItLeft(changed);
+  }
+
+  #syncGroupItLeft(changed: PropertyValues): void {
+    const previousName = changed.get('name');
+    if (typeof previousName === 'string' && previousName !== '') {
+      findRadioGroupMembers(this, previousName).forEach((radio) => radio.syncValidity());
+    }
   }
 
   override restoreDefaultValue(): void {

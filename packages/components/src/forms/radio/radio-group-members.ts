@@ -3,26 +3,20 @@ interface GroupedRadio extends HTMLElement {
   form: HTMLFormElement | null;
 }
 
-function escapeName(value: string): string {
-  if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
-    return CSS.escape(value);
-  }
-  return value.replaceAll('"', '\\"');
-}
-
 function findSearchScope(radio: GroupedRadio): ParentNode | null {
-  const scope = radio.form ?? radio.getRootNode();
-  if (scope instanceof HTMLElement || scope instanceof ShadowRoot || scope instanceof Document) {
-    return scope;
+  const root = radio.getRootNode();
+  if (root instanceof HTMLElement || root instanceof ShadowRoot || root instanceof Document) {
+    return root;
   }
   return null;
 }
 
-export function findRadioGroupMembers<TRadio extends GroupedRadio>(radio: TRadio): TRadio[] {
+export function findRadioGroupMembers<TRadio extends GroupedRadio>(radio: TRadio, name = radio.name): TRadio[] {
   const scope = findSearchScope(radio);
-  if (!radio.name || !scope) {
+  if (!name || !scope) {
     return [radio];
   }
-  const members = Array.from(scope.querySelectorAll<TRadio>(`ds-radio[name="${escapeName(radio.name)}"]`));
-  return members.includes(radio) ? members : [radio, ...members];
+  const radios = Array.from(scope.querySelectorAll<TRadio>('ds-radio'));
+  const members = radios.filter((member) => member.name === name && member.form === radio.form);
+  return members.includes(radio) || name !== radio.name ? members : [radio, ...members];
 }

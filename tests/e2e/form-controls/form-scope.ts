@@ -9,14 +9,18 @@ export interface SubmitResult {
 
 const STORY_URL = '/iframe.html?id=forms-textfield--playground&viewMode=story';
 
-export async function mountInForm(page: Page, container: FormContainer, markup: string): Promise<void> {
+export async function mountPage(page: Page, html: string): Promise<void> {
   await page.goto(STORY_URL);
   await page.locator('ds-text-field').first().waitFor();
-  const content = container === 'ds-form' ? `<ds-form>${markup}</ds-form>` : markup;
-  await page.evaluate((html) => {
-    document.querySelector('#storybook-root')!.innerHTML = `<form id="scope">${html}</form>`;
-  }, content);
+  await page.evaluate((markup) => {
+    document.querySelector('#storybook-root')!.innerHTML = markup;
+  }, html);
   await waitForControlsToSettle(page);
+}
+
+export async function mountInForm(page: Page, container: FormContainer, markup: string): Promise<void> {
+  const content = container === 'ds-form' ? `<ds-form>${markup}</ds-form>` : markup;
+  await mountPage(page, `<form id="scope">${content}</form>`);
 }
 
 export async function waitForControlsToSettle(page: Page): Promise<void> {

@@ -64,12 +64,8 @@ export class DsRadioGroup extends DsElement {
     }
     this.addEventListener('ds-change', this.#onRadioChange);
     this.addEventListener('invalid', this.#showValidityOnInvalid, true);
-    this.#radiosObserver = new MutationObserver((mutations) => {
-      if (mutations.some(({ target }) => target instanceof HTMLElement && target.localName === 'ds-radio')) {
-        this.#wireRadios(false);
-      }
-    });
-    this.#radiosObserver.observe(this, { attributes: true, attributeFilter: ['disabled'], subtree: true });
+    this.#radiosObserver = new MutationObserver(this.#onRadioMutations);
+    this.#radiosObserver.observe(this, { attributes: true, attributeFilter: ['disabled', 'checked'], subtree: true });
   }
 
   override disconnectedCallback(): void {
@@ -109,6 +105,22 @@ export class DsRadioGroup extends DsElement {
     if (event.target !== this) {
       this.showValidity();
     }
+  };
+
+  #onRadioMutations = (mutations: MutationRecord[]): void => {
+    const radioMutations = mutations.filter(
+      ({ target }) => target instanceof HTMLElement && target.localName === 'ds-radio',
+    );
+    if (radioMutations.length === 0) {
+      return;
+    }
+    const newlyChecked = radioMutations.find(
+      ({ attributeName, target }) => attributeName === 'checked' && (target as RadioEl).hasAttribute('checked'),
+    );
+    if (newlyChecked) {
+      this.value = this.#radioValueOf(newlyChecked.target as RadioEl);
+    }
+    this.#wireRadios(false);
   };
 
   #onSlotChange = (): void => {
