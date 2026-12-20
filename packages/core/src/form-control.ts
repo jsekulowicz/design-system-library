@@ -205,6 +205,7 @@ export function FormControlMixin<TBase extends LitCtor>(
     setCustomValidity(message: string): void {
       this.#customError = message;
       this.#applyValidity();
+      this.syncValidity();
     }
 
     setValidity(flags: ValidityStateFlags, message = '', anchor?: HTMLElement): void {
@@ -235,8 +236,9 @@ export function FormControlMixin<TBase extends LitCtor>(
       if (!this.#interacted || current !== this.#autoInvalid) {
         return null;
       }
-      this.#autoInvalid = fromValidity;
-      return fromValidity;
+      const shown = fromValidity || this.#customError !== '';
+      this.#autoInvalid = shown;
+      return shown;
     }
 
     clearAutoInvalid(current: boolean): boolean | null {
