@@ -45,14 +45,18 @@ export class DsSidenav extends DsElement {
     });
   }
 
-  #onDefaultSlotChange = (): void => {
+  #onDefaultSlotChange = (event: Event): void => {
     this.#syncCompact();
+    const listItems = (event.currentTarget as HTMLSlotElement).assignedElements();
+    listItems.filter((el) => el.matches(COMPACT_TARGETS)).forEach((el) => el.setAttribute('role', 'listitem'));
   };
 
   #onFooterSlotChange = (event: Event): void => {
     this.#slots.handleSlotChange(event);
     const footerItems = (event.currentTarget as HTMLSlotElement).assignedElements();
     this._footerIsNavList = footerItems.length > 0 && footerItems.every((el) => el.matches(COMPACT_TARGETS));
+    const navItemRole = this._footerIsNavList ? 'listitem' : 'none';
+    footerItems.filter((el) => el.matches(COMPACT_TARGETS)).forEach((el) => el.setAttribute('role', navItemRole));
   };
 
   override render(): TemplateResult {
