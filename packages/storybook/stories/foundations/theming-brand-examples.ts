@@ -13,6 +13,7 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
       ['--ds-color-accent', '#456ECB'],
       ['--ds-color-accent-hover', '#3860B8'],
       ['--ds-color-accent-active', '#2750A2'],
+      ['--ds-color-accent-text', '#2750A2'],
       ['--ds-color-accent-subtle', '#E8EEF9'],
     ],
   },
@@ -22,6 +23,7 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
       ['--ds-color-accent', '#C12613'],
       ['--ds-color-accent-hover', '#9A1B0C'],
       ['--ds-color-accent-active', '#7A1509'],
+      ['--ds-color-accent-text', '#7A1509'],
       ['--ds-color-accent-subtle', 'rgba(226, 52, 29, 0.1)'],
     ],
   },
@@ -31,6 +33,7 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
       ['--ds-color-accent', '#1F7A7A'],
       ['--ds-color-accent-hover', '#166666'],
       ['--ds-color-accent-active', '#0D5252'],
+      ['--ds-color-accent-text', '#0D5252'],
       ['--ds-color-accent-subtle', 'rgba(31, 122, 122, 0.1)'],
       ['--ds-radius-xs', '12px'],
     ],
@@ -39,6 +42,7 @@ const BRAND_EXAMPLES: readonly BrandExample[] = [
 
 const EXAMPLES_LAYOUT = joinStyles(
   'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--ds-space-5)',
+  'padding:var(--ds-space-4);border-radius:var(--ds-radius-xs);background:var(--ds-color-bg)',
   'font-family:var(--ds-font-body)',
   'font-size:var(--ds-font-size-body-lg)',
   'color:var(--ds-color-fg)',
@@ -88,5 +92,5 @@ function renderBrandExample(example: BrandExample): TemplateResult {
 }
 
 export function renderBrandExamples(): TemplateResult {
-  return html`<div style=${EXAMPLES_LAYOUT}>${BRAND_EXAMPLES.map(renderBrandExample)}</div>`;
+  return html`<div data-ds-theme="light" style=${EXAMPLES_LAYOUT}>${BRAND_EXAMPLES.map(renderBrandExample)}</div>`;
 }

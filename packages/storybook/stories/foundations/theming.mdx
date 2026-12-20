@@ -45,10 +45,10 @@ Set overrides on any ancestor element. They cascade into every shadow root via C
 </div>
 ```
 
-**Dark mode** is applied by the theme controller setting `data-ds-theme="dark"` on `<html>`. All semantic tokens resolve to their dark counterparts automatically - no extra overrides needed.
+**Dark mode** is applied by the theme controller setting `data-ds-theme="dark"` on `<html>`. All semantic tokens resolve to their dark counterparts automatically. If you override color tokens, override them for the dark theme too, under `[data-ds-theme='dark']`, and check the contrast of text tokens such as `--ds-color-accent-text` on both backgrounds.
 
 ## Brand examples
 
-These are examples, not themes included with the design system. Each one changes a few semantic tokens to show how a product can apply its own brand styling.
+These are examples, not themes included with the design system. Each one changes a few semantic tokens to show how a product can apply its own brand styling. They set light-theme values only, so they always show in the light theme.
 
 <Story of={ThemingStories.BrandExamples} />

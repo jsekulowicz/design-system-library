@@ -224,6 +224,17 @@ describe('<ds-button>', () => {
       /:host\(\[color='danger'\]\)[^{]*{[^}]*--ds-button-bg:\s*var\(--ds-color-danger\)[^}]*--ds-button-bg-hover:\s*var\(--ds-color-danger\)[^}]*--ds-button-bg-active:\s*var\(--ds-color-danger\)/s,
     );
   });
+
+  it.each(['success', 'danger'])(
+    'gives every variant of a %s button one color, because two shades of it look like a mistake',
+    (tone) => {
+      const palette = new RegExp(`:host\\(\\[color='${tone}'\\]\\) {([^}]*)}`).exec(buttonStyles.cssText)?.[1];
+
+      expect(palette).toContain(`--ds-button-bg: var(--ds-color-${tone});`);
+      expect(palette).toContain(`--ds-button-line: var(--ds-color-${tone});`);
+      expect(palette).toContain(`--ds-button-text: var(--ds-color-${tone});`);
+    },
+  );
 });
 
 describe('<ds-button href>', () => {

@@ -16,7 +16,7 @@ export const fieldGroupStyles = css`
     padding: 0;
   }
   :host([invalid]) .label {
-    color: var(--ds-color-danger);
+    color: var(--ds-color-danger-text);
   }
   .items {
     display: flex;

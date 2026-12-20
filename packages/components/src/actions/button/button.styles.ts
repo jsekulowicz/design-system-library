@@ -104,6 +104,7 @@ export const buttonStyles = css`
   }
   :host([color='success']) {
     --ds-button-bg: var(--ds-color-success);
+    --ds-button-fg: var(--ds-color-success-fg);
     --ds-button-bg-hover: var(--ds-color-success);
     --ds-button-bg-active: var(--ds-color-success);
     --ds-button-line: var(--ds-color-success);
@@ -111,6 +112,7 @@ export const buttonStyles = css`
   }
   :host([color='danger']) {
     --ds-button-bg: var(--ds-color-danger);
+    --ds-button-fg: var(--ds-color-danger-fg);
     --ds-button-bg-hover: var(--ds-color-danger);
     --ds-button-bg-active: var(--ds-color-danger);
     --ds-button-line: var(--ds-color-danger);

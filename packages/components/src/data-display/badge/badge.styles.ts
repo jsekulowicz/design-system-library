@@ -22,22 +22,22 @@ export const badgeStyles = css`
   }
   :host([tone='accent']) .badge {
     background: var(--ds-color-accent-subtle);
-    color: var(--ds-color-accent-active);
+    color: var(--ds-color-accent-text);
     border-color: transparent;
   }
   :host([tone='success']) .badge {
     background: var(--ds-color-success-subtle);
-    color: var(--ds-color-success);
+    color: var(--ds-color-success-text);
     border-color: transparent;
   }
   :host([tone='warning']) .badge {
     background: var(--ds-color-warning-subtle);
-    color: var(--ds-color-warning);
+    color: var(--ds-color-warning-text);
     border-color: transparent;
   }
   :host([tone='danger']) .badge {
     background: var(--ds-color-danger-subtle);
-    color: var(--ds-color-danger);
+    color: var(--ds-color-danger-text);
     border-color: transparent;
   }
 `;

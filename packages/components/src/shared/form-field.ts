@@ -12,7 +12,7 @@ export const formFieldStyles: CSSResult = css`
     cursor: default;
   }
   .required {
-    color: var(--ds-color-danger);
+    color: var(--ds-color-danger-text);
   }
   .optional {
     font-size: var(--ds-font-size-body-sm);
@@ -41,10 +41,10 @@ export const formFieldStyles: CSSResult = css`
     margin-block-start: calc((1lh - 1em) / 2);
   }
   .error-icon {
-    color: var(--ds-color-danger);
+    color: var(--ds-color-danger-text);
   }
   .warning-icon {
-    color: var(--ds-color-warning);
+    color: var(--ds-color-warning-text);
   }
   .description,
   .error,

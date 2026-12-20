@@ -13,7 +13,7 @@ export const navItemStyles = [
     }
     :host([current]) .link {
       background: var(--ds-color-accent-subtle);
-      color: var(--ds-color-accent-active);
+      color: var(--ds-color-accent-text);
     }
     :host([disabled]) .link,
     :host([loading]) .link {

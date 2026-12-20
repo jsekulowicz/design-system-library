@@ -5,7 +5,7 @@ export const linkStyles = css`
     display: inline;
   }
   a {
-    color: var(--ds-color-accent-active);
+    color: var(--ds-color-accent-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
@@ -23,7 +23,7 @@ export const linkStyles = css`
     text-decoration-color: var(--ds-color-border-strong);
   }
   :host([variant='quiet']) a:hover {
-    color: var(--ds-color-accent-active);
+    color: var(--ds-color-accent-text);
   }
   :host([variant='standalone']) a {
     text-decoration: none;

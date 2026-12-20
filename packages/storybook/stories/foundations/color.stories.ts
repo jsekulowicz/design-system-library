@@ -100,6 +100,11 @@ const GROUPS: Group[] = [
         label: 'Accent subtle',
         desc: 'Tinted fill: selected rows, active nav items, badges.',
       },
+      {
+        token: '--ds-color-accent-text',
+        label: 'Accent text',
+        desc: 'Accent text on the page background or on the accent tint: links, current nav items.',
+      },
     ],
   },
   {
@@ -122,19 +127,25 @@ const GROUPS: Group[] = [
   {
     name: 'Status',
     swatches: [
-      { token: '--ds-color-success', label: 'Success', desc: 'Positive outcomes, confirmations, saved states.' },
+      { token: '--ds-color-success', label: 'Success', desc: 'Fill for positive outcomes and confirmations.' },
+      { token: '--ds-color-success-text', label: 'Success text', desc: 'Success text on the page or the tint.' },
+      { token: '--ds-color-success-fg', label: 'Success foreground', desc: 'Text on a solid success fill.' },
       {
         token: '--ds-color-success-subtle',
         label: 'Success subtle',
         desc: 'Tinted background for success banners and badges.',
       },
-      { token: '--ds-color-warning', label: 'Warning', desc: 'Caution, non-blocking issues, degraded states.' },
+      { token: '--ds-color-warning', label: 'Warning', desc: 'Fill for caution and non-blocking issues.' },
+      { token: '--ds-color-warning-text', label: 'Warning text', desc: 'Warning text on the page or the tint.' },
+      { token: '--ds-color-warning-fg', label: 'Warning foreground', desc: 'Text on a solid warning fill.' },
       {
         token: '--ds-color-warning-subtle',
         label: 'Warning subtle',
         desc: 'Tinted background for warning banners and badges.',
       },
-      { token: '--ds-color-danger', label: 'Danger', desc: 'Errors, destructive actions, critical alerts.' },
+      { token: '--ds-color-danger', label: 'Danger', desc: 'Fill for errors and destructive actions.' },
+      { token: '--ds-color-danger-text', label: 'Danger text', desc: 'Error text on the page or the tint.' },
+      { token: '--ds-color-danger-fg', label: 'Danger foreground', desc: 'Text on a solid danger fill.' },
       {
         token: '--ds-color-danger-subtle',
         label: 'Danger subtle',

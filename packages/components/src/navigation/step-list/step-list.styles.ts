@@ -97,7 +97,7 @@ export const stepListStyles = css`
   }
 
   .marker-check {
-    color: var(--ds-color-success);
+    color: var(--ds-color-success-text);
   }
 
   .text {
