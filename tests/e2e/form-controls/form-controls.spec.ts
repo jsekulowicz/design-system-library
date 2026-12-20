@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { FORM_CONTROL_CASES } from './form-control-cases.js';
 import {
-  countVisibleErrors,
+  isFocusInsideScope,
   mountInForm,
+  readVisibleErrors,
   readFormControlStates,
   resetForm,
   setFieldsetDisabled,
@@ -87,7 +88,7 @@ for (const container of CONTAINERS) {
 
         await resetForm(page);
 
-        expect(await countVisibleErrors(page)).toBe(0);
+        expect(await readVisibleErrors(page)).toEqual([]);
         expect(await readVisibleState(page)).toEqual(startingState);
       });
 
@@ -95,12 +96,20 @@ for (const container of CONTAINERS) {
         return;
       }
 
-      test('shows its error when a required submit fails', async ({ page }) => {
+      test('moves focus into itself when a required submit fails', async ({ page }) => {
         await mountInForm(page, container, emptyRequired);
 
         await submitAndRead(page);
 
-        expect(await countVisibleErrors(page)).toBeGreaterThan(0);
+        expect(await isFocusInsideScope(page)).toBe(true);
+      });
+
+      test('shows its error message when a required submit fails', async ({ page }) => {
+        await mountInForm(page, container, emptyRequired);
+
+        await submitAndRead(page);
+
+        expect(await readVisibleErrors(page)).toContain('Fill this in.');
       });
     });
   }

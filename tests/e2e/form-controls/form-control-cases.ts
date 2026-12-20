@@ -20,7 +20,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-text-field',
     filled: '<ds-text-field label="Field" name="field" value="Ada"></ds-text-field>',
-    emptyRequired: '<ds-text-field label="Field" name="field" required></ds-text-field>',
+    emptyRequired: '<ds-text-field error="Fill this in." label="Field" name="field" required></ds-text-field>',
     filledEntries: ['Ada'],
     changedEntries: ['Grace'],
     changeValue: () => {
@@ -30,7 +30,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-text-area',
     filled: '<ds-text-area label="Field" name="field" value="Ada"></ds-text-area>',
-    emptyRequired: '<ds-text-area label="Field" name="field" required></ds-text-area>',
+    emptyRequired: '<ds-text-area error="Fill this in." label="Field" name="field" required></ds-text-area>',
     filledEntries: ['Ada'],
     changedEntries: ['Grace'],
     changeValue: () => {
@@ -40,7 +40,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-select',
     filled: `<ds-select label="Field" name="field" options='${OPTIONS}' value="beta"></ds-select>`,
-    emptyRequired: `<ds-select label="Field" name="field" options='${OPTIONS}' required></ds-select>`,
+    emptyRequired: `<ds-select error="Fill this in." label="Field" name="field" options='${OPTIONS}' required></ds-select>`,
     filledEntries: ['beta'],
     changedEntries: ['gamma'],
     changeValue: () => {
@@ -50,7 +50,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-select with multiple',
     filled: `<ds-select label="Field" name="field" multiple options='${OPTIONS}' values='["alpha","beta","gamma"]'></ds-select>`,
-    emptyRequired: `<ds-select label="Field" name="field" multiple options='${OPTIONS}' required></ds-select>`,
+    emptyRequired: `<ds-select error="Fill this in." label="Field" name="field" multiple options='${OPTIONS}' required></ds-select>`,
     filledEntries: ['alpha', 'beta', 'gamma'],
     changedEntries: ['beta', 'gamma'],
     changeValue: () => {
@@ -60,7 +60,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-searchable-select with multiple',
     filled: `<ds-searchable-select label="Field" name="field" multiple options='${OPTIONS}' values='["alpha","beta"]'></ds-searchable-select>`,
-    emptyRequired: `<ds-searchable-select label="Field" name="field" multiple options='${OPTIONS}' required></ds-searchable-select>`,
+    emptyRequired: `<ds-searchable-select error="Fill this in." label="Field" name="field" multiple options='${OPTIONS}' required></ds-searchable-select>`,
     filledEntries: ['alpha', 'beta'],
     changedEntries: ['beta', 'gamma'],
     changeValue: () => {
@@ -73,7 +73,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-searchable-select',
     filled: `<ds-searchable-select label="Field" name="field" options='${OPTIONS}' value="beta"></ds-searchable-select>`,
-    emptyRequired: `<ds-searchable-select label="Field" name="field" options='${OPTIONS}' required></ds-searchable-select>`,
+    emptyRequired: `<ds-searchable-select error="Fill this in." label="Field" name="field" options='${OPTIONS}' required></ds-searchable-select>`,
     filledEntries: ['beta'],
     changedEntries: ['gamma'],
     changeValue: () => {
@@ -83,7 +83,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-checkbox',
     filled: '<ds-checkbox name="field" checkbox-value="yes" checked>Agree</ds-checkbox>',
-    emptyRequired: '<ds-checkbox name="field" checkbox-value="yes" required>Agree</ds-checkbox>',
+    emptyRequired: '<ds-checkbox error="Fill this in." name="field" checkbox-value="yes" required>Agree</ds-checkbox>',
     filledEntries: ['yes'],
     changedEntries: [],
     changeValue: () => {
@@ -97,7 +97,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
     filled: `<ds-checkbox-group label="Field" name="field" value='["email"]'>
       <ds-checkbox checkbox-value="email">Email</ds-checkbox><ds-checkbox checkbox-value="sms">SMS</ds-checkbox>
     </ds-checkbox-group>`,
-    emptyRequired: `<ds-checkbox-group label="Field" name="field" required>
+    emptyRequired: `<ds-checkbox-group error="Fill this in." label="Field" name="field" required>
       <ds-checkbox checkbox-value="email">Email</ds-checkbox><ds-checkbox checkbox-value="sms">SMS</ds-checkbox>
     </ds-checkbox-group>`,
     filledEntries: ['email'],
@@ -109,7 +109,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-segmented-control',
     filled: `<ds-segmented-control label="Field" name="field" options='${OPTIONS}' value="beta"></ds-segmented-control>`,
-    emptyRequired: `<ds-segmented-control label="Field" name="field" options='${OPTIONS}' required></ds-segmented-control>`,
+    emptyRequired: `<ds-segmented-control error="Fill this in." label="Field" name="field" options='${OPTIONS}' required></ds-segmented-control>`,
     filledEntries: ['beta'],
     changedEntries: ['gamma'],
     changeValue: () => {
@@ -129,7 +129,7 @@ export const FORM_CONTROL_CASES: FormControlCase[] = [
   {
     title: 'ds-color-picker',
     filled: '<ds-color-picker label="Field" name="field" value="#ff0000"></ds-color-picker>',
-    emptyRequired: '<ds-color-picker label="Field" name="field" required></ds-color-picker>',
+    emptyRequired: '<ds-color-picker error="Fill this in." label="Field" name="field" required></ds-color-picker>',
     filledEntries: ['#FF0000'],
     changedEntries: ['#00FF00'],
     changeValue: () => {

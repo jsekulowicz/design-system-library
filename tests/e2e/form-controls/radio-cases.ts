@@ -6,7 +6,7 @@ export const RADIO_CASES: FormControlCase[] = [
     filled: `<ds-radio-group label="Field" name="field" value="beta">
       <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
     </ds-radio-group>`,
-    emptyRequired: `<ds-radio-group label="Field" name="field" error="Choose one." required>
+    emptyRequired: `<ds-radio-group label="Field" name="field" error="Fill this in." required>
       <ds-radio radio-value="alpha">Alpha</ds-radio><ds-radio radio-value="beta">Beta</ds-radio>
     </ds-radio-group>`,
     filledEntries: ['beta'],

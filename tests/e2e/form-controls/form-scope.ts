@@ -85,6 +85,14 @@ export function readFormControlStates(page: Page): Promise<{ disabled: boolean; 
   });
 }
 
-export function countVisibleErrors(page: Page): Promise<number> {
-  return page.evaluate(() => document.querySelectorAll('#scope [invalid]').length);
+export function readVisibleErrors(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const hosts = Array.from(document.querySelectorAll('#scope *')).filter((element) => element.shadowRoot);
+    const rows = hosts.flatMap((host) => Array.from(host.shadowRoot!.querySelectorAll<HTMLElement>('p.error')));
+    return rows.filter((row) => row.checkVisibility()).map((row) => row.textContent!.trim());
+  });
+}
+
+export function isFocusInsideScope(page: Page): Promise<boolean> {
+  return page.evaluate(() => document.activeElement?.closest('#scope') !== null);
 }
