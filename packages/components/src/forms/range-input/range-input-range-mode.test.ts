@@ -75,6 +75,18 @@ describe('<ds-range-input range>', () => {
     expect(el.start).toBe(40);
   });
 
+  it('sends both new ends to the form already while ds-change fires', async () => {
+    const el = await mount<DsRangeInput>('<ds-range-input range name="span" start="20" end="80"></ds-range-input>');
+    let submittedDuringChange: unknown = null;
+    el.addEventListener('ds-change', () => {
+      submittedDuringChange = el.submittedValue;
+    });
+
+    moveThumb(getThumbs(el)[0]!, 40, 'change');
+
+    expect(submittedDuringChange).toBe('40,80');
+  });
+
   it('lets a thumb pass the other one, so two thumbs on one value never lock each other', async () => {
     const el = await mount<DsRangeInput>('<ds-range-input range start="50" end="50"></ds-range-input>');
     const changes = collectEvents(el, 'ds-change');

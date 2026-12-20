@@ -135,6 +135,7 @@ export class DsRangeInput extends FormControlMixin(DsElement) {
     }
     this.start = ends.start;
     this.end = ends.end;
+    this.value = `${ends.start},${ends.end}`;
     this.emit<RangeInputChangeDetail>(eventName, { detail: ends });
   }
 
