@@ -57,6 +57,10 @@ In a form, a single select submits its `value` under its `name`. With `multiple`
         <li>Keyboard: <code>Space</code> / <code>Enter</code> opens; arrow keys move the active option; <code>Esc</code> closes.</li>
         <li>Focus is trapped inside the popover while open.</li>
       </ul>
+      <h3>Differences from a native select</h3>
+      <ul>
+        <li>A chosen value whose option is disabled, or that matches no option, is neither shown nor sent. A native select also does not send it, but still shows a disabled option as selected.</li>
+      </ul>
     </ds-tab-panel>
 
   </ds-tabs>

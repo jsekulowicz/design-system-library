@@ -84,7 +84,12 @@ describe('<ds-select> extra coverage', () => {
   it('handles leading slot, list scroll sync and overflow reset path', async () => {
     const el = await mountWithProps<DsSelect>(
       '<ds-select label="Framework"><span slot="leading">L</span></ds-select>',
-      { options: OPTIONS, multiple: true, values: ['react', 'vue', 'angular'], maxLines: 1 },
+      {
+        options: [...OPTIONS, { value: 'svelte', label: 'Svelte' }],
+        multiple: true,
+        values: ['react', 'vue', 'svelte'],
+        maxLines: 1,
+      },
       'ds-select',
     );
 
@@ -234,10 +239,9 @@ describe('<ds-select> extra coverage', () => {
     expect(outOfRangeEnter.defaultPrevented).toBe(false);
   });
 
-  it('falls back to raw tile value label when option is missing', async () => {
+  it('shows no tile for a value that matches no option, since the form does not send it', async () => {
     const el = await mountSelect({ multiple: true, values: ['missing'] });
-    const label = el.shadowRoot!.querySelector('.tile-label')?.textContent?.trim();
-    expect(label).toBe('missing');
+    expect(el.shadowRoot!.querySelector('.tile-label')).toBeNull();
   });
 
   it('avoids duplicate overflow queue scheduling while one check is pending', async () => {

@@ -53,6 +53,10 @@ In a form it submits the same data as `ds-select`: its `value` under its `name`,
         <li>Every option stays in the DOM, so <code>aria-activedescendant</code> always points at a rendered option.</li>
         <li>Clear button is tab-focusable and keyboard-operable.</li>
       </ul>
+      <h3>Differences from a native select</h3>
+      <ul>
+        <li>The form gets the current <code>value</code> even when no loaded option has it, because the options can come from a search and may not hold the chosen one yet. <code>ds-select</code> sends only values that match one of its options, as a native select does.</li>
+      </ul>
     </ds-tab-panel>
 
   </ds-tabs>

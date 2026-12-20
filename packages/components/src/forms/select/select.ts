@@ -14,7 +14,7 @@ import {
   activateBeforeTriggerTakesKey,
 } from './select.shared.js';
 import { DropdownController } from './dropdown-controller.js';
-import { readDefaultValues, syncValueWithValues } from './multiple-values.js';
+import { readDefaultValues, syncValueWithValues, carrySelectionAcrossModes } from './multiple-values.js';
 import { buildKnownSubmission, findKnownValues } from './known-values.js';
 import { dropdownKeydown } from './dropdown-keydown.js';
 import { selectCommonStyles } from './select.common-styles.js';
@@ -98,7 +98,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
   #dropdown = new DropdownController(this, {
     getOptions: () => this.options,
     getCurrentValue: () => (typeof this.value === 'string' ? this.value : ''),
-    getValues: () => this.values,
+    getValues: () => (this.multiple ? findKnownValues(this) : this.values),
     getMultiple: () => this.multiple,
     getMaxLines: () => this.maxLines,
     getTilesEl: () => this._tilesEl,
@@ -142,6 +142,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
+    carrySelectionAcrossModes(this, changed);
     if (this.multiple && ['values', 'multiple', 'name'].some((name) => changed.has(name))) {
       syncValueWithValues(this);
     }
@@ -177,7 +178,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
     if (changed.has('description')) {
       this.setAriaDescription(this.description || null);
     }
-    if ((changed.has('values') || changed.has('maxLines') || changed.has('multiple')) && this.multiple) {
+    if (this.multiple && ['values', 'options', 'maxLines', 'multiple'].some((name) => changed.has(name))) {
       this.#dropdown.queueOverflowCheck();
     }
     this.#showListboxInTopLayer();
@@ -275,7 +276,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
         controller: this.#dropdown,
         multiple: this.multiple,
         options: this.options,
-        values: this.values,
+        values: findKnownValues(this),
         selectOption: this.#selectOption,
       }) === 'handled'
     ) {
@@ -290,7 +291,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
   #renderTiles = (): TemplateResult =>
     renderSelectedTiles({
       removeLabel: this.removeLabel,
-      values: this.values,
+      values: findKnownValues(this),
       focusedTileIndex: this.#dropdown.focusedTileIndex,
       overflowCount: this.#dropdown.overflowCount,
       maxLines: this.maxLines,
@@ -325,12 +326,13 @@ export class DsSelect extends FormControlMixin(DsElement) {
 
   override render(): TemplateResult {
     const current = typeof this.value === 'string' ? this.value : '';
-    const selectedOption = this.options.find((option) => option.value === current);
+    const selectedOption = this.options.find((option) => option.value === current && option.disabled !== true);
     const selectedIcon = this.multiple ? undefined : selectedOption?.icon;
     const open = this.#dropdown.open;
     const activeDesc = open && this.#dropdown.focusedIndex >= 0 ? `option-${this.#dropdown.focusedIndex}` : undefined;
-    const hasTiles = this.multiple && this.values.length > 0;
-    const hasClearBtn = this.clearable && (this.multiple ? this.values.length > 0 : current !== '');
+    const shownCount = findKnownValues(this).length;
+    const hasTiles = this.multiple && shownCount > 0;
+    const hasClearBtn = this.clearable && (this.multiple ? shownCount > 0 : selectedOption !== undefined);
     return html` ${this.label ? renderFieldLabel(this.label, this.required, 'trigger', false, this.#focusAndOpen) : nothing}
       <div class="control-wrap">
         <div

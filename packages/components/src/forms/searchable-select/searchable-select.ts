@@ -16,7 +16,12 @@ import {
   activateBeforeTriggerTakesKey,
 } from '../select/select.shared.js';
 import { DropdownController } from '../select/dropdown-controller.js';
-import { buildSubmittedEntries, readDefaultValues, syncValueWithValues } from '../select/multiple-values.js';
+import {
+  buildSubmittedEntries,
+  carrySelectionAcrossModes,
+  readDefaultValues,
+  syncValueWithValues,
+} from '../select/multiple-values.js';
 import { dropdownKeydown } from '../select/dropdown-keydown.js';
 import { selectCommonStyles } from '../select/select.common-styles.js';
 import { searchableSelectStyles } from './searchable-select.styles.js';
@@ -158,6 +163,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
+    carrySelectionAcrossModes(this, changed);
     if (changed.has('options')) {
       for (const option of this.options) {
         this._labelMap.set(option.value, option.label);

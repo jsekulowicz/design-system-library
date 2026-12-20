@@ -1,5 +1,8 @@
+import type { PropertyValues } from 'lit';
+
 interface MultipleValueHost {
   name: string;
+  multiple: boolean;
   values: string[];
   value: FormDataEntryValue | null;
 }
@@ -23,4 +26,21 @@ export function buildSubmittedEntries(name: string, values: readonly string[]): 
 
 export function syncValueWithValues(host: MultipleValueHost): void {
   host.value = host.values.join(',');
+}
+
+function hasSwitchedSelectionMode(changed: PropertyValues): boolean {
+  return changed.has('multiple') && changed.get('multiple') !== undefined;
+}
+
+export function carrySelectionAcrossModes(host: MultipleValueHost, changed: PropertyValues): void {
+  if (!hasSwitchedSelectionMode(changed)) {
+    return;
+  }
+  if (host.multiple && host.values.length === 0) {
+    host.values = typeof host.value === 'string' && host.value !== '' ? [host.value] : [];
+  }
+  if (!host.multiple && host.values.length > 0) {
+    host.value = host.values[0] ?? '';
+    host.values = [];
+  }
 }
