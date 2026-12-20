@@ -7,7 +7,7 @@ import { GroupDisabledTracker } from '../../shared/group-disabled.js';
 import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValuesChangeDetail } from '../../events.js';
 
-type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string };
+type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string; syncValidity?: () => void };
 
 /**
  * @tag ds-checkbox-group
@@ -96,6 +96,7 @@ export class DsCheckboxGroup extends DsElement {
   #onSlotChange = (): void => {
     this.#adoptValuesOfCheckedBoxes(this._checkboxes);
     this.#wireCheckboxes(this.value.length > 0);
+    this._checkboxes.forEach((box) => box.syncValidity?.());
   };
 
   override willUpdate(): void {

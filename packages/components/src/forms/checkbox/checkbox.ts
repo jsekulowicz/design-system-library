@@ -44,11 +44,11 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
   }
 
   override willUpdate(changed: PropertyValues): void {
-    if (['checked', 'indeterminate', 'checkboxValue', 'required'].some((name) => changed.has(name))) {
+    if (['checked', 'indeterminate', 'checkboxValue', 'required', 'disabled'].some((name) => changed.has(name))) {
       this.#submitValueWhileChecked();
       this.syncValidity();
     }
-    if (changed.has('checked')) {
+    if (changed.has('checked') || changed.has('disabled')) {
       this.#findGroupMates().forEach((mate) => mate.syncValidity());
     }
   }
@@ -85,12 +85,12 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
     return Array.from(group.querySelectorAll<DsCheckbox>('ds-checkbox')).filter((box) => box !== this);
   }
 
-  #isAnyGroupMateChecked(): boolean {
-    return this.#findGroupMates().some((mate) => mate.checked);
+  #isAnyGroupMateSendingItsValue(): boolean {
+    return this.#findGroupMates().some((mate) => mate.checked && !mate.disabled);
   }
 
   override syncValidity(): void {
-    const missing = this.required && !this.checked && !this.#isAnyGroupMateChecked();
+    const missing = this.required && !this.checked && !this.#isAnyGroupMateSendingItsValue();
     const input = this.renderRoot.querySelector<HTMLInputElement>('input') ?? undefined;
     this.setValidity(missing ? { valueMissing: true } : {}, missing ? 'Please check this box.' : '', input);
     const next = this.resolveInvalid(this.invalid, missing);
