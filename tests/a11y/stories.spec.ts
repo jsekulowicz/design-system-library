@@ -21,6 +21,14 @@ const storiesOpenedFirst = [
   },
 ];
 
+const THEMES = ['light', 'dark'] as const;
+type Theme = (typeof THEMES)[number];
+
+async function openInTheme(page: Page, id: string, theme: Theme): Promise<void> {
+  await page.addInitScript((chosen) => window.localStorage.setItem('ds-storybook-theme', chosen), theme);
+  await page.goto(`/iframe.html?id=${id}&viewMode=story`);
+}
+
 const storyIds = readStoryIds();
 const stories = storyIds.filter((id) => !reasonsForLeavingStoriesOut.has(id));
 
@@ -34,23 +42,25 @@ test('@a11y the axe lists name only stories that exist in the Storybook index', 
   expect(listedIds.filter((id) => !storyIds.includes(id))).toEqual([]);
 });
 
-for (const id of stories) {
-  test(`@a11y ${id} has no axe violations`, async ({ page }) => {
-    await page.goto(`/iframe.html?id=${id}&viewMode=story`);
-    await page.locator('body').waitFor();
-    const results = await analyzeStory(page, id);
-    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
-  });
-}
+for (const theme of THEMES) {
+  for (const id of stories) {
+    test(`@a11y ${id} has no axe violations in the ${theme} theme`, async ({ page }) => {
+      await openInTheme(page, id, theme);
+      await page.locator('body').waitFor();
+      const results = await analyzeStory(page, id);
+      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    });
+  }
 
-for (const { id, trigger, panel } of storiesOpenedFirst) {
-  test(`@a11y ${id} has no axe violations while open`, async ({ page }) => {
-    await page.goto(`/iframe.html?id=${id}&viewMode=story`);
-    await page.locator(trigger).first().click();
-    await expect(page.locator(panel).first()).toBeVisible();
-    const results = await analyzeStory(page, id);
-    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
-  });
+  for (const { id, trigger, panel } of storiesOpenedFirst) {
+    test(`@a11y ${id} has no axe violations while open in the ${theme} theme`, async ({ page }) => {
+      await openInTheme(page, id, theme);
+      await page.locator(trigger).first().click();
+      await expect(page.locator(panel).first()).toBeVisible();
+      const results = await analyzeStory(page, id);
+      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    });
+  }
 }
 
 async function analyzeStory(page: Page, id: string) {
