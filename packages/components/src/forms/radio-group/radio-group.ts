@@ -3,19 +3,11 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { property, queryAssignedElements } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow, findFieldMessageId } from '../../shared/form-field.js';
-import { resolveRovingTarget } from '../../shared/roving-focus.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { GroupDisabledTracker } from '../../shared/group-disabled.js';
 import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValueChangeDetail } from '../../events.js';
-
-type RadioEl = HTMLElement & {
-  checked?: boolean;
-  syncValidity?: () => void;
-  radioValue?: string;
-  tabStop?: boolean;
-  focus(options?: FocusOptions): void;
-};
+import { findCheckedRadio, findRadioForKey, getRadioValue, wireRadios, type RadioEl } from './radio-wiring.js';
 
 /**
  * @tag ds-radio-group
@@ -119,7 +111,7 @@ export class DsRadioGroup extends DsElement {
       ({ attributeName, target }) => attributeName === 'checked' && (target as RadioEl).hasAttribute('checked'),
     );
     if (newlyChecked) {
-      this.value = this.#radioValueOf(newlyChecked.target as RadioEl);
+      this.value = getRadioValue(newlyChecked.target as RadioEl);
     }
     this.#wireRadios(false);
   };
@@ -140,82 +132,37 @@ export class DsRadioGroup extends DsElement {
     if (this.value !== '') {
       return;
     }
-    const checked = radios.find((radio) => radio.checked === true || radio.hasAttribute('checked'));
+    const checked = findCheckedRadio(radios);
     if (!checked) {
       return;
     }
-    this.value = this.#radioValueOf(checked);
+    this.value = getRadioValue(checked);
     if (!this.#defaultValue) {
       this.#defaultValue = this.value;
     }
   }
 
-  #radioValueOf(radio: RadioEl): string {
-    return radio.radioValue ?? radio.getAttribute('radio-value') ?? '';
-  }
-
-  #isRadioDisabledAt = (index: number): boolean => {
-    const radio = this._radios[index];
-    return radio ? radio.matches(':disabled') || radio.hasAttribute('disabled') : true;
-  };
-
   readonly #disabledTracker = new GroupDisabledTracker();
 
-  #wireRadios = (syncChecked: boolean): void => {
-    const radios = this._radios;
-    radios.forEach((radio) => this.#disabledTracker.sync(radio, this.disabled));
-    const selectedIndex = radios.findIndex((radio) => this.#radioValueOf(radio) === this.value);
-    const firstEnabled = radios.findIndex((radio) => !radio.hasAttribute('disabled'));
-    const selectedIsEnabled = selectedIndex >= 0 && !this.#isRadioDisabledAt(selectedIndex);
-    const tabStopIndex = selectedIsEnabled ? selectedIndex : firstEnabled;
-    radios.forEach((radio, index) => {
-      if (this.name) {
-        radio.setAttribute('name', this.name);
-      }
-      if (this.required) {
-        radio.setAttribute('required', '');
-      } else {
-        radio.removeAttribute('required');
-      }
-      radio.tabStop = index === tabStopIndex;
-      if (syncChecked) {
-        if (this.#radioValueOf(radio) === this.value) {
-          radio.setAttribute('checked', '');
-        } else {
-          radio.removeAttribute('checked');
-        }
-      }
-    });
-  };
+  #wireRadios(syncChecked: boolean): void {
+    wireRadios(this._radios, this, this.#disabledTracker, syncChecked);
+  }
 
   #onKeydown = (event: KeyboardEvent): void => {
     if (this.#isDisabledByAnyone()) {
       return;
     }
-    const radios = this._radios;
-    const target = resolveRovingTarget({
-      key: event.key,
-      currentIndex: radios.findIndex((radio) => this.#radioValueOf(radio) === this.value),
-      count: radios.length,
-      isDisabled: this.#isRadioDisabledAt,
-    });
-    if (target === null) {
-      return;
-    }
-    const radio = radios[target];
+    const radio = findRadioForKey(event.key, this._radios, this.value);
     if (!radio) {
       return;
     }
     event.preventDefault();
-    const value = this.#radioValueOf(radio);
+    const value = getRadioValue(radio);
     if (value !== this.value) {
       this.value = value;
       this.#wireRadios(true);
-      radios.forEach((member) => member.syncValidity?.());
-      this.#ownInvalid.hide();
-      this.dispatchEvent(
-        new CustomEvent<ValueChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { value } }),
-      );
+      this._radios.forEach((member) => member.syncValidity?.());
+      this.#selectAndAnnounce(value);
     }
     void this.updateComplete.then(() => radio.focus());
   };
@@ -225,13 +172,16 @@ export class DsRadioGroup extends DsElement {
       return;
     }
     event.stopImmediatePropagation();
-    const { value } = (event as CustomEvent<{ value: string }>).detail;
+    this.#selectAndAnnounce((event as CustomEvent<ValueChangeDetail>).detail.value);
+  };
+
+  #selectAndAnnounce(value: string): void {
     this.value = value;
     this.#ownInvalid.hide();
     this.dispatchEvent(
       new CustomEvent<ValueChangeDetail>('ds-change', { bubbles: true, composed: true, detail: { value } }),
     );
-  };
+  }
 
   override render(): TemplateResult {
     return html`

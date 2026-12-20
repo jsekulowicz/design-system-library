@@ -7,8 +7,7 @@ import { fieldGroupStyles } from '../../shared/field-group.styles.js';
 import { GroupDisabledTracker } from '../../shared/group-disabled.js';
 import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValuesChangeDetail } from '../../events.js';
-
-type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string; syncValidity?: () => void };
+import { findCheckedValues, getCheckboxValue, wireCheckboxes, type CheckboxEl } from './checkbox-wiring.js';
 
 /**
  * @tag ds-checkbox-group
@@ -111,40 +110,19 @@ export class DsCheckboxGroup extends DsElement {
     if (this.value.length > 0) {
       return;
     }
-    const checked = boxes.filter((box) => box.checked === true || box.hasAttribute('checked'));
-    if (checked.length === 0) {
+    const checkedValues = findCheckedValues(boxes);
+    if (checkedValues.length === 0) {
       return;
     }
-    this.value = checked.map((box) => this.#checkboxValueOf(box)).filter(Boolean);
+    this.value = checkedValues;
     if (!this.#defaultValue || this.#defaultValue.length === 0) {
       this.#defaultValue = [...this.value];
     }
   }
 
-  #checkboxValueOf(box: CheckboxEl): string {
-    return box.checkboxValue ?? box.getAttribute('checkbox-value') ?? '';
+  #wireCheckboxes(syncChecked: boolean): void {
+    wireCheckboxes(this._checkboxes, this, this.#disabledTracker, syncChecked);
   }
-
-  #wireCheckboxes = (syncChecked: boolean): void => {
-    this._checkboxes.forEach((el) => {
-      if (this.name) {
-        el.setAttribute('name', this.name);
-      }
-      if (this.required) {
-        el.setAttribute('required', '');
-      } else {
-        el.removeAttribute('required');
-      }
-      this.#disabledTracker.sync(el, this.disabled);
-      if (syncChecked) {
-        if (this.value.includes(this.#checkboxValueOf(el))) {
-          el.setAttribute('checked', '');
-        } else {
-          el.removeAttribute('checked');
-        }
-      }
-    });
-  };
 
   #onCheckboxChange = (event: Event): void => {
     if (event.target === this) {
@@ -153,7 +131,7 @@ export class DsCheckboxGroup extends DsElement {
     event.stopImmediatePropagation();
     const values = this._checkboxes
       .filter((el) => el.checked === true)
-      .map((el) => this.#checkboxValueOf(el))
+      .map(getCheckboxValue)
       .filter(Boolean);
     this.value = values;
     this.#ownInvalid.hide();
