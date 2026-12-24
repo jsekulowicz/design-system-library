@@ -1,12 +1,5 @@
-import { expect, test, type Locator } from '@playwright/test';
-import { openInForcedColors } from './forced-colors.js';
-
-function readColor(locator: Locator, property: string, pseudo?: string): Promise<string> {
-  return locator.evaluate(
-    (element, [name, pseudoElement]) => getComputedStyle(element, pseudoElement).getPropertyValue(name!),
-    [property, pseudo],
-  );
-}
+import { expect, test } from '@playwright/test';
+import { openInForcedColors, readColor } from './forced-colors.js';
 
 test('a checked checkbox draws its check mark in forced colors mode, where the box loses its accent background', async ({
   page,

@@ -91,4 +91,14 @@ export const progressBarStyles = css`
   :host([label-align='end']) .label {
     justify-self: end;
   }
+
+  @media (forced-colors: active) {
+    .indicator {
+      background: Highlight;
+    }
+
+    .leading {
+      background: Canvas;
+    }
+  }
 `;

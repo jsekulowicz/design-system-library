@@ -160,5 +160,9 @@ export const pieChartStyles = css`
     .slice-label {
       fill: CanvasText;
     }
+
+    .legend-swatch {
+      forced-color-adjust: none;
+    }
   }
 `;

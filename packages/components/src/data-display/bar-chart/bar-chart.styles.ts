@@ -137,4 +137,16 @@ export const barChartStyles = css`
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
+
+  @media (forced-colors: active) {
+    .legend-swatch,
+    .tooltip-swatch {
+      forced-color-adjust: none;
+    }
+
+    .axis text,
+    .axis-label {
+      fill: CanvasText;
+    }
+  }
 `;

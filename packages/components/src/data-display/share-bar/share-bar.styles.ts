@@ -118,4 +118,12 @@ export const shareBarStyles = css`
     color: var(--ds-color-fg-muted);
     font-size: var(--ds-font-size-body-md);
   }
+
+  @media (forced-colors: active) {
+    .segment,
+    .segment-icon,
+    .swatch {
+      forced-color-adjust: none;
+    }
+  }
 `;

@@ -128,4 +128,14 @@ export const heatmapCalendarStyles = css`
   .legend-cell.level-4 {
     background: var(--heatmap-color);
   }
+
+  @media (forced-colors: active) {
+    .legend-cell {
+      forced-color-adjust: none;
+    }
+
+    text {
+      fill: CanvasText;
+    }
+  }
 `;
