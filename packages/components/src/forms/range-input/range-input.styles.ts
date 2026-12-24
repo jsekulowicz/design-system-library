@@ -115,9 +115,11 @@ export const rangeInputStyles = css`
     outline: none;
   }
   .thumb:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid transparent;
     box-shadow: var(--ds-shadow-focus);
   }
   .thumb:focus-visible::-moz-range-thumb {
+    outline: 2px solid transparent;
     box-shadow: var(--ds-shadow-focus);
   }
   :host([invalid]) .fill {

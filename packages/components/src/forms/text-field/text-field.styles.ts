@@ -17,13 +17,13 @@ export const textFieldStyles = css`
     gap: var(--ds-space-2);
   }
   .wrap:focus-within {
+    outline: 2px solid transparent;
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-focus);
   }
   input {
     flex: 1;
     border: none;
-    outline: none;
     background: transparent;
     color: var(--ds-color-fg);
     font-family: var(--ds-font-body);
@@ -31,6 +31,9 @@ export const textFieldStyles = css`
     line-height: var(--ds-line-height-normal);
     padding: 0;
     min-width: 0;
+  }
+  .wrap input:focus-visible {
+    outline: none;
   }
   input::placeholder {
     color: var(--ds-color-fg-muted);

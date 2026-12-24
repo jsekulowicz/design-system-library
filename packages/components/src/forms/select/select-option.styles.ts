@@ -17,6 +17,10 @@ export const selectOptionStyles = css`
   :host([active]) {
     background: var(--ds-color-bg-subtle);
   }
+  :host([active]) {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
   :host([selected]) {
     background: var(--ds-color-accent-subtle);
   }

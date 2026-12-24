@@ -21,7 +21,6 @@ export const textAreaStyles = css`
     resize: vertical;
   }
   textarea:focus {
-    outline: none;
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-focus);
   }

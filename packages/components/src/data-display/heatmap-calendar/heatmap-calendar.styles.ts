@@ -52,7 +52,6 @@ export const heatmapCalendarStyles = css`
     rx: var(--ds-heatmap-cell-radius, var(--ds-radius-xs));
     stroke: transparent;
     stroke-width: 1;
-    outline: none;
   }
 
   .cell.level-0 {

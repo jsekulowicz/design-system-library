@@ -48,7 +48,6 @@ export const tablePaginationStyles = css`
     background: var(--ds-color-bg-muted);
   }
   button:focus-visible {
-    outline: none;
     border-color: var(--ds-color-focus);
     box-shadow: var(--ds-shadow-focus);
     z-index: var(--ds-z-index-raised);
@@ -91,7 +90,6 @@ export const tablePaginationStyles = css`
     font: inherit;
   }
   select:focus-visible {
-    outline: none;
     border-color: var(--ds-color-focus);
     box-shadow: var(--ds-shadow-focus);
   }

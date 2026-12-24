@@ -200,6 +200,11 @@ export const pageShellStyles = css`
     scrollbar-gutter: stable both-edges;
   }
 
+  aside:focus-visible,
+  .main-scroller:focus-visible {
+    outline-offset: -2px;
+  }
+
   .main-content {
     box-sizing: border-box;
     width: 100%;

@@ -146,6 +146,7 @@ export const selectCommonStyles = css`
     color: color-mix(in oklab, var(--ds-select-tile-color) 68%, var(--ds-color-fg));
   }
   .tile-focused {
+    outline: 2px solid transparent;
     border-color: var(--ds-color-accent);
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
   }

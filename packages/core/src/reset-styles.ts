@@ -19,10 +19,9 @@ export const resetStyles = css`
 export const focusVisibleStyles = css`
   :host(:focus-visible),
   :host :focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
   }
   .ds-focus-ring:focus-visible {
-    outline: 2px solid transparent;
     box-shadow: var(--ds-shadow-focus, 0 0 0 3px rgba(74, 114, 204, 0.35));
   }
 `;

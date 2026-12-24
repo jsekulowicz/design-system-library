@@ -50,7 +50,6 @@ export const colorPickerStyles = css`
   .trigger[aria-expanded='true']::part(button) {
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-focus);
-    outline: none;
   }
   :host([compact]) .trigger::part(button) {
     --color-picker-compact-size: 24px;

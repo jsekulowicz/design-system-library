@@ -28,6 +28,9 @@ export const cardBodyScrollFadeStyles = css`
     scrollbar-width: none;
     mask-image: var(--ds-scroll-fade-mask);
   }
+  ds-card::part(body):focus-visible {
+    outline-offset: -2px;
+  }
   ds-card::part(body)::-webkit-scrollbar {
     display: none;
   }

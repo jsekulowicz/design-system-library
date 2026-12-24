@@ -19,7 +19,6 @@ export const tableSortButtonStyles = css`
     border-radius: var(--ds-radius-xs);
   }
   button:focus-visible {
-    outline: none;
     background: var(--ds-color-bg);
     box-shadow: var(--ds-shadow-focus);
   }

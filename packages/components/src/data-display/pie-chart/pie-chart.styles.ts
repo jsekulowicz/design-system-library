@@ -30,7 +30,6 @@ export const pieChartStyles = css`
   }
 
   .slice {
-    outline: none;
     transition: opacity var(--ds-duration-fast) var(--ds-easing-standard);
   }
 

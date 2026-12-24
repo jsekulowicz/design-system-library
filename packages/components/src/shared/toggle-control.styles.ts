@@ -39,6 +39,7 @@ export const toggleControlStyles = css`
       border-color var(--ds-duration-fast) var(--ds-easing-standard);
   }
   :host(:focus-within) .control {
+    outline: 2px solid transparent;
     box-shadow: var(--ds-shadow-focus);
   }
 `;

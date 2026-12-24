@@ -13,7 +13,6 @@ export const barChartStyles = css`
   .frame {
     position: relative;
     width: 100%;
-    outline: none;
     border-radius: var(--ds-radius-xs);
   }
 

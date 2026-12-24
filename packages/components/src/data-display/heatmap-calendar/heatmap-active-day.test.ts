@@ -165,10 +165,9 @@ describe('the active day of <ds-heatmap-calendar>', () => {
     expect(escape.defaultPrevented).toBe(false);
   });
 
-  it('strokes the focused day like the active one and draws no browser outline around it', () => {
+  it('strokes the focused day like the active one', () => {
     const css = DsHeatmapCalendar.styles.map((style) => style.cssText).join('\n');
 
-    expect(css).toMatch(/\.cell\s*{[^}]*outline: none/s);
     expect(css).toMatch(/\.cell:is\(\.active, :focus\)\s*{[^}]*stroke-width: var\(--heatmap-active-stroke-width\)/s);
   });
 

@@ -2,6 +2,7 @@ import { css } from 'lit';
 
 export const searchableSelectStyles = css`
   .trigger:focus-within {
+    outline: 2px solid transparent;
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-focus);
   }
@@ -12,7 +13,6 @@ export const searchableSelectStyles = css`
   .search-input {
     flex: 1;
     border: none;
-    outline: none;
     background: transparent;
     color: var(--ds-color-fg);
     font-family: var(--ds-font-body);
@@ -20,6 +20,9 @@ export const searchableSelectStyles = css`
     min-width: 0;
     cursor: pointer;
     text-overflow: ellipsis;
+  }
+  .trigger .search-input:focus-visible {
+    outline: none;
   }
   .search-input::placeholder {
     color: var(--ds-color-fg-muted);

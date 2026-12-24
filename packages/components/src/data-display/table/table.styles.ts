@@ -106,7 +106,6 @@ export const tableStyles = css`
   tbody tr.clickable {
     position: relative;
     cursor: pointer;
-    outline: none;
   }
   tbody tr.clickable:hover td {
     background: var(--ds-color-bg-muted);

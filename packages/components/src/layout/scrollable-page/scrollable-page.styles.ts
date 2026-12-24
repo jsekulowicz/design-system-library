@@ -40,6 +40,10 @@ export const scrollablePageStyles = css`
     scrollbar-width: thin;
   }
 
+  .scroller:focus-visible {
+    outline-offset: -2px;
+  }
+
   .content {
     display: flex;
     flex-direction: column;
