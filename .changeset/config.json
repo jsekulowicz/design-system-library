@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@ds/storybook", "@ds-demo/vue", "@ds-demo/ssr", "@ds/tests"]
+  "ignore": ["@ds/storybook", "@ds-demo/vue", "@ds/tests"]
 }

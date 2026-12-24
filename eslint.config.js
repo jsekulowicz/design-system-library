@@ -10,7 +10,7 @@ const litRecommended = litPlugin.configs['flat/recommended'];
 const wcRecommended = wcPlugin.configs['flat/recommended'];
 
 const shortNamesThatAreVocabulary = ['t', 'te', 'i', 'id', 'to', 'el', 'x', 'y', 'ds', 'ok', 'en', 'es', 'xp'];
-const commandLineFiles = ['scripts/**', 'packages/*/scripts/**', 'apps/ssr-demo/src/server.ts'];
+const commandLineFiles = ['scripts/**', 'packages/*/scripts/**'];
 const designTokenVocabulary = ['xs', 'sm', 'md', 'lg', 'xl', 'bg', 'fg'];
 const privatesDecoratorsCanReach = [
   { selector: 'classProperty', modifiers: ['private'], format: ['camelCase'], leadingUnderscore: 'require' },

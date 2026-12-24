@@ -37,10 +37,6 @@
     },
     "apps/vue-demo": {
       "entry": ["src/main.ts"]
-    },
-    "apps/ssr-demo": {
-      "entry": ["src/server.ts", "src/render.ts"],
-      "ignoreDependencies": ["@lit-labs/ssr-client"]
     }
   }
 }
