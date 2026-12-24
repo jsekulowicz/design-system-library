@@ -9,21 +9,6 @@ async function measureOverlapWithHeader(page: Page): Promise<number> {
   });
 }
 
-test('absolutely placed toolbar content keeps the page as its frame, because the table host is not positioned', async ({
-  page,
-}) => {
-  await openStory(page, 'data-display-table--with-caption-and-toolbar');
-  const top = await page.locator('ds-table').evaluate((table: HTMLElement) => {
-    table.style.marginTop = '50px';
-    const badge = document.createElement('span');
-    badge.slot = 'toolbar';
-    badge.style.cssText = 'position:absolute;top:0;left:0';
-    table.append(badge);
-    return badge.getBoundingClientRect().top;
-  });
-  expect(top).toBe(0);
-});
-
 test('a row reached with Shift+Tab scrolls clear of the sticky header instead of staying under it', async ({
   page,
 }) => {

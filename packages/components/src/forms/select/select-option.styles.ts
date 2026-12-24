@@ -13,13 +13,13 @@ export const selectOptionStyles = css`
     font-size: var(--ds-font-size-body-lg);
     color: var(--ds-color-fg);
   }
-  :host(:hover),
-  :host([active]) {
+  :host(:hover) {
     background: var(--ds-color-bg-subtle);
   }
   :host([active]) {
     outline: 2px solid transparent;
     outline-offset: -2px;
+    background: var(--ds-color-bg-subtle);
   }
   :host([selected]) {
     background: var(--ds-color-accent-subtle);

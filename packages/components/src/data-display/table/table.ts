@@ -5,7 +5,6 @@ import { DsElement, isInteractiveElement } from '@jsekulowicz/ds-core';
 import { tableStyles } from './table.styles.js';
 import { tableResponsiveStyles } from './table-responsive.styles.js';
 import { tableScrollBodyStyles } from './table-scroll-body.styles.js';
-import { tableFocusOutlineStyles } from './table-focus-outline.styles.js';
 import { tablePinnedStyles } from './table-pinned.styles.js';
 import { scrollFadeStyles } from '../../shared/scroll-fade.styles.js';
 import { ScrollFadeController } from '../../shared/scroll-fade-controller.js';
@@ -79,7 +78,6 @@ export class DsTable<T extends TableRow = TableRow> extends DsElement {
     scrollFadeStyles,
     tableScrollBodyStyles,
     tablePinnedStyles,
-    tableFocusOutlineStyles,
     loadingOverlayStyles,
   ];
 

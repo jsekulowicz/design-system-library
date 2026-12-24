@@ -115,6 +115,15 @@ export const tableStyles = css`
   tbody tr.clickable:hover td {
     background: var(--ds-color-bg-muted);
   }
+  tbody tr.clickable:has(.row-action:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    pointer-events: none;
+  }
   tbody tr.clickable:has(.row-action:focus-visible) td {
     background: var(--ds-color-bg-muted);
     box-shadow:

@@ -45,6 +45,9 @@ export class DropdownController implements ReactiveController {
     this.#config = config;
     this.#outsidePress = new OutsidePressWatcher(isOutsideOf(host), () => this.close());
     host.addController(this);
+    host.addEventListener('focusout', () => {
+      this.focusedTileIndex = -1;
+    });
   }
 
   get open(): boolean {
@@ -83,13 +86,7 @@ export class DropdownController implements ReactiveController {
     this.#overflowCheckQueued = value;
   }
 
-  hostConnected(): void {
-    this.#host.shadowRoot?.addEventListener('focusout', this.#clearFocusedTile);
-  }
-
   hostDisconnected(): void {
-    this.#host.shadowRoot?.removeEventListener('focusout', this.#clearFocusedTile);
-    this.#clearFocusedTile();
     this.close();
   }
 
@@ -157,10 +154,6 @@ export class DropdownController implements ReactiveController {
     this.#focusRevealPending = false;
     this.#scrollFocusedIntoView();
     this.#host.requestUpdate();
-  };
-
-  #clearFocusedTile = (): void => {
-    this.focusedTileIndex = -1;
   };
 
   onScroll = (): void => {

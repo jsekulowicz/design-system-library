@@ -19,6 +19,11 @@ export const tableScrollBodyStyles = css`
     mask-image: var(--ds-scroll-fade-mask);
     scroll-padding-block-start: var(--ds-scroll-fade-offset);
   }
+  @media (forced-colors: active) {
+    :host([scroll-body]) .scroll:focus-visible {
+      mask-image: none;
+    }
+  }
   :host([scroll-body]) .scroll::-webkit-scrollbar {
     display: none;
   }

@@ -22,4 +22,10 @@ export const colorPickerSwatchGroupStyles = css`
     grid-template-columns: repeat(auto-fill, minmax(var(--color-picker-swatch-size), var(--color-picker-swatch-size)));
     gap: var(--ds-space-2);
   }
+
+  @media (forced-colors: active) {
+    :host ds-color-picker-swatch:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 `;

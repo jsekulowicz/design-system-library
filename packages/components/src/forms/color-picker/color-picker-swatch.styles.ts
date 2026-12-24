@@ -40,14 +40,9 @@ export const colorPickerSwatchStyles = css`
   }
 
   @media (forced-colors: active) {
-    :host,
-    :host([selected]) {
+    :host {
       forced-color-adjust: none;
       border-color: CanvasText;
-    }
-
-    :host(:focus-visible) {
-      outline-color: Highlight !important;
     }
   }
 `;

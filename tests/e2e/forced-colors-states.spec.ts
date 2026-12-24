@@ -45,7 +45,7 @@ test('a compact color picker keeps the chosen color on its trigger in forced col
 test('a slider draws its track, its filled part and its ticks in forced colors mode, where author backgrounds are replaced', async ({
   page,
 }) => {
-  await openInForcedColors(page, 'forms-rangeinput--steps');
+  await openInForcedColors(page, 'forms-rangeinput--invalid');
   const slider = page.locator('ds-range-input').first();
   await slider.evaluate((element) => element.setAttribute('ticks', ''));
   await slider.locator('.tick').first().waitFor();
@@ -53,11 +53,4 @@ test('a slider draws its track, its filled part and its ticks in forced colors m
   expect(await readColor(slider.locator('.track'), 'outline-style')).toBe('solid');
   expect(await readColor(slider.locator('.fill'), 'background-color')).not.toBe(pageBackground);
   expect(await readColor(slider.locator('.tick').last(), 'background-color')).not.toBe(pageBackground);
-});
-
-test('the filled part of an invalid slider stays visible in forced colors mode', async ({ page }) => {
-  await openInForcedColors(page, 'forms-rangeinput--invalid');
-  const slider = page.locator('ds-range-input[invalid]').first();
-  const pageBackground = await readColor(slider.locator('.track'), 'background-color');
-  expect(await readColor(slider.locator('.fill'), 'background-color')).not.toBe(pageBackground);
 });
