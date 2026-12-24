@@ -83,7 +83,13 @@ export class DropdownController implements ReactiveController {
     this.#overflowCheckQueued = value;
   }
 
+  hostConnected(): void {
+    this.#host.shadowRoot?.addEventListener('focusout', this.#clearFocusedTile);
+  }
+
   hostDisconnected(): void {
+    this.#host.shadowRoot?.removeEventListener('focusout', this.#clearFocusedTile);
+    this.#clearFocusedTile();
     this.close();
   }
 
@@ -151,6 +157,10 @@ export class DropdownController implements ReactiveController {
     this.#focusRevealPending = false;
     this.#scrollFocusedIntoView();
     this.#host.requestUpdate();
+  };
+
+  #clearFocusedTile = (): void => {
+    this.focusedTileIndex = -1;
   };
 
   onScroll = (): void => {

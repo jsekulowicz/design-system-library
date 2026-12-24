@@ -75,3 +75,42 @@ test('the surface of a toast that takes focus is outlined in forced colors mode,
   await toast.evaluate((element: HTMLElement) => element.focus());
   await expect.poll(() => countOutlined(page, 'ds-toast .notice')).toBe(1);
 });
+
+test('the active tile of a searchable select shows its whole outline when max-lines clips the tile list', async ({
+  page,
+}) => {
+  await openInForcedColors(page, 'forms-searchableselect--multiple-countries');
+  await page.locator('ds-searchable-select').evaluate((select) => {
+    const field = select as HTMLElement & { options: { value: string }[]; values: string[]; maxLines: number };
+    field.maxLines = 1;
+    field.values = [field.options[0]!.value];
+  });
+  const tile = page.locator('ds-searchable-select .tile[data-value]');
+  await tile.evaluate((element: HTMLElement) => {
+    element.style.width = '136px';
+  });
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('ArrowLeft');
+  await expect(tile).toHaveClass(/tile-focused/);
+  expect(await findEdgesDrawnByFocus(page, tile)).toEqual(['top', 'right', 'bottom', 'left']);
+});
+
+for (const [tag, story] of [
+  ['ds-select', 'forms-select--multiple-preselected'],
+  ['ds-searchable-select', 'forms-searchableselect--multiple-holding-two-rows'],
+] as const) {
+  test(`${tag} stops marking a tile once focus moves to another control`, async ({ page }) => {
+    await openInForcedColors(page, story);
+    const field = page.locator(tag).first();
+    await field.evaluate((select) => {
+      const { options } = select as HTMLElement & { options: { value: string }[] };
+      Object.assign(select, { values: [options[0]!.value] });
+    });
+    await field.locator('.tile[data-value]').first().waitFor();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('ArrowLeft');
+    await expect(field.locator('.tile-focused')).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(field.locator('.tile-focused')).toHaveCount(0);
+  });
+}

@@ -61,4 +61,8 @@ describe('keyboard focus in forced colors mode, where browsers do not draw box-s
       'mask-image: none',
     );
   });
+
+  it('draws the outline of the active tile inside the tile, because max-lines clips the tile list', () => {
+    expect(getDeclarationsOf(selectCommonStyles, '.tile-focused')).toContain(OUTLINE_INSIDE_THE_BOX);
+  });
 });

@@ -147,6 +147,7 @@ export const selectCommonStyles = css`
   }
   .tile-focused {
     outline: 2px solid transparent;
+    outline-offset: -2px;
     border-color: var(--ds-color-accent);
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
   }
