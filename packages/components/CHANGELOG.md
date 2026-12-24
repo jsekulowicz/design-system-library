@@ -1,5 +1,18 @@
 # @jsekulowicz/ds-components
 
+## 0.95.1
+
+### Patch Changes
+
+- eab3f18: The swatches and the custom color input of `ds-color-picker` now show keyboard focus with the system highlight color in forced colors mode (Windows high contrast). Browsers do not replace the colors of these two, so their transparent outline stayed invisible.
+- f9ee604: In forced colors mode (Windows high contrast), `ds-bar-chart`, `ds-pie-chart`, `ds-heatmap-calendar` and `ds-share-bar` now keep the colors that tell their values apart, `ds-progress-bar` shows its filled part, and the labels of the bar chart and the heatmap use the text color of that mode. Before, legend colors, the whole share bar and the progress fill blended into the background.
+- 8e1e034: Keyboard focus is now visible in forced colors mode (Windows high contrast) on the components that showed it only with a `box-shadow`, such as links, navigation items, tabs, menus, form fields, tables and scroll regions. Browsers do not draw a `box-shadow` in that mode, so these components now also have a transparent outline, which the browser gives a visible color there. The normal light and dark look does not change.
+- 215dc6c: In forced colors mode (Windows high contrast), a checked `ds-checkbox` and `ds-radio` now show their mark, `ds-color-picker` keeps the real colors of its swatches and of the chosen color, and `ds-range-input` shows its track, its filled part and its ticks. Before, these parts blended into the background.
+- 9298ad9: `ds-select` and `ds-searchable-select` with `multiple` no longer keep a tile marked as active after focus leaves the field. Before, the mark from the arrow keys stayed on the tile.
+- 5e0bac0: A clickable `ds-table` row reached with Shift+Tab in a `scroll-body` table now scrolls to below the sticky header. Before, the header could cover the focused row.
+- Updated dependencies [8e1e034]
+  - @jsekulowicz/ds-core@0.95.1
+
 ## 0.95.0
 
 ### Minor Changes
