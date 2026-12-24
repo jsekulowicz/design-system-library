@@ -6,6 +6,7 @@ import { cardBodyScrollFadeStyles } from './scroll-fade.styles.js';
 import { toggleControlStyles } from './toggle-control.styles.js';
 import { tableFocusOutlineStyles } from '../data-display/table/table-focus-outline.styles.js';
 import { toastStyles } from '../feedback/toast/toast.styles.js';
+import { colorPickerSwatchStyles } from '../forms/color-picker/color-picker-swatch.styles.js';
 import { rangeInputStyles } from '../forms/range-input/range-input.styles.js';
 import { searchableSelectStyles } from '../forms/searchable-select/searchable-select.styles.js';
 import { selectCommonStyles } from '../forms/select/select.common-styles.js';
@@ -64,5 +65,9 @@ describe('keyboard focus in forced colors mode, where browsers do not draw box-s
 
   it('draws the outline of the active tile inside the tile, because max-lines clips the tile list', () => {
     expect(getDeclarationsOf(selectCommonStyles, '.tile-focused')).toContain(OUTLINE_INSIDE_THE_BOX);
+  });
+
+  it('forces the outline color of a color swatch, because the styles of the swatch group around it win otherwise', () => {
+    expect(colorPickerSwatchStyles.cssText).toContain('outline-color: Highlight !important');
   });
 });

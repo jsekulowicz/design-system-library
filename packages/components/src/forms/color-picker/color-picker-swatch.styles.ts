@@ -47,7 +47,7 @@ export const colorPickerSwatchStyles = css`
     }
 
     :host(:focus-visible) {
-      outline-color: Highlight;
+      outline-color: Highlight !important;
     }
   }
 `;

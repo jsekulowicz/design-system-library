@@ -10,11 +10,11 @@ async function pressKeys(page: Page, keys: string[]): Promise<void> {
   }
 }
 
-function countOutlined(page: Page, selector: string): Promise<number> {
+function countVisiblyOutlined(page: Page, selector: string): Promise<number> {
   return page.locator(selector).evaluateAll((elements) => {
     return elements.filter((element) => {
-      const { outlineStyle, outlineWidth } = getComputedStyle(element);
-      return outlineStyle === 'solid' && outlineWidth === '2px';
+      const { outlineColor, outlineStyle, outlineWidth } = getComputedStyle(element);
+      return outlineStyle === 'solid' && outlineWidth === '2px' && outlineColor !== 'rgba(0, 0, 0, 0)';
     }).length;
   });
 }
@@ -24,9 +24,9 @@ for (const { part, story, keys, outlined } of focusCases) {
     page,
   }) => {
     await openInForcedColors(page, story);
-    expect(await countOutlined(page, outlined)).toBe(0);
+    expect(await countVisiblyOutlined(page, outlined)).toBe(0);
     await pressKeys(page, keys);
-    await expect.poll(() => countOutlined(page, outlined)).toBe(1);
+    await expect.poll(() => countVisiblyOutlined(page, outlined)).toBe(1);
   });
 }
 
@@ -73,7 +73,7 @@ test('the surface of a toast that takes focus is outlined in forced colors mode,
   await toast.waitFor();
   await page.keyboard.press('Tab');
   await toast.evaluate((element: HTMLElement) => element.focus());
-  await expect.poll(() => countOutlined(page, 'ds-toast .notice')).toBe(1);
+  await expect.poll(() => countVisiblyOutlined(page, 'ds-toast .notice')).toBe(1);
 });
 
 test('the active tile of a searchable select shows its whole outline when max-lines clips the tile list', async ({

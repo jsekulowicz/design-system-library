@@ -35,4 +35,10 @@ export const inputColorStyles = css`
       width: 100%;
     }
   }
+
+  @media (forced-colors: active) {
+    :host input:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 `;

@@ -53,7 +53,7 @@ const booleanAttributeConverter = {
  * @slot cell:{columnName}:{rowKey} - Per-cell content override; projects framework-rendered content into a cell, falling back to the column's `render`/`field`. Requires `row-key` to be set. Row key comes from `row[rowKey]`.
  * @attr responsive - `stack` stacks cells on small screens; `scroll` preserves horizontal scrolling.
  * @attr scroll-body - When set, the body scrolls under a pinned header (the footer slot stays pinned too). The scrollbar is hidden and overflow is signalled by top/bottom scroll-fades, matching ds-dialog/ds-drawer. Natural column widths are preserved; the host must be given a bounded height by its container.
- * @cssprop --ds-table-header-height - Header row height; in scroll-body mode it pins the header and offsets the top scroll-fade below it. Defaults to a single line of header text.
+ * @cssprop --ds-table-header-height - Header row height; in scroll-body mode it pins the header, offsets the top scroll-fade below it and keeps focused rows clear of it. Defaults to a single line of header text; set it to the real height when the header is taller.
  * @cssprop --ds-table-pin-max-ratio - Largest share of the scroll container the pinned region may occupy before pinning is disabled (falls back to a plain scrolling table). Defaults to 0.75.
  * @event {CustomEvent<TableRowClickDetail>} ds-row-click - Emitted when `clickable-rows` is set and a row is activated. Detail: `{ row, index }`.
  * @csspart table - The internal `<table>` element.
