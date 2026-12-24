@@ -6,6 +6,7 @@ export interface DrawnOutlineCase {
   keys: string[];
   region: string;
   edges: Edge[];
+  outset?: number;
 }
 
 const allEdges: Edge[] = ['top', 'right', 'bottom', 'left'];
@@ -46,6 +47,7 @@ export const drawnOutlineCases: DrawnOutlineCase[] = [
     keys: ['Tab'],
     region: 'ds-table .scroll',
     edges: allEdges,
+    outset: 1,
   },
   {
     part: 'a table body with pinned columns',
@@ -53,6 +55,7 @@ export const drawnOutlineCases: DrawnOutlineCase[] = [
     keys: ['Tab'],
     region: 'ds-table .scroll',
     edges: allEdges,
+    outset: 1,
   },
   {
     part: 'the row of a hidden row action',

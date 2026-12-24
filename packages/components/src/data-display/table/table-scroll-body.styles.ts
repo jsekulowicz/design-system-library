@@ -17,6 +17,7 @@ export const tableScrollBodyStyles = css`
     scrollbar-width: none;
     --ds-scroll-fade-offset: var(--ds-table-header-height);
     mask-image: var(--ds-scroll-fade-mask);
+    scroll-padding-block-start: var(--ds-scroll-fade-offset);
   }
   :host([scroll-body]) .scroll::-webkit-scrollbar {
     display: none;

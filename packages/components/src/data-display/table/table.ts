@@ -319,7 +319,6 @@ export class DsTable<T extends TableRow = TableRow> extends DsElement {
     return html`
       ${this.#renderToolbar()}
       <div class="scroll" part="scroll">${this.#renderTable()} ${this.#renderLoading()}</div>
-      <div class="scroll-outline"></div>
       ${this.#renderFooter()}
     `;
   }

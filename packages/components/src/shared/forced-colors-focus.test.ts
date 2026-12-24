@@ -30,7 +30,6 @@ const ringsDrawnAwayFromFocus: [string, CSSResult, string][] = [
 ];
 
 const clippedScrollRegions: [string, CSSResult, string][] = [
-  ['ds-table', tableFocusOutlineStyles, '.scroll-outline'],
   ['ds-dialog and ds-drawer', cardBodyScrollFadeStyles, 'ds-card::part(body):focus-visible'],
   ['ds-page-shell', pageShellStyles, 'aside:focus-visible, .main-scroller:focus-visible'],
   ['ds-scrollable-page', scrollablePageStyles, '.scroller:focus-visible'],
@@ -57,9 +56,9 @@ describe('keyboard focus in forced colors mode, where browsers do not draw box-s
     },
   );
 
-  it('draws the outline of a table over its sticky header and pinned cells, which would cover it', () => {
-    expect(getDeclarationsOf(tableFocusOutlineStyles, '.scroll-outline')).toContain(
-      'z-index: calc(var(--ds-z-index-raised) + 2)',
+  it('removes the fade mask of a focused table body, because the mask would cut its outline off', () => {
+    expect(getDeclarationsOf(tableFocusOutlineStyles, ':host([scroll-body]) .scroll:focus-visible')).toContain(
+      'mask-image: none',
     );
   });
 });

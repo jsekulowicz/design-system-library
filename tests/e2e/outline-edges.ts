@@ -52,9 +52,15 @@ async function blurFocusedElement(page: Page): Promise<void> {
   });
 }
 
-export async function findEdgesDrawnByFocus(page: Page, region: Locator): Promise<Edge[]> {
-  const focused = await region.screenshot();
+async function takeScreenshotAround(page: Page, region: Locator, outset: number): Promise<Buffer> {
+  const { x, y, width, height } = (await region.boundingBox())!;
+  const clip = { x: x - outset, y: y - outset, width: width + 2 * outset, height: height + 2 * outset };
+  return outset === 0 ? region.screenshot() : page.screenshot({ clip });
+}
+
+export async function findEdgesDrawnByFocus(page: Page, region: Locator, outset = 0): Promise<Edge[]> {
+  const focused = await takeScreenshotAround(page, region, outset);
   await blurFocusedElement(page);
-  const unfocused = await region.screenshot();
+  const unfocused = await takeScreenshotAround(page, region, outset);
   return page.evaluate(findEdgesThatChanged, [unfocused.toString('base64'), focused.toString('base64')]);
 }

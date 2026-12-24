@@ -107,6 +107,11 @@ export const tableStyles = css`
     position: relative;
     cursor: pointer;
   }
+  .row-action {
+    inset-block-start: 0;
+    block-size: 100%;
+    margin-block: 0;
+  }
   tbody tr.clickable:hover td {
     background: var(--ds-color-bg-muted);
   }

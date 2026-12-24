@@ -1,13 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { drawnOutlineCases } from './drawn-outline-cases.js';
+import { openInForcedColors } from './forced-colors.js';
 import { focusCases } from './forced-colors-focus-cases.js';
 import { findEdgesDrawnByFocus } from './outline-edges.js';
-
-async function openInForcedColors(page: Page, story: string): Promise<void> {
-  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-  await page.goto(`/iframe.html?id=${story}&viewMode=story`);
-  await page.locator('#storybook-root [data-ds]').first().waitFor();
-}
 
 async function pressKeys(page: Page, keys: string[]): Promise<void> {
   for (const key of keys) {
@@ -35,13 +30,13 @@ for (const { part, story, keys, outlined } of focusCases) {
   });
 }
 
-for (const { part, story, keys, region, edges } of drawnOutlineCases) {
+for (const { part, story, keys, region, edges, outset } of drawnOutlineCases) {
   test(`${part} shows its outline on screen in forced colors mode, not hidden by a mask, a clip or sticky cells`, async ({
     page,
   }) => {
     await openInForcedColors(page, story);
     await pressKeys(page, keys);
-    const drawnEdges = await findEdgesDrawnByFocus(page, page.locator(region));
+    const drawnEdges = await findEdgesDrawnByFocus(page, page.locator(region), outset);
     expect(drawnEdges).toEqual(expect.arrayContaining(edges));
   });
 }
