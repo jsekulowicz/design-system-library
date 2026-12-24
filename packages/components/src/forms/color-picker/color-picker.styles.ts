@@ -167,6 +167,20 @@ export const colorPickerStyles = css`
     justify-content: flex-end;
     gap: var(--ds-space-2);
   }
+  @media (forced-colors: active) {
+    .preview,
+    :host([compact]) .trigger::part(button) {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+    }
+    :host([compact]) .trigger::part(button) {
+      background: var(--color-picker-compact-bg, Canvas);
+      color: var(--color-picker-compact-fg, CanvasText);
+    }
+    :host([compact]) .trigger::part(button):focus-visible {
+      outline-color: Highlight;
+    }
+  }
   @media (max-width: ${belowMobileBreakpoint}) {
     .custom-row {
       grid-template-columns: 1fr;

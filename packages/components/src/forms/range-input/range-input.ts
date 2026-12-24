@@ -4,6 +4,7 @@ import { property, query } from 'lit/decorators.js';
 import { DsElement, hasValidityInputChanged, FormControlMixin } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow } from '../../shared/form-field.js';
 import { rangeInputStyles } from './range-input.styles.js';
+import { rangeInputForcedColorsStyles } from './range-input-forced-colors.styles.js';
 import { renderCaptions, renderFieldHeader } from './range-labels.js';
 import { snapToStep, type RangeEndsDetail } from './range-scale.js';
 import { renderThumbInput } from './range-thumb-input.js';
@@ -40,7 +41,7 @@ const NUMERIC_PROPERTIES = ['min', 'max', 'step', 'start', 'end'] as const;
  * @cssprop --ds-range-thumb-size - Diameter of the thumbs, overriding the one the `size` sets.
  */
 export class DsRangeInput extends FormControlMixin(DsElement) {
-  static override styles = [...DsElement.styles, formFieldStyles, rangeInputStyles];
+  static override styles = [...DsElement.styles, formFieldStyles, rangeInputStyles, rangeInputForcedColorsStyles];
   static override shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: false };
 
   @property({ type: Number }) min = 0;

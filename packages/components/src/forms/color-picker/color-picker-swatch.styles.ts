@@ -38,4 +38,16 @@ export const colorPickerSwatchStyles = css`
   :host([selected]) .check {
     display: block;
   }
+
+  @media (forced-colors: active) {
+    :host,
+    :host([selected]) {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+    }
+
+    :host(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
 `;

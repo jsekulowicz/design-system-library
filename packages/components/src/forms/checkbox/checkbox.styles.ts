@@ -32,4 +32,9 @@ export const checkboxStyles = css`
     visibility: visible;
     opacity: 1;
   }
+  @media (forced-colors: active) {
+    .check {
+      color: CanvasText;
+    }
+  }
 `;

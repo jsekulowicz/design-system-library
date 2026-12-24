@@ -20,4 +20,9 @@ export const radioStyles = css`
   :host([checked]) .control::after {
     transform: scale(1);
   }
+  @media (forced-colors: active) {
+    .control::after {
+      background: CanvasText;
+    }
+  }
 `;
