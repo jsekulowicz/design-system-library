@@ -29,6 +29,13 @@ describe.each(Object.entries(THEMES))('the %s status colors', (_theme, tokens) =
     expect(computeContrast(palette[`${tone}-text`]!, palette[background]!)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(pairs.filter(([tone]) => tone === 'success' || tone === 'danger'))(
+    'keep outlined and ghost %s buttons readable on %s at 4.5:1 or more',
+    (tone, background) => {
+      expect(computeContrast(palette[tone]!, palette[background]!)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
   it.each(TONES)('let the label of a solid %s fill be read, at 4.5:1 or more', (tone) => {
     expect(computeContrast(palette[`${tone}-fg`]!, palette[tone]!)).toBeGreaterThanOrEqual(4.5);
   });

@@ -5,10 +5,7 @@ import { readStoryIds } from './story-index';
 const reasonsForLeavingStoriesOut = new Map<string, string>();
 
 const DISABLED_TEXT_IS_EXEMPT = 'WCAG 1.4.3 exempts the text of a control that is disabled';
-const ONE_COLOR_PER_BUTTON_TONE =
-  'every variant of a danger or success button uses the color of the solid one, below 4.5:1 in dark';
 const reasonsForSkippingContrast = new Map<string, string>([
-  ['actions-button--colors', ONE_COLOR_PER_BUTTON_TONE],
   ['forms-rangeinput--disabled', DISABLED_TEXT_IS_EXEMPT],
   ['forms-rangeinput--range-disabled', DISABLED_TEXT_IS_EXEMPT],
 ]);

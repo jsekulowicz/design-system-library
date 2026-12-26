@@ -1,6 +1,8 @@
 import { color } from '../primitive/index.js';
 import { semanticLight } from './light.js';
 
+const success = '#6CCB93';
+const danger = '#FF6852';
 const focusColor = 'rgba(106, 149, 232, 0.45)';
 
 export const semanticDark = {
@@ -31,12 +33,15 @@ export const semanticDark = {
     'border-subtle': color.alpha.paperSubtle,
     focus: focusColor,
     'success-subtle': 'rgba(31, 122, 72, 0.22)',
-    'success-text': '#6CCB93',
+    success,
+    'success-text': success,
+    'success-fg': color.ink[0],
     'warning-subtle': 'rgba(166, 98, 11, 0.25)',
     'warning-text': '#E7A94B',
-    danger: '#D92B14',
+    danger,
+    'danger-fg': color.ink[0],
     'danger-subtle': 'rgba(178, 26, 10, 0.22)',
-    'danger-text': '#FF6852',
+    'danger-text': danger,
     'progress-track': 'transparent',
     'progress-outline': color.ink[600],
     'chart-1': '#7AA3F5',
