@@ -9,7 +9,7 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 Primary, unambiguous action trigger. One per surface for the default path; everything else is secondary or ghost.
 
-## Anatomy
+## How it works
 
 A native `<button>` lives in shadow DOM, styled via `::part(button)`. Slots for `leading` / `trailing` adornments. `type="submit"` walks up to the closest `<form>` via `requestSubmit()` so it participates in native validation.
 

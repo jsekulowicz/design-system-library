@@ -12,7 +12,7 @@ A single navigation link. Renders an `<a>` (or `<span>` when disabled) with opti
 
 `ds-nav-item` is the link primitive used inside `ds-sidenav` (sidebar). The consumer owns the `current` state - the parent does not coordinate which item is active. Set `current` based on the URL.
 
-## Anatomy
+## How it works
 
 The item is a navigation link with an optional `icon` slot and a text label. Its `current` state provides both the visible selection treatment and `aria-current="page"`. Each item is a list item, so place it in a `ds-sidenav`, a `ds-nav-group`, or an element with `role="list"`.
 

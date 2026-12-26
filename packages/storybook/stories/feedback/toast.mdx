@@ -9,7 +9,7 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 Transient notification anchored to a corner of the viewport. Use it for feedback after a user action - "Saved", "Item moved to trash", "Couldn't connect" - when the user shouldn't have to read it but should be able to. For static, in-flow messages that live with the content, reach for `ds-alert` instead.
 
-## Anatomy
+## How it works
 
 A `ds-toast-stack` is a fixed-position queue at one of four corners; it holds `ds-toast` children. You can author either declaratively (a stack with toasts inside) or imperatively via `toast()`, which lazily creates a singleton stack on `<body>` for the requested placement and returns a controller you can `dismiss()` or `update()`.
 

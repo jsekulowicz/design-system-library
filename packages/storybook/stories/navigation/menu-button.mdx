@@ -9,7 +9,7 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 Pairs a trigger button with `ds-menu` and owns the WAI-ARIA Menu Button pattern: open and close, focus return, click-outside dismissal, and close-on-select. Reach for it whenever a button reveals a list of actions - kebab menus, "More" overflow, user avatar dropdowns. Use plain `ds-menu` directly only when you already have your own popover host.
 
-## Anatomy
+## How it works
 
 A trigger sits in front of a popover panel containing a `ds-menu`. By default, the trigger is a `ds-button` rendered from `label` / `variant` / `size` props. For icon-only or avatar triggers, supply your own button via `slot="trigger"` - the component wires `aria-haspopup`, `aria-expanded`, click, and keyboard handling automatically.
 

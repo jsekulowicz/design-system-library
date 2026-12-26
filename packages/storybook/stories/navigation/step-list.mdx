@@ -11,7 +11,7 @@ Progress trail for a form split across several steps. It names every step up fro
 
 Where a breadcrumb describes hierarchy - where this page sits among its ancestors - a step list describes progress through one task.
 
-## Anatomy
+## How it works
 
 An `<ol>` of steps, optionally under a row of trailing controls. The steps are data rather than markup: the component takes them from the `steps` array - each entry a `label` with an optional `description`, `disabled` and `reason` - and marks them against `currentIndex`, so everything before that index is done and everything after it is upcoming. Bind both as properties, the same way `ds-segmented-control` takes its `options`.
 

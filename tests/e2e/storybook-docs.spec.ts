@@ -90,7 +90,7 @@ test('ScrollablePage and PageShell examples use the documented typography', asyn
   }
 });
 
-test('component documentation introduces every structure with Anatomy', async ({ page }) => {
+test('component documentation explains every component under How it works', async ({ page }) => {
   for (const id of [
     'feedback-skeleton--docs',
     'data-display-heatmapcalendar--docs',
@@ -98,8 +98,8 @@ test('component documentation introduces every structure with Anatomy', async ({
     'layout-scrollablepage--docs',
   ]) {
     await openDocs(page, id);
-    const anatomy = page.getByRole('heading', { level: 2, name: 'Anatomy' });
-    await expect(anatomy).toHaveCount(1);
-    await expect(anatomy.locator('xpath=following-sibling::*[1][self::p]')).toBeVisible();
+    const howItWorks = page.getByRole('heading', { level: 2, name: 'How it works' });
+    await expect(howItWorks).toHaveCount(1);
+    await expect(howItWorks.locator('xpath=following-sibling::*[1][self::p]')).toBeVisible();
   }
 });
