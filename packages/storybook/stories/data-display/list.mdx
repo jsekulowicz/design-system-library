@@ -51,7 +51,8 @@ The list does **not** clip its own overflow, so popovers anchored inside a row (
       <ul>
         <li>Use the bordered variant for self-contained lists; switch to plain when the list lives inside an existing container like <code>ds-card</code>.</li>
         <li>Use the same leading content type across rows - all icons, all swatches, or all avatars.</li>
-        <li>Keep the trailing slot for short metadata or a single action button.</li>
+        <li>Keep the trailing slot for short metadata or a single action button. It sits at the end of the row, so values line up in one column.</li>
+        <li>Put a badge that describes the label in the default slot, right after the text, so the two read together in a wide list.</li>
       </ul>
       <h3>Don't</h3>
       <ul>

@@ -302,8 +302,8 @@ export const NonScrollingPageHeader: Story = {
     `),
 };
 
-export const HeaderStatusAndMenuAtStart: Story = {
-  name: 'Header status + menu at start',
+export const MenuAtStart: Story = {
+  name: 'Menu at start',
   parameters: { docs: { story: { height: STORY_HEIGHT } } },
   render: () =>
     html`<div style="height:${FRAME_HEIGHT}px;overflow:hidden;border-bottom:1px solid var(--ds-color-border)">
@@ -312,14 +312,6 @@ export const HeaderStatusAndMenuAtStart: Story = {
         style="${FLUID_PAGE_SHELL_STYLE};--ds-page-shell-menu-toggle-size:var(--ds-size-md)"
         mobile-menu-button-position="start"
       >
-        <div
-          slot="header-status"
-          style="display:flex;align-items:center;gap:var(--ds-space-2);font-weight:var(--ds-font-weight-semibold)"
-        >
-          <span>12 projects</span>
-          <span>·</span>
-          <span>3 seats left</span>
-        </div>
         <div slot="header-actions" style="display:flex;align-items:center;gap:var(--ds-space-2)">
           <ds-button variant="ghost" square size="md" label="Notifications">
             <ds-icon slot="leading" name="clock" size="3xl"></ds-icon>
@@ -336,11 +328,10 @@ export const HeaderStatusAndMenuAtStart: Story = {
         </ds-sidenav>
         <article style="display:grid;gap:var(--ds-space-4);max-width:68ch">
           <h1 style="font-family:var(--ds-font-display);font-size:var(--ds-font-size-heading-md);margin:0">
-            Header status
+            Menu at start
           </h1>
           <p>
-            Indicator widgets go in the <code>header-status</code> slot and read apart from the action buttons. Narrow
-            the frame to see the mobile menu toggle appear as a peer of the action buttons;
+            Narrow the frame to see the mobile menu toggle appear next to the action buttons;
             <code>mobile-menu-button-position="start"</code> places it before them, and
             <code>--ds-page-shell-menu-toggle-size</code> sizes it to match.
           </p>

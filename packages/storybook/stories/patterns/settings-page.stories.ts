@@ -153,10 +153,7 @@ function renderSidenav() {
 function renderBreadcrumb() {
   return html`
     <ds-breadcrumb label="Settings breadcrumbs" style="margin-bottom:var(--ds-space-4)">
-      <ds-breadcrumb-item href="#">
-        <ds-icon slot="leading" name="home" size="sm"></ds-icon>
-        Brand
-      </ds-breadcrumb-item>
+      <ds-breadcrumb-item href="#">Brand</ds-breadcrumb-item>
       <ds-breadcrumb-item href="#">Workspace</ds-breadcrumb-item>
       <ds-breadcrumb-item href="#">Account</ds-breadcrumb-item>
       <ds-breadcrumb-item>Settings</ds-breadcrumb-item>
@@ -170,8 +167,8 @@ function renderSettingsPage() {
       <section id="profile" style="display:grid;gap:var(--ds-space-4)">
         <form>
           <ds-form title="Profile">
-            <ds-text-field label="Display name" value="Jan Sekułowicz"></ds-text-field>
-            <ds-text-field label="Email" value="jan@example.com" type="email"></ds-text-field>
+            <ds-text-field label="Display name" value="Alex Carter"></ds-text-field>
+            <ds-text-field label="Email" value="alex@example.com" type="email"></ds-text-field>
             <ds-select label="Timezone" .options=${timezones} .value=${'waw'}></ds-select>
             <ds-text-field label="Bio" value="Design systems engineer."></ds-text-field>
             <ds-button slot="actions" variant="primary" size="sm">Save profile</ds-button>
