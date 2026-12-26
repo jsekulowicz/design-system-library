@@ -1,5 +1,23 @@
 # @jsekulowicz/ds-tokens
 
+## 0.96.0
+
+### Minor Changes
+
+- 4401227: Add the `--ds-color-backdrop` token. `ds-dialog` and `ds-drawer` now use it to dim the page behind them, so a theme can change the backdrop color. The dark theme uses a darker backdrop.
+- 06012ea: Darken three light theme colors so text on them meets the WCAG AA contrast minimum of 4.5:1:
+
+  - `cobalt-500`, the default `accent`: `#4A72CC` to `#456ECB`. Text on primary buttons and selected segments was 4.33:1.
+  - `warning-500`, the `warning` color: `#A6620B` to `#9F5E0B`. Text on warning badges was 4.25:1.
+  - `ink-400`, the `fg-muted` color: `#6B6B6E` to `#69696C`. Placeholder text in invalid fields was 4.47:1.
+
+  The changes are small, but screenshots of your pages may differ slightly.
+
+- 1595f95: Lighten the dark theme `--ds-color-border-strong` from `#56565B` to `#86868A`. The outlines of fields, checkboxes, radios and secondary buttons now meet 3:1 contrast in the dark theme, and stay visible when the control is disabled.
+- f263cfa: New color tokens for text in a status color: `--ds-color-accent-text`, `--ds-color-success-text`, `--ds-color-warning-text` and `--ds-color-danger-text` for text on the page background or on the matching tint, and `--ds-color-success-fg`, `--ds-color-warning-fg` and `--ds-color-danger-fg` for text on a solid status fill. The text tokens also color the borders that show a state, such as an invalid field or a notice. The dark theme gives the text tokens lighter values, so badges, links, the current nav item, required marks and field messages now meet 4.5:1 contrast in the dark theme, and state borders meet 3:1. The light theme looks the same, except that warning text is a little darker so it meets 4.5:1 on the subtle background. The dark `--ds-color-fg-subtle` is a little lighter, for the same reason. In the dark theme, success and danger buttons use lighter colors so their labels stay readable on outlined and ghost buttons. Solid buttons use the same colors with dark labels.
+
+  If your theme overrides the accent or status colors, also override the matching `-text` tokens.
+
 ## 0.86.1
 
 ### Patch Changes

@@ -1,5 +1,63 @@
 # @jsekulowicz/ds-react
 
+## 0.96.0
+
+### Patch Changes
+
+- Updated dependencies [4401227]
+- Updated dependencies [ceeb0ab]
+- Updated dependencies [d1e762a]
+- Updated dependencies [5afa655]
+- Updated dependencies [15a223d]
+- Updated dependencies [f15a865]
+- Updated dependencies [d31ba3c]
+- Updated dependencies [a5b85af]
+- Updated dependencies [85821a9]
+- Updated dependencies [b12c269]
+- Updated dependencies [475d73a]
+- Updated dependencies [d1470fc]
+- Updated dependencies [0b71b0f]
+- Updated dependencies [632254f]
+- Updated dependencies [51d1384]
+- Updated dependencies [7b29174]
+- Updated dependencies [4b2b1f0]
+- Updated dependencies [f9a6899]
+- Updated dependencies [f542881]
+- Updated dependencies [aaf2391]
+- Updated dependencies [12da184]
+- Updated dependencies [f15a865]
+- Updated dependencies [c9fcbb4]
+- Updated dependencies [4046d95]
+- Updated dependencies [d4f3f8e]
+- Updated dependencies [db2fe05]
+- Updated dependencies [a7ebb8e]
+- Updated dependencies [6a89644]
+- Updated dependencies [be14668]
+- Updated dependencies [de402a1]
+- Updated dependencies [b43bd70]
+- Updated dependencies [f5564e2]
+- Updated dependencies [f5564e2]
+- Updated dependencies [d510d79]
+- Updated dependencies [04dd5de]
+- Updated dependencies [f6a4dea]
+- Updated dependencies [6f7a679]
+- Updated dependencies [97d4142]
+- Updated dependencies [ac664ff]
+- Updated dependencies [2a12e24]
+- Updated dependencies [51b16f0]
+- Updated dependencies [cfa3f89]
+- Updated dependencies [c700aa9]
+- Updated dependencies [354a137]
+- Updated dependencies [b21b2c0]
+- Updated dependencies [f263cfa]
+- Updated dependencies [89fed26]
+- Updated dependencies [bc86448]
+- Updated dependencies [4707571]
+- Updated dependencies [51d1384]
+- Updated dependencies [8085380]
+- Updated dependencies [410a8a0]
+  - @jsekulowicz/ds-components@0.96.0
+
 ## 0.95.1
 
 ### Patch Changes

@@ -1,5 +1,27 @@
 # @jsekulowicz/ds-core
 
+## 0.96.0
+
+### Minor Changes
+
+- db2fe05: Breaking: `ds-select` and `ds-searchable-select` with `multiple` now submit one form entry for each selected value, like a native `<select multiple>`. If your code splits the submitted string on commas, read the list instead.
+
+  For example, `new FormData(form).get('toppings')` used to return `'cheese,olives'`. Use `new FormData(form).getAll('toppings')` to get `['cheese', 'olives']`.
+
+  A value that holds a comma now stays one entry. The `ds-submit` data of `ds-form` holds the same entries. The `value` property still joins the selected values with commas. `FormControlMixin` controls can now pass a `FormData` to `setSubmittedValue`, and `ds-core` exports its `SubmittedFormValue` type.
+
+- 6f7a679: When a form resets a `ds-select` or `ds-segmented-control` whose `value` attribute matches no option, the control now keeps sending nothing. Before, the reset made it send that value. `FormControlMixin` controls get a `buildSubmittedValue()` method that returns the entry the form gets for the current `value`. Override it when a control sends only some values, or sends them in another form.
+
+### Patch Changes
+
+- a099318: A form control with a custom error from `setCustomValidity()` now shows its error state once a submit fails, and hides it again once the custom error is cleared. Before, the custom error blocked the submit while the control still looked valid.
+- 51d1384: An error set with `setCustomValidity()` now stays until you clear it with `setCustomValidity('')`. Before, the first failed submit replaced it with the control's own validity, so a second submit went through.
+- 13b49ac: Pressing Enter in a form control now submits the form through its first submit button, as a native field does: the form sends that button's `name` and `value`, and nothing is submitted while the button is disabled. Before, Enter submitted the form without the button, even when the button was disabled.
+- 7b29174: A form control disabled by its fieldset is enabled again when the fieldset is enabled again. Before, the control kept a `disabled` attribute of its own and stayed disabled. Disabled styles now also match the `:disabled` state, so a control disabled by its fieldset looks disabled. Form controls also show their inline error when a plain `<form>` submit finds them invalid.
+- f9a6899: Form controls now take their starting value from the `value` attribute. Before, `ds-text-field`, `ds-text-area`, `ds-select`, `ds-searchable-select` and `ds-color-picker` ignored it. When the form resets, a control goes back to that value and hides an error it showed on its own, such as the one a failed submit shows.
+- bc86448: After a failed submit in a plain `<form>`, `ds-text-field` and `ds-text-area` keep their inline error when the browser focuses them. Before, the focus hid the error at once. The error is checked again once the user types or leaves the field. When the user moves into the field on their own later, it still returns to a clean state.
+- 410a8a0: Form controls now check their validity again when `disabled`, `readonly`, `type`, `pattern`, `min-length`, `max-length`, `min`, `max` or `step` changes, also when a fieldset enables them. Before, a required, empty text field that started disabled let the form submit once it was enabled, and a `pattern` set later was not checked.
+
 ## 0.95.1
 
 ### Patch Changes
