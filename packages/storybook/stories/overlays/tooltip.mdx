@@ -11,7 +11,7 @@ Short, non-interactive hint that appears on hover or focus. Tooltips supplement 
 
 ## How it works
 
-A floating bubble positioned relative to the triggering child via the `placement` property. `trigger="auto"` is the default: hover and focus reveal the tip, and Escape dismisses it. Set `trigger="manual"` to make `open` the sole visibility control. In manual mode, the host handles hover, focus, clicking, and Escape; this lets a group such as StepList choose exactly one reason to show. Set `inline` when the trigger is a run of text inside a sentence: it then wraps with the words around it in their font and color, and punctuation right after it sits flush. Put the `tip` slot first, since whitespace after the trigger renders too.
+A floating bubble positioned relative to the triggering child via the `placement` property. `trigger="auto"` is the default: hover and focus reveal the tip, and Escape dismisses it. Set `trigger="manual"` to make `open` the only thing that shows or hides it. In manual mode, the host handles hover, focus, clicking, and Escape; this lets a group such as StepList choose exactly one reason to show. Set `inline` when the trigger is a run of text inside a sentence: it then wraps with the words around it in their font and color, and punctuation right after it sits flush. Put the `tip` slot first, since whitespace after the trigger renders too.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -33,8 +33,8 @@ A floating bubble positioned relative to the triggering child via the `placement
       <h3>Do</h3>
       <ul>
         <li>Use for short, supplementary hints - one clear sentence is ideal.</li>
-        <li>Attach to interactive triggers so keyboard users can surface the tip via focus.</li>
-        <li>Pick a <code>placement</code> that doesn't occlude nearby controls.</li>
+        <li>Attach to interactive triggers so keyboard users can show the tip by focusing the trigger.</li>
+        <li>Pick a <code>placement</code> that doesn't cover nearby controls.</li>
       </ul>
       <h3>Don't</h3>
       <ul>

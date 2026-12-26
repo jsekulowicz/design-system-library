@@ -62,6 +62,7 @@ export const LabelAlignment: Story = {
 };
 
 export const AnyColorStaysLegible: Story = {
+  name: 'Any color stays readable',
   render: () =>
     renderStack(
       ['#ffdd00', '#00ff66', '#1f7a7a', '#b83280', '#7c5cd6', '#e2341d', '#888888'].map(

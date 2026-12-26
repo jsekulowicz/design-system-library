@@ -15,11 +15,11 @@ export type DialogSize = 'sm' | 'md' | 'lg';
  * @slot default - Body content. Scrolls when it overflows.
  * @slot footer - Footer content, typically `<ds-button>` actions.
  * @csspart dialog - The native `<dialog>` element.
- * @csspart card - The card surface inside the dialog (forwarded from `ds-card`).
+ * @csspart card - The card inside the dialog (forwarded from `ds-card`).
  * @csspart body - The scrolling body region (forwarded from `ds-card`).
  * @csspart close-button - The header close button.
- * @cssprop --ds-dialog-max-width - Width cap, overriding the one the `size` sets.
- * @cssprop [--ds-dialog-max-height=min(90vh, 720px)] - Height cap for the dialog and its card. Set this rather than `::part(dialog) { max-height }`, so the card follows the same cap.
+ * @cssprop --ds-dialog-max-width - Width limit, overriding the one the `size` sets.
+ * @cssprop [--ds-dialog-max-height=min(90vh, 720px)] - Height limit for the dialog and its card. Set this rather than `::part(dialog) { max-height }`, so the card follows the same limit.
  * @event ds-open - Fires after the dialog opens.
  * @event {CustomEvent<DialogCloseDetail>} ds-close - Fires after the dialog closes. Detail: `{ returnValue: string }`.
  * @event ds-cancel - Fires when the dialog is dismissed via Escape or backdrop click.

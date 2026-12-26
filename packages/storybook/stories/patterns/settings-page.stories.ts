@@ -166,7 +166,7 @@ function renderBreadcrumb() {
 
 function renderSettingsPage() {
   return html`
-    <ds-settings-page heading="Settings" description="Studio preferences, billing, and the other plumbing.">
+    <ds-settings-page heading="Settings" description="Workspace preferences, billing and notifications.">
       <section id="profile" style="display:grid;gap:var(--ds-space-4)">
         <form>
           <ds-form title="Profile">

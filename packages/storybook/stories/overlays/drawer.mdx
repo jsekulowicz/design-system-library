@@ -7,7 +7,7 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Drawer
 
-Edge-anchored modal panel built on the native `<dialog>` element. Use it for secondary surfaces that sit alongside the main content - filter panels, navigation, settings sheets, contextual details - when you want the body to stay visible behind a translucent backdrop while the user works in the panel.
+Modal panel at the edge of the screen, built on the native `<dialog>` element. Use it for secondary content next to the main view - filter panels, navigation, settings sheets, contextual details - when you want the body to stay visible behind a translucent backdrop while the user works in the panel.
 
 ## How it works
 
@@ -32,7 +32,7 @@ A pinned header with the title and close button, a scrolling body, and an option
     <ds-tab-panel value="guidelines">
       <h3>Do</h3>
       <ul>
-        <li>Reach for a drawer when a side surface needs to coexist with the main view - filters, contextual settings, mobile navigation.</li>
+        <li>Use a drawer when a side panel has to be open next to the main view - filters, contextual settings, mobile navigation.</li>
         <li>Use <code>side="end"</code> for filter / inspector panels (reads as "this configures the thing on the left") and <code>side="start"</code> for primary navigation.</li>
         <li>Keep the title noun-led and specific (e.g. "Filters", "Notifications", not "Options").</li>
         <li>Put Reset / Cancel and the primary action in the footer; let the body scroll on tall content.</li>
@@ -41,8 +41,8 @@ A pinned header with the title and close button, a scrolling body, and an option
       <ul>
         <li>Don't use a drawer for a focused, blocking decision - that's <code>ds-dialog</code>'s job.</li>
         <li>Don't open drawers automatically from non-user actions - they trap focus and steal attention.</li>
-        <li>Don't nest drawers or stack a drawer on top of a dialog. Pick one surface per task.</li>
-        <li>Don't disable <code>dismissible</code> unless the panel commits state on every interaction - Escape and backdrop are users' main escape hatches on touch devices.</li>
+        <li>Don't nest drawers or stack a drawer on top of a dialog. Pick one of them per task.</li>
+        <li>Don't disable <code>dismissible</code> unless the panel commits state on every interaction - Escape and backdrop are the main ways to close it on touch devices.</li>
       </ul>
       <h3>Accessibility</h3>
       <ul>
@@ -51,7 +51,7 @@ A pinned header with the title and close button, a scrolling body, and an option
         <li>Focus returns to the element that opened the drawer when it closes.</li>
         <li>The header close button is a native <code>&lt;button&gt;</code> with <code>aria-label="Close"</code>, sized as a square `sm` ghost button to match `ds-dialog`.</li>
         <li><code>dismissible={false}</code> cancels the native <code>cancel</code> event, blocking Escape and backdrop dismissal - use sparingly.</li>
-        <li>A backdrop press closes the surface only when it both starts and ends on the backdrop, so dragging a slider thumb or selecting text past the edge keeps it open.</li>
+        <li>A backdrop press closes the drawer only when it both starts and ends on the backdrop, so dragging a slider thumb or selecting text past the edge keeps it open.</li>
       </ul>
     </ds-tab-panel>
 

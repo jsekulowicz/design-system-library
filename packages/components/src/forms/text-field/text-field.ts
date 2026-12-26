@@ -32,7 +32,7 @@ export type TextFieldSize = 'sm' | 'md' | 'lg';
  * @event {CustomEvent<ValueChangeDetail>} ds-change - Fired when the value is committed.
  * @csspart label - The field's own label element.
  * @csspart field-header - The row holding the label and the counter, when `char-count` is set.
- * @csspart wrap - The bordered box holding the input and its adornments.
+ * @csspart wrap - The bordered box holding the input and the slotted content on either side of it.
  * @csspart input - The inner input element.
  */
 export class DsTextField extends FormControlMixin(DsElement) {

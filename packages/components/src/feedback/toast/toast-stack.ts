@@ -31,7 +31,7 @@ export class DsToastStack extends DsElement {
     }
   }
 
-  /** Append a toast and enforce the `max` cap. */
+  /** Append a toast and enforce the `max` limit. */
   push(toast: DsToast): void {
     this.appendChild(toast);
     this.#enforceMax();

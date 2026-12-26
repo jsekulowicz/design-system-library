@@ -74,6 +74,7 @@ export const StickyDanger: Story = {
 };
 
 export const Imperative: Story = {
+  name: 'Called from code',
   render: () => html`
     <div style="display:flex;gap:var(--ds-space-2);flex-wrap:wrap">
       <ds-button @ds-click=${() => toast.info('Heads up', { body: 'A new comment was posted.' })}> Info </ds-button>
@@ -96,7 +97,7 @@ export const Placements: Story = {
           <ds-button
             @ds-click=${() =>
               toast.success(`Hello from ${placement}`, {
-                body: 'Imperative API can target any corner.',
+                body: 'A toast can open in any corner.',
                 placement,
               })}
           >
@@ -143,7 +144,7 @@ export const Stacking: Story = {
     <ds-button
       @ds-click=${() => {
         for (let i = 1; i <= 7; i += 1) {
-          toast.info(`Notification ${i}`, { body: 'Stack caps at 5; oldest are dropped.' });
+          toast.info(`Notification ${i}`, { body: 'The stack shows 5 at most and drops the oldest.' });
         }
       }}
     >

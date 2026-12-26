@@ -78,12 +78,12 @@ const sampleSizes = [
 ];
 
 export const WithFormFields: Story = {
-  name: 'With form fields (focus-ring sanity check)',
+  name: 'With form fields',
   parameters: {
     docs: {
       description: {
         story:
-          'Selects and text fields fill the dialog body inline-wise, so their focus rings sit right at the body clip edge. Tab through the controls - the ring must paint fully on all sides. If the left/right sides are shaved off, the body clip-overflow fix has regressed.',
+          'Selects and text fields fill the width of the dialog body. Tab through them: the focus ring shows fully on every side.',
       },
     },
   },
@@ -117,12 +117,12 @@ export const WithFormFields: Story = {
 };
 
 export const TrailingCheckbox: Story = {
-  name: 'Trailing checkbox (phantom scroll-fade check)',
+  name: 'With a checkbox at the end',
   parameters: {
     docs: {
       description: {
         story:
-          'The body ends with a `ds-checkbox` and otherwise fits. The checkbox must not overflow its own box: if it does, the body counts as scrollable and the fade mask paints a full `--ds-scroll-fade-depth` over the checkbox row, which then looks cut off.',
+          'The body ends with a `ds-checkbox` and all of it fits, so it does not scroll and no fade covers the checkbox.',
       },
     },
   },
@@ -146,13 +146,13 @@ export const CustomMaxHeight: Story = {
     docs: {
       description: {
         story:
-          'Apps that need a tighter cap than the default `min(90vh, 720px)` - to stay clear of phone toolbars, say - set `--ds-dialog-max-height`. The dialog and its card share the property, so the card can never outgrow the dialog box.',
+          'Apps that need a lower limit than the default `min(90vh, 720px)` - to stay clear of phone toolbars, say - set `--ds-dialog-max-height`. The dialog and its card share the property, so the card can never outgrow the dialog box.',
       },
     },
   },
   render: () => html`
     <div style="--ds-dialog-max-height: 320px">
-      <ds-button @ds-click=${openDialog}>Open capped dialog</ds-button>
+      <ds-button @ds-click=${openDialog}>Open low dialog</ds-button>
       <ds-dialog>
         <span slot="title">Terms of service</span>
         ${Array.from(

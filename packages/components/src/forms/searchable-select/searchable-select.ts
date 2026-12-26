@@ -53,9 +53,9 @@ function rememberOrForget<TValue>(memory: Map<string, TValue>, key: string, valu
  * @csspart hint - The optional note shown above the options inside the listbox.
  * @csspart option - Each individual option item.
  * @csspart tile - Each selected option's tile when `multiple`, to match tiles whose slotted content brings its own look.
- * @cssprop [--ds-select-tile-height=28px] - Height of each selected tile when `multiple`, for tiles whose slotted content is taller than text. The trigger, the `max-lines` cap and the overflow count all follow it.
+ * @cssprop [--ds-select-tile-height=28px] - Height of each selected tile when `multiple`, for tiles whose slotted content is taller than text. The trigger, the `max-lines` limit and the overflow count all follow it.
  * @csspart spinner - The loading spinner SVG shown in place of the chevron.
- * @slot leading - A leading adornment for the trigger.
+ * @slot leading - Icon or other content before the value in the trigger.
  * @slot option:{value} - Replaces an option's label in the listbox, in place of the search highlight.
  * @slot tile:{value} - Replaces a selected tile's label when `multiple`. There is no `selected:` slot: the single-value trigger is a text input.
  * @slot overflow-tip - Content for the tooltip the "+n" tile shows on hover and holds open once tapped. Left empty, the tile shows no tooltip.

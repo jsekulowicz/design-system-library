@@ -335,7 +335,7 @@ export const ScrollBodyWithPagination: Story = {
       description: {
         story:
           'With the `scroll-body` attribute, only the body scrolls - the header row and the ' +
-          'pagination footer stay pinned. The scrollbar is hidden and overflow is signalled by ' +
+          'pagination footer stay pinned. The scrollbar is hidden and overflow is shown by ' +
           'top/bottom fades (the top fade is offset below the header). The host needs a bounded ' +
           'height; here the table fills a 13rem flex column.',
       },

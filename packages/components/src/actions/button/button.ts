@@ -17,8 +17,8 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  * @tag ds-button
  * @summary Primary action trigger with variants and sizes.
  * @slot default - The button label.
- * @slot leading - Icon or adornment rendered before the label.
- * @slot trailing - Icon or adornment rendered after the label.
+ * @slot leading - Icon or other content rendered before the label.
+ * @slot trailing - Icon or other content rendered after the label.
  * @attr {boolean} square - Forces an icon-sized square button and ignores the text-button min width.
  * @attr {string} loading-label - Label shown while loading. Pins the button to the wider of the two states.
  * @attr {string} href - Renders an `<a>` instead of a `<button>`, so a button-shaped link is one tab stop.

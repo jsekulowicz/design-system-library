@@ -7,7 +7,7 @@ import type { ActivateDetail } from '../../events.js';
 
 /**
  * @tag ds-menu-item
- * @summary A row inside `ds-menu`. Composes leading icon, primary text, optional description, and trailing content.
+ * @summary A row inside `ds-menu`. Has a leading icon, primary text, an optional description, and trailing content.
  * @slot leading - Icon, avatar, or image rendered before the primary text.
  * @slot default - Primary text. Used by `ds-menu` for type-ahead matching.
  * @slot description - Optional secondary line below the primary text.

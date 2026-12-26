@@ -7,11 +7,11 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Stat tile
 
-A compact surface for one prominent metric, its label, and optional supporting detail.
+A compact tile for one prominent metric, its label, and optional supporting detail.
 
 ## How it works
 
-The label identifies the metric, the default slot holds its prominent value, and the optional `hint` slot provides supporting context. The `loading` state replaces the value without changing the tile's surrounding structure.
+The `label` names the metric, `value` is the number shown large, and the optional `hint` adds context. Each one is a property and also a slot, for content that is more than text. The `loading` state replaces the value without changing the tile's surrounding structure.
 
 <ds-tabs value="api">
   <ds-tab slot="tab" value="api">API</ds-tab>

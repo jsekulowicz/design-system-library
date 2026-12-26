@@ -16,7 +16,7 @@ export type DrawerSide = 'start' | 'end';
  * @slot default - Body content. Scrolls when it overflows.
  * @slot footer - Footer content, typically `<ds-button>` actions.
  * @csspart dialog - The native `<dialog>` element.
- * @csspart card - The card surface inside the drawer (forwarded from `ds-card`).
+ * @csspart card - The card inside the drawer (forwarded from `ds-card`).
  * @csspart body - The scrolling body region (forwarded from `ds-card`).
  * @csspart close-button - The header close button.
  * @cssprop [--ds-drawer-height=100dvh] - Height of the drawer and its card. Set this rather than `::part(dialog) { height }`, so the card follows the same height.

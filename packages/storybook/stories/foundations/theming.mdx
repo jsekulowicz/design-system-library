@@ -17,9 +17,9 @@ Component layer   -  ds-button reads --ds-color-accent, not the hex
 
 Every `ds-*` component references semantic tokens exclusively. Changing a semantic token propagates automatically to every component that uses it.
 
-This is the same contract demonstrated in the Tokens foundation page: components consume semantic families (color, shape, motion, layout), while primitives stay implementation detail.
+This is the same contract demonstrated in the Tokens foundation page: components use semantic tokens (color, shape, motion, layout), never primitive ones.
 
-## What is overridable
+## What you can override
 
 <Story of={ThemingStories.OverridableTokens} />
 
@@ -33,6 +33,9 @@ Set overrides on any ancestor element. They cascade into every shadow root via C
 :root {
   --ds-color-accent: #e2341d;
   --ds-color-accent-hover: #c12613;
+  --ds-color-accent-active: #9a1b0c;
+  --ds-color-accent-text: #9a1b0c;
+  --ds-color-accent-subtle: #fbeae7;
   --ds-radius-xs: 12px;
 }
 ```

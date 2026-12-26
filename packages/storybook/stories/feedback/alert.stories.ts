@@ -25,7 +25,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) => html`
     <ds-alert tone=${args['tone']} heading=${args['heading']} ?dismissible=${args['dismissible']}>
-      Expect brittle edges and forthright release notes. Production builds flow through the stable channel only.
+      Preview builds may have bugs. Production builds come from the stable channel only.
     </ds-alert>
   `,
 };

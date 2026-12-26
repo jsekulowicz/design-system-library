@@ -13,7 +13,7 @@ const LEADING_SLOT = 'leading';
 /**
  * @tag ds-progress-bar
  * @summary Horizontal progress indicator with its label and an optional icon on the track.
- * @slot default - The label, drawn on the track in one color that stays legible over both the filled and the empty part.
+ * @slot default - The label, drawn on the track in one color that stays readable over both the filled and the empty part.
  * @slot leading - An icon or badge at the start of the track. Draw it with `currentColor` to match the label.
  * @attr label-align - Where the label sits on the track: `start`, `center` (default) or `end`.
  * @cssprop --ds-progress-color - Any color; the fill keeps its hue and gets a lightness that contrasts with the label. Defaults to `--ds-color-accent`.

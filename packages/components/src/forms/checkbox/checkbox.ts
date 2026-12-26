@@ -12,7 +12,7 @@ const CHECK_16_SOLID_PATH = svg`<path fill-rule="evenodd" d="M12.416 3.376a.75.7
 
 /**
  * @tag ds-checkbox
- * @summary Binary (or indeterminate) input that participates in native forms.
+ * @summary Binary (or indeterminate) input that works in native forms.
  * @slot default - The visible label.
  * @slot description - Replaces the description text, for a message that carries a link.
  * @slot warning - Replaces the warning text, for a message that carries a link.

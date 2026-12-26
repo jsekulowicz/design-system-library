@@ -10,7 +10,7 @@ export interface NavGroupToggleDetail {
 
 /**
  * @tag ds-nav-group
- * @summary Collapsible heading + nested ds-nav-item children. Uses the disclosure pattern. Place it in a list, like ds-nav-item.
+ * @summary Collapsible heading + nested ds-nav-item children. The heading is a button that opens and closes the group. Place it in a list, like ds-nav-item.
  * @slot default - ds-nav-item children.
  * @slot icon - Optional leading icon for the heading. Required when `compact` is set.
  * @event {CustomEvent<NavGroupToggleDetail>} ds-group-toggle - Fires when the user toggles the heading. Detail: `{ expanded: boolean }`.

@@ -7,11 +7,11 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Divider
 
-A hairline separator with a `role="separator"` so assistive tech announces the section break. Horizontal by default; flip to `vertical` for inline meta strings.
+A thin separator with a `role="separator"` so assistive tech announces the section break. Horizontal by default; set `vertical` to separate short pieces of text in a line.
 
 ## How it works
 
-`ds-divider` is a single styled span. It carries vertical breathing room on its own (`--ds-space-3` top and bottom), so you don't have to wrap it in spacer elements. Vertical dividers swap that to inline margins instead.
+`ds-divider` is a single styled span. It has its own vertical space (`--ds-space-3` top and bottom), so you don't have to wrap it in spacer elements. Vertical dividers have that space on the left and right.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -34,12 +34,12 @@ A hairline separator with a `role="separator"` so assistive tech announces the s
       <ul>
         <li>Use a divider to separate <em>peers</em> - sections of the same hierarchy. Don't use one to mark a sub-section break, that's what spacing is for.</li>
         <li>Use the built-in spacing. If a divider feels crowded, adjust the spacing around it.</li>
-        <li>Reach for <code>orientation="vertical"</code> only inline - meta strings, toolbars, breadcrumb-like navs.</li>
+        <li>Use <code>orientation="vertical"</code> only inside a line - short pieces of text, toolbars, breadcrumb-like navigation.</li>
       </ul>
       <h3>Don't</h3>
       <ul>
         <li>Don't stack a divider directly on top of another component's border - they'll read as a double rule.</li>
-        <li>Don't use multiple dividers in close succession to create boxes; reach for <code>ds-card</code>.</li>
+        <li>Don't use multiple dividers in close succession to create boxes; use <code>ds-card</code>.</li>
       </ul>
       <h3>Accessibility</h3>
       <ul>

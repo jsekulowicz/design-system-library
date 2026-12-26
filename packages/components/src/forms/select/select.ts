@@ -47,8 +47,8 @@ export interface SelectOption {
  * @csspart hint - The optional note shown above the options inside the listbox.
  * @csspart option - Each individual option item.
  * @csspart tile - Each selected option's tile when `multiple`, to match tiles whose slotted content brings its own look.
- * @cssprop [--ds-select-tile-height=28px] - Height of each selected tile when `multiple`, for tiles whose slotted content is taller than text. The trigger, the `max-lines` cap and the overflow count all follow it.
- * @slot leading - A leading adornment for the trigger.
+ * @cssprop [--ds-select-tile-height=28px] - Height of each selected tile when `multiple`, for tiles whose slotted content is taller than text. The trigger, the `max-lines` limit and the overflow count all follow it.
+ * @slot leading - Icon or other content before the value in the trigger.
  * @slot option:{value} - Replaces an option's label in the listbox.
  * @slot selected:{value} - Replaces the selected option's label in the trigger.
  * @slot tile:{value} - Replaces a selected tile's label when `multiple`.

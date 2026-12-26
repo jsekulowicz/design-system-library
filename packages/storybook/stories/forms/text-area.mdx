@@ -7,11 +7,11 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # TextArea
 
-Multi-line text input. Shares the look, label/description/error, and form participation of `ds-text-field`, with a `rows` prop that sets the height to exactly that many rows.
+Multi-line text input. Shares the look, label/description/error, and form behavior of `ds-text-field`, with a `rows` prop that sets the height to exactly that many rows.
 
 ## How it works
 
-A native `<textarea>` in shadow DOM. Label, description, and error are part of the component, and it participates in native forms via `ElementInternals`.
+A native `<textarea>` in shadow DOM. Label, description, and error are part of the component, and it works as a native form field through `ElementInternals`.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -39,7 +39,7 @@ A native `<textarea>` in shadow DOM. Label, description, and error are part of t
       <h3>Don't</h3>
       <ul>
         <li>Don't use for single-line values - use <code>ds-text-field</code>.</li>
-        <li>Don't rely on placeholder text in lieu of a label - placeholders vanish on input.</li>
+        <li>Don't rely on placeholder text instead of a label - placeholders vanish on input.</li>
         <li>Don't set a tiny <code>rows</code> for content you expect to be long; give people room to read what they wrote.</li>
       </ul>
       <h3>Accessibility</h3>

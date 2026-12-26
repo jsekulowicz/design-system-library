@@ -34,7 +34,7 @@ import type {
  * @csspart scroller - The horizontally scrollable calendar viewport.
  * @csspart tooltip - The floating tooltip container. Rendered in the Popover API top layer and positioned against the active data point with CSS anchor positioning, so ancestor overflow cannot clip it.
  * @cssprop [--ds-point-tooltip-min-width=8rem] - Minimum tooltip width.
- * @cssprop [--ds-point-tooltip-max-width=18rem] - Maximum tooltip width before the viewport cap applies.
+ * @cssprop [--ds-point-tooltip-max-width=18rem] - Maximum tooltip width before the viewport limits it.
  * @csspart legend - The value intensity legend.
  * @cssprop [--ds-heatmap-cell-radius=var(--ds-radius-xs)] - Corner radius of the day cells and the legend cells.
  */

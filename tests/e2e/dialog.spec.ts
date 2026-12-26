@@ -22,7 +22,7 @@ test.describe('ds-dialog sizing', () => {
 
   test('caps the card at --ds-dialog-max-height, not just the dialog', async ({ page }) => {
     await page.goto(cappedStory);
-    await openDialog(page, 'Open capped dialog');
+    await openDialog(page, 'Open low dialog');
 
     const metrics = await measure(page);
     expect(metrics.dialogHeight).toBeCloseTo(320, 1);
@@ -34,7 +34,7 @@ test.describe('ds-dialog sizing', () => {
     page,
   }) => {
     await page.goto(cappedStory);
-    await openDialog(page, 'Open capped dialog');
+    await openDialog(page, 'Open low dialog');
     await page.addStyleTag({
       content: 'ds-dialog::part(card) { max-height: 200px } ds-dialog::part(body) { opacity: 0.5 }',
     });

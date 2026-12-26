@@ -21,13 +21,13 @@ const DEFAULT_DURATION_BY_TONE: Record<ToastTone, number> = {
 
 /**
  * @tag ds-toast
- * @summary Transient notification rendered inside a `ds-toast-stack`. Auto-dismisses on a tone-aware timer; pauses on hover and focus.
+ * @summary Short-lived notification rendered inside a `ds-toast-stack`. Auto-dismisses on a tone-aware timer; pauses on hover and focus.
  * @slot default - Body text.
  * @slot actions - Optional action row (e.g. an Undo button).
  * @csspart toast - The internal toast container.
  * @csspart title - The heading, when one is set.
  * @csspart close-button - The dismiss button, when `dismissible` is set.
- * @cssprop --ds-toast-bg - Toast surface fill. Defaults to --ds-color-bg-subtle.
+ * @cssprop --ds-toast-bg - Toast background. Defaults to --ds-color-bg-subtle.
  * @event {CustomEvent<ToastDismissDetail>} ds-dismiss - Fires when the toast is removed. Detail: `{ reason: 'timeout' | 'user' | 'programmatic' }`.
  */
 export class DsToast extends DsElement {

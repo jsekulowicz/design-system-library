@@ -11,7 +11,7 @@ PopoverButton opens a neutral, anchored panel from a button. Use it for compact 
 
 ## How it works
 
-PopoverButton provides a default button or accepts a custom trigger through the `trigger` slot. The default slot contains the panel content. The component manages positioning, disclosure state, outside-click dismissal, Escape dismissal, and focus return while leaving the panel's content and semantics to the consumer.
+PopoverButton provides a default button or accepts a custom trigger through the `trigger` slot. The default slot contains the panel content. The component positions the panel, tracks whether it is open, closes it on Escape or an outside click, and returns focus to the trigger. The content of the panel and its semantics are up to you.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -46,7 +46,7 @@ PopoverButton provides a default button or accepts a custom trigger through the 
         <li>Don't rely on the popover to provide roles or labels for its slotted content.</li>
       </ul>
       <h3>Accessibility</h3>
-      <p>The trigger exposes disclosure state through <code>aria-expanded</code>. It does not set <code>aria-controls</code>, because the panel is inside the component's shadow DOM and an id cannot be referenced from outside it. Escape closes the panel and returns focus to the trigger. Clicking outside also closes it. Because the component does not impose a role or focus model on the panel, consumers must provide semantic structure, accessible names, and a logical tab order for slotted content.</p>
+      <p>The trigger tells screen readers whether the panel is open through <code>aria-expanded</code>. It does not set <code>aria-controls</code>, because the panel is inside the component's shadow DOM and an id cannot be referenced from outside it. Escape closes the panel and returns focus to the trigger. Clicking outside also closes it. Because the component does not impose a role or focus model on the panel, consumers must provide semantic structure, accessible names, and a logical tab order for slotted content.</p>
     </ds-tab-panel>
 
 </ds-tabs>

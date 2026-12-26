@@ -36,7 +36,7 @@ import type { PieChartDatum, PieChartSliceDetail, PieRenderContext, PieSlice } f
  * @csspart slice - Each focusable slice group.
  * @csspart tooltip - The floating tooltip container. Rendered in the Popover API top layer and positioned against the active data point with CSS anchor positioning, so ancestor overflow cannot clip it.
  * @cssprop [--ds-point-tooltip-min-width=8rem] - Minimum tooltip width.
- * @cssprop [--ds-point-tooltip-max-width=14rem] - Maximum tooltip width before the viewport cap applies.
+ * @cssprop [--ds-point-tooltip-max-width=14rem] - Maximum tooltip width before the viewport limits it.
  * @csspart legend - The legend wrapper.
  * @csspart loading - Loading overlay rendered when `loading` is true.
  * @csspart center - The donut center container.

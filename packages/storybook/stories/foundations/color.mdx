@@ -15,13 +15,13 @@ All semantic color tokens, grouped by role. Toggle the dark-theme switch in the 
 
 <Story of={ColorStories.SemanticPalette} />
 
-### Surface tokens
+### Background tokens
 
-`bg`, `bg-subtle`, and `bg-muted` form a stack of three surfaces you can layer - base page, raised card, pressed state. `bg-inverse` is for reversals: a dark panel on a light page, or a tooltip. `backdrop` dims the page behind a dialog or a drawer.
+`bg`, `bg-subtle`, and `bg-muted` are three backgrounds you can layer - base page, raised card, pressed state. `bg-inverse` is for reversals: a dark panel on a light page, or a tooltip. `backdrop` dims the page behind a dialog or a drawer.
 
 ### Text tokens
 
-`fg` is always the highest-contrast choice and should be used for the primary content in any context. `fg-muted` reads secondary information without competing visually. `fg-subtle` is strictly for disabled or decorative copy - it does not pass WCAG AA at body sizes.
+`fg` is always the highest-contrast choice and should be used for the primary content in any context. `fg-muted` reads secondary information without competing visually. `fg-subtle` is for disabled text and minor details. All three pass WCAG AA on `bg`.
 
 ### Accent tokens
 
@@ -29,19 +29,19 @@ All semantic color tokens, grouped by role. Toggle the dark-theme switch in the 
 
 ### Border & focus tokens
 
-`border` is semi-transparent so it adapts gracefully to any surface. `border-strong` is opaque and higher-contrast for inputs and modals. The `focus` token is the only one used for keyboard accessibility signals - it must always be visible and must never be overridden by component styles.
+`border` is semi-transparent so it works on any background. `border-strong` is opaque and higher-contrast for inputs and modals. The `focus` token is the only one used for keyboard accessibility signals - it must always be visible and must never be overridden by component styles.
 
 ### Status tokens
 
-Each status color comes with a `subtle` tinted-background companion. Pair them: `success` text on `success-subtle` background, `danger` text on `danger-subtle` background. Avoid placing `success`/`warning`/`danger` on a plain `bg` background - the contrast varies too much across themes.
+Each status color has four tokens. `success`, `warning` and `danger` are solid fills, and the matching `-fg` token is the text color on them. `-subtle` is the tinted background. `-text` is the text color on that tint or on `bg`. Do not use the fill tokens as text colors: they do not have enough contrast in the dark theme.
 
 ### Chart colors
 
-Six distinct hues tuned to remain legible side-by-side and to maintain relative contrast across light and dark themes. Always use them in order (1 → 6) so sequential charts are consistent across the product.
+Eight colors that are easy to tell apart next to each other in both themes. The chart components pick them for you, in the order 1, 3, 2, 4, 5, 6, 7, 8, so that similar colors are not neighbors.
 
-## Approved pairings
+## Color pairs that work together
 
-Only pair foreground and background tokens that the system explicitly defines as compatible. Improvised combinations may fail contrast requirements in one or both themes.
+Use these pairs of text and background tokens. Other combinations may not have enough contrast in one or both themes.
 
 <Story of={ColorStories.UsagePairings} />
 

@@ -8,7 +8,7 @@ import type { ValueChangeDetail } from '../../events.js';
  * @tag ds-tab
  * @summary Individual tab trigger inside a ds-tabs tablist.
  * @slot default - Tab label content.
- * @csspart tab - The inner tab surface.
+ * @csspart tab - The inner tab element.
  */
 export class DsTab extends DsElement {
   static override styles = [...DsElement.styles, tabStyles];

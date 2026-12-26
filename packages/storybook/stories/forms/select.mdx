@@ -7,7 +7,7 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Select
 
-Native-feeling dropdown supporting single or multi-select. Options are provided declaratively via the `options` property.
+Native-feeling dropdown supporting single or multi-select. Pass the choices through the `options` property.
 
 ## How it works
 
@@ -26,8 +26,8 @@ In a form, a single select submits its `value` under its `name`. With `multiple`
       <Controls of={SelectStories.Playground} />
       <ComponentApi tag="ds-select" />
       <h3>ds-select-option</h3>
-      <p>The row element <code>ds-select</code> renders for each option. It composes four slots - <code>leading</code>, primary text (default), <code>description</code>, and <code>trailing</code> - and reflects <code>selected</code>, <code>active</code>, and <code>disabled</code> via attributes. The same element backs <code>ds-searchable-select</code>.</p>
-      <p>Internal: <code>ds-select-option</code> is registered transitively when you import <code>@jsekulowicz/ds-components/select/define</code>, but it isn't part of the public API surface - consumers don't author it directly. Documented here so the option visuals (slot shape, ARIA, keyboard highlight) live next to the component that uses them.</p>
+      <p>The row element <code>ds-select</code> renders for each option. It has four slots - <code>leading</code>, primary text (default), <code>description</code>, and <code>trailing</code> - and reflects <code>selected</code>, <code>active</code>, and <code>disabled</code> via attributes. The same element backs <code>ds-searchable-select</code>.</p>
+      <p>Internal: <code>ds-select-option</code> is registered when you import <code>@jsekulowicz/ds-components/select/define</code>, but it isn't part of the public API - don't write it in your own markup. Documented here so the option visuals (slot shape, ARIA, keyboard highlight) live next to the component that uses them.</p>
       <ComponentApi tag="ds-select-option" includeProperties />
     </ds-tab-panel>
 
@@ -54,8 +54,8 @@ In a form, a single select submits its `value` under its `name`. With `multiple`
       <h3>Accessibility</h3>
       <ul>
         <li><code>role="combobox"</code> on the trigger, <code>role="listbox"</code> on the popover.</li>
-        <li>Keyboard: <code>Space</code> / <code>Enter</code> opens; arrow keys move the active option; <code>Esc</code> closes.</li>
-        <li>Focus is trapped inside the popover while open.</li>
+        <li>Keyboard: <code>Space</code>, <code>Enter</code> or <code>ArrowDown</code> opens; arrow keys move the active option; <code>Esc</code> closes.</li>
+        <li>Focus stays on the trigger while the list is open; <code>aria-activedescendant</code> points at the active option.</li>
       </ul>
       <h3>Differences from a native select</h3>
       <ul>

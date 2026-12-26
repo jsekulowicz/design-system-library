@@ -7,11 +7,11 @@ import '@jsekulowicz/ds-components/tabs/define';
 
 # Button
 
-Primary, unambiguous action trigger. One per surface for the default path; everything else is secondary or ghost.
+Triggers an action. Use one primary button per view for the main action; make the others secondary or ghost.
 
 ## How it works
 
-A native `<button>` lives in shadow DOM, styled via `::part(button)`. Slots for `leading` / `trailing` adornments. `type="submit"` walks up to the closest `<form>` via `requestSubmit()` so it participates in native validation.
+A native `<button>` lives in shadow DOM, styled via `::part(button)`. The `leading` and `trailing` slots hold icons. `type="submit"` submits the closest `<form>` with `requestSubmit()`, so the browser validates the fields first.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -40,7 +40,7 @@ A native `<button>` lives in shadow DOM, styled via `::part(button)`. Slots for 
       </div>
       <h3>Do</h3>
       <ul>
-        <li>Use one <code>primary</code> per surface - the clearest next step for the user.</li>
+        <li>Use one <code>primary</code> per view - the clearest next step for the user.</li>
         <li>Use <code>ghost</code> for low-emphasis actions that live among other content.</li>
         <li>Use <code>square</code> for icon-only buttons in toolbars, collapsed navigation, and compact controls.</li>
         <li>Pair <code>loading</code> with <code>loading-label</code> ("Saving...") so the label still communicates progress. The button reserves the wider of the two labels, so toggling <code>loading</code> never reflows the row.</li>
@@ -50,13 +50,13 @@ A native `<button>` lives in shadow DOM, styled via `::part(button)`. Slots for 
         <li>Don't stack two <code>primary</code> buttons in the same action row.</li>
         <li>Don't use <code>square</code> for text buttons; it is only for icon-only controls with an accessible label.</li>
         <li>Don't use <code>danger</code> for destructive-but-recoverable actions - reserve it for irreversible ones.</li>
-        <li>Don't disable without explanation. Prefer keeping it enabled and surfacing the error.</li>
+        <li>Don't disable without explanation. Prefer keeping it enabled and showing the error.</li>
       </ul>
       <h3>Accessibility</h3>
       <ul>
         <li><code>aria-busy</code> reflects <code>loading</code>.</li>
         <li>A toggle sets <code>aria-pressed</code> to <code>true</code> or <code>false</code>; it lands on the internal <code>&lt;button&gt;</code>. Pair it with a visible change such as <code>secondary</code> off and <code>primary</code> on, so the state never rests on color alone.</li>
-        <li>The idle/loading label twins are mutually <code>aria-hidden</code>, so only one is ever announced.</li>
+        <li>The normal and the loading label are both in the DOM, but one of them always has <code>aria-hidden</code>, so only one is announced.</li>
         <li>The spinner keeps animating under <code>prefers-reduced-motion</code>, at roughly half speed - it is status feedback, not decoration.</li>
         <li>Disabled + loading prevent <code>ds-click</code> from firing.</li>
         <li>Focus ring uses <code>:focus-visible</code>; never suppressed.</li>

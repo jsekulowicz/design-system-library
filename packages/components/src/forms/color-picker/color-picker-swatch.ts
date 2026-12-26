@@ -9,7 +9,7 @@ import type { ValueChangeDetail } from '../../events.js';
  * @tag ds-color-picker-swatch
  * @summary Preset color swatch used inside ds-color-picker.
  * @event {CustomEvent<ValueChangeDetail>} ds-color-picker-swatch-select - Fires when the swatch is activated.
- * @csspart swatch - The swatch host surface.
+ * @csspart swatch - The swatch itself.
  */
 export class DsColorPickerSwatch extends DsElement {
   static override styles = [...DsElement.styles, colorPickerSwatchStyles];

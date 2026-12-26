@@ -55,13 +55,13 @@ The `collapsed` attribute is consumer-owned. Toggle it from outside (a button, a
       <h3>Don't</h3>
       <ul>
         <li>Don't change <code>collapsed</code> automatically based on viewport - let the user choose.</li>
-        <li>Don't put primary CTAs in the sidenav footer; reserve it for low-priority links (help, sign-out, theme).</li>
+        <li>Don't put primary buttons in the sidenav footer; reserve it for low-priority links (help, sign-out, theme).</li>
       </ul>
       <h3>Accessibility</h3>
       <ul>
         <li>Renders <code>&lt;nav aria-label="Secondary"&gt;</code> by default - override via the <code>label</code> attribute.</li>
         <li>In collapsed mode, item labels are visually clipped but remain in the accessibility tree, so screen readers still announce them.</li>
-        <li><code>ds-nav-group</code> uses the disclosure pattern: heading is a <code>&lt;button&gt;</code> with <code>aria-expanded</code>.</li>
+        <li><code>ds-nav-group</code> can be opened and closed: its heading is a <code>&lt;button&gt;</code> with <code>aria-expanded</code>.</li>
       </ul>
     </ds-tab-panel>
 
