@@ -25,7 +25,6 @@ export class DsForm extends DsElement {
   @property({ attribute: 'title' }) header = '';
 
   #form: HTMLFormElement | null = null;
-  readonly #invalidFields = new Set<EventTarget>();
 
   override connectedCallback(): void {
     super.connectedCallback();
@@ -48,16 +47,11 @@ export class DsForm extends DsElement {
   };
 
   #onInvalid = (event: Event): void => {
-    const field = event.target;
-    if (!field) {
-      return;
-    }
-    if (this.#invalidFields.has(field)) {
-      this.#invalidFields.clear();
-    }
-    this.#invalidFields.add(field);
-    if (this.#invalidFields.size === 1) {
-      setTimeout(() => this.#invalidFields.clear());
+    const form = event.currentTarget as HTMLFormElement;
+    const firstInvalid = Array.from(form.elements).find(
+      (field) => form.contains(field) && field.matches(':invalid:not(fieldset)'),
+    );
+    if (event.target === firstInvalid) {
       this.emit('ds-invalid', { detail: null });
     }
   };
