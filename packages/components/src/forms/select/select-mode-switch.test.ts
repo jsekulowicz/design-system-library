@@ -26,6 +26,20 @@ describe.each(['ds-select', 'ds-searchable-select'])('<%s> switched between one 
     expect(el.submittedValue).toBe('red');
   });
 
+  it('keeps its first value when multiple is turned off before the options load', async () => {
+    const el = await mount<DsSelect | DsSearchableSelect>(
+      `<${tag} label="Colors" name="colors" multiple values='["red","green"]'></${tag}>`,
+    );
+
+    el.multiple = false;
+    await el.updateComplete;
+    el.options = [{ value: 'red', label: 'Red' }];
+    await el.updateComplete;
+
+    expect(el.value).toBe('red');
+    expect(el.submittedValue).toBe('red');
+  });
+
   it('keeps its one value as the first of many once multiple is turned on', async () => {
     const el = await mountSelect('value="green"');
 
