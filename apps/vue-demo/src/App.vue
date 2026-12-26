@@ -27,19 +27,15 @@ function onSubmit(event: CustomEvent<{ data: FormData }>) {
       </h1>
     </header>
 
-    <ds-form summary="New invoice" @ds-submit="onSubmit">
-      <ds-field label="Client">
-        <ds-text-field name="client" required></ds-text-field>
-      </ds-field>
-      <ds-field label="Amount (PLN)">
-        <ds-text-field name="amount" type="number" required></ds-text-field>
-      </ds-field>
-      <ds-checkbox name="priority">Flag as priority</ds-checkbox>
-      <div slot="actions">
-        <ds-button variant="ghost" type="reset">Reset</ds-button>
-        <ds-button variant="primary" type="submit">Issue</ds-button>
-      </div>
-    </ds-form>
+    <form>
+      <ds-form title="New invoice" @ds-submit="onSubmit">
+        <ds-text-field label="Client" name="client" required></ds-text-field>
+        <ds-text-field label="Amount (PLN)" name="amount" type="number" required></ds-text-field>
+        <ds-checkbox name="priority">Flag as priority</ds-checkbox>
+        <ds-button slot="actions" variant="ghost" type="reset">Reset</ds-button>
+        <ds-button slot="actions" variant="primary" type="submit">Issue</ds-button>
+      </ds-form>
+    </form>
 
     <pre
       v-if="submitted"
