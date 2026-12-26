@@ -56,7 +56,7 @@ export const cardStyles = css`
     display: flex;
     justify-content: flex-start;
   }
-  @container (max-width: ${belowTabletBreakpoint}) {
+  @media (max-width: ${belowTabletBreakpoint}) {
     .actions {
       justify-content: flex-end;
     }

@@ -13,7 +13,7 @@ export type CardOrientation = 'vertical' | 'horizontal';
  * @slot eyebrow - Short classifier above the title.
  * @slot title - Heading content.
  * @slot default - Body content.
- * @slot actions - Buttons or links for the card, aligned to the end while the card is narrower than the tablet breakpoint.
+ * @slot actions - Buttons or links for the card, aligned to the start, and to the end in windows below the tablet breakpoint.
  * @slot footer - Closing content below the actions, such as meta information.
  * @csspart card - The outer container element.
  * @csspart body - The body wrapper that holds the default slot.
