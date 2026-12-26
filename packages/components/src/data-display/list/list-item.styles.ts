@@ -5,8 +5,7 @@ export const listItemStyles = css`
     display: block;
   }
   [part='item'] {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
     align-items: center;
     gap: var(--ds-space-3);
     padding: var(--ds-space-2) var(--ds-space-3);
@@ -26,6 +25,7 @@ export const listItemStyles = css`
     display: none;
   }
   .content {
+    flex: 1;
     min-width: 0;
     display: flex;
     align-items: center;
