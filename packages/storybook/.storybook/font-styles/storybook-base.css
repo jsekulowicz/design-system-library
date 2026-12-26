@@ -9,6 +9,11 @@ body {
   padding: var(--ds-space-6, 1.5rem);
 }
 
+:not(pre) > code {
+  font-family: var(--ds-font-mono);
+  font-size: 0.875em;
+}
+
 .ds-api-table {
   width: 100%;
   border-collapse: collapse;
