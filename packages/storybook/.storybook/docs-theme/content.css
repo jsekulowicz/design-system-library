@@ -104,7 +104,30 @@ p,
     padding-block: var(--ds-space-4) var(--ds-space-8) !important;
   }
 
+  .sbdocs ds-tab-panel pre:not(.sb-story *, .sbdocs-preview *) > code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .sbdocs.sbdocs-content {
     padding-inline: var(--ds-space-4) !important;
   }
+}
+
+.sbdocs ds-tab-panel pre:not(.sb-story *) {
+  overflow-x: auto;
+}
+
+.sbdocs ds-tab-panel :is(p, li, .ds-doc-paragraph):not(.sb-story *) {
+  overflow-wrap: anywhere;
+}
+
+.sbdocs ds-tab-panel :is(p, li, .ds-doc-paragraph) code:not(.sb-story *) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sbdocs ds-tab-panel > ds-tabs::part(tablist) {
+  flex-wrap: wrap;
 }
