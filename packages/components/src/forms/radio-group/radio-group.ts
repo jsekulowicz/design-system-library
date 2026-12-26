@@ -4,7 +4,7 @@ import { property, queryAssignedElements } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow, findFieldMessageId } from '../../shared/form-field.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
-import { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import { GroupMemberTracker } from '../../shared/group-members.js';
 import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValueChangeDetail } from '../../events.js';
 import { findCheckedRadio, findRadioForKey, getRadioValue, wireRadios, type RadioEl } from './radio-wiring.js';
@@ -142,10 +142,10 @@ export class DsRadioGroup extends DsElement {
     }
   }
 
-  readonly #disabledTracker = new GroupDisabledTracker();
+  readonly #memberTracker = new GroupMemberTracker();
 
   #wireRadios(syncChecked: boolean): void {
-    wireRadios(this._radios, this, this.#disabledTracker, syncChecked);
+    wireRadios(this._radios, this, this.#memberTracker, syncChecked);
   }
 
   #onKeydown = (event: KeyboardEvent): void => {

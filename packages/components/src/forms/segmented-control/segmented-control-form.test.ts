@@ -76,6 +76,23 @@ describe('the segmented control in a form', () => {
     expect(getGroup(el).getAttribute('aria-required')).toBe('true');
   });
 
+  it('moves focus past a disabled choice and omits its value when the form requires a selection', async () => {
+    const setValidity = vi.spyOn(DsSegmentedControl.prototype, 'setValidity');
+    const el = await mountControl('required value="off"');
+    el.options = [
+      { value: 'off', label: 'Off', disabled: true },
+      { value: 'light', label: 'Light' },
+    ];
+    await el.updateComplete;
+    await settleSegments();
+
+    expect(el.submittedValue).toBeNull();
+    expect(setValidity.mock.lastCall?.[0]).toEqual({ valueMissing: true });
+    expect(setValidity.mock.lastCall?.[2]).toBe(getSegmentButton(el, 1));
+    expect(getSegmentButton(el, 0).getAttribute('aria-checked')).toBe('false');
+    expect(getSegmentButton(el, 1).tabIndex).toBe(0);
+  });
+
   it('is already valid when ds-change fires for a click on an option', async () => {
     const setValidity = vi.spyOn(DsSegmentedControl.prototype, 'setValidity');
     const el = await mountControl('required');

@@ -46,6 +46,7 @@ describe.each(['ds-select', 'ds-searchable-select'])('<%s> with multiple in a fo
     await el.updateComplete;
 
     el.formResetCallback();
+    expect(readSubmittedEntries(el)).toEqual(['red']);
     await el.updateComplete;
 
     expect(el.values).toEqual(['red']);

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mountInForm, submitAndRead, waitForControlsToSettle } from './form-scope.js';
 
-const REQUIRED_GROUP = `<ds-checkbox-group label="Field" name="field" required>
+const REQUIRED_GROUP = `<ds-checkbox-group label="Field" error="Choose one." name="field" required>
   <ds-checkbox checkbox-value="alpha" checked>Alpha</ds-checkbox><ds-checkbox checkbox-value="beta">Beta</ds-checkbox>
 </ds-checkbox-group>`;
 
@@ -24,5 +24,13 @@ test.describe('a required checkbox group whose only checked box goes away', () =
     await waitForControlsToSettle(page);
 
     expect(await submitAndRead(page)).toEqual({ blocked: true, entries: [] });
+    await expect(page.getByText('Choose one.')).toBeVisible();
+
+    await page
+      .locator('ds-checkbox')
+      .first()
+      .evaluate((box) => box.removeAttribute('disabled'));
+    await expect(page.getByText('Choose one.')).toHaveCount(0);
+    expect(await submitAndRead(page)).toEqual({ blocked: false, entries: ['alpha'] });
   });
 });

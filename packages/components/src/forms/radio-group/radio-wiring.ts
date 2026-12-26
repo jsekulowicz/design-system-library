@@ -1,4 +1,4 @@
-import type { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import type { GroupMemberTracker } from '../../shared/group-members.js';
 import { resolveRovingTarget } from '../../shared/roving-focus.js';
 
 export type RadioEl = HTMLElement & {
@@ -36,30 +36,18 @@ function findTabStopIndex(radios: RadioEl[], value: string): number {
   return radios.findIndex((radio) => !radio.hasAttribute('disabled'));
 }
 
-function toggleAttribute(radio: RadioEl, name: string, present: boolean): void {
-  if (present) {
-    radio.setAttribute(name, '');
-  } else {
-    radio.removeAttribute(name);
-  }
-}
-
 export function wireRadios(
   radios: RadioEl[],
   group: RadioGroupState,
-  disabledTracker: GroupDisabledTracker,
+  memberTracker: GroupMemberTracker,
   syncChecked: boolean,
 ): void {
-  radios.forEach((radio) => disabledTracker.sync(radio, group.disabled));
+  radios.forEach((radio) => memberTracker.sync(radio, group));
   const tabStopIndex = findTabStopIndex(radios, group.value);
   radios.forEach((radio, index) => {
-    if (group.name) {
-      radio.setAttribute('name', group.name);
-    }
-    toggleAttribute(radio, 'required', group.required);
     radio.tabStop = index === tabStopIndex;
     if (syncChecked) {
-      toggleAttribute(radio, 'checked', getRadioValue(radio) === group.value);
+      radio.toggleAttribute('checked', getRadioValue(radio) === group.value);
     }
   });
 }

@@ -4,7 +4,7 @@ import { property, queryAssignedElements } from 'lit/decorators.js';
 import { DsElement } from '@jsekulowicz/ds-core';
 import { formFieldStyles, renderHighestPriorityMessageRow, findFieldMessageId } from '../../shared/form-field.js';
 import { fieldGroupStyles } from '../../shared/field-group.styles.js';
-import { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import { GroupMemberTracker } from '../../shared/group-members.js';
 import { OwnInvalidTracker } from '../../shared/own-invalid.js';
 import type { ValuesChangeDetail } from '../../events.js';
 import { findCheckedValues, getCheckboxValue, wireCheckboxes, type CheckboxEl } from './checkbox-wiring.js';
@@ -39,7 +39,7 @@ export class DsCheckboxGroup extends DsElement {
 
   @queryAssignedElements({ selector: 'ds-checkbox' }) private _checkboxes!: CheckboxEl[];
 
-  readonly #disabledTracker = new GroupDisabledTracker();
+  readonly #memberTracker = new GroupMemberTracker();
   #defaultValue: string[] | null = null;
   #checkedNeedsResync = false;
   readonly #ownInvalid = new OwnInvalidTracker(this);
@@ -69,7 +69,11 @@ export class DsCheckboxGroup extends DsElement {
     const resync = changed.has('value') || this.#checkedNeedsResync;
     this.#checkedNeedsResync = false;
     this.#wireCheckboxes(resync);
-    if (changed.has('value') && this.value.length > 0) {
+    this.syncValidity();
+  }
+
+  syncValidity(): void {
+    if (this.#hasEnabledSelection() || !this.required) {
       this.#ownInvalid.hideOwn();
     }
   }
@@ -81,8 +85,12 @@ export class DsCheckboxGroup extends DsElement {
     this.#ownInvalid.hideOwn();
   }
 
+  #hasEnabledSelection(): boolean {
+    return this._checkboxes.some((box) => box.checked && !box.disabled);
+  }
+
   showValidity(): void {
-    if (this.required && !this._checkboxes.some((el) => el.checked === true)) {
+    if (this.required && !this.#hasEnabledSelection()) {
       this.#ownInvalid.show();
     }
   }
@@ -121,7 +129,7 @@ export class DsCheckboxGroup extends DsElement {
   }
 
   #wireCheckboxes(syncChecked: boolean): void {
-    wireCheckboxes(this._checkboxes, this, this.#disabledTracker, syncChecked);
+    wireCheckboxes(this._checkboxes, this, this.#memberTracker, syncChecked);
   }
 
   #onCheckboxChange = (event: Event): void => {

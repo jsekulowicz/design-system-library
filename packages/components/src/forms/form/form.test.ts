@@ -65,6 +65,16 @@ describe('<ds-form>', () => {
     expect(invalids).toHaveLength(2);
   });
 
+  it('reports both failed checks when code checks the same fields twice in one task', async () => {
+    const { form, host } = await mountForm('<input required /><input required />');
+    const invalids = recordEvents(host, 'ds-invalid');
+
+    form.checkValidity();
+    form.reportValidity();
+
+    expect(invalids).toHaveLength(2);
+  });
+
   it('stops listening to the form once it leaves it', async () => {
     const { form, host } = await mountForm('<input name="city" value="Oslo" />');
     const submits = recordEvents(host, 'ds-submit');

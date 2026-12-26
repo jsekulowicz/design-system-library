@@ -86,11 +86,11 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
   }
 
   #findSelectedOption(): SegmentedControlOption | undefined {
-    return this.options.find((option) => option.value === this.value);
+    return this.options.find((option) => !option.disabled && option.value === this.value);
   }
 
   get #tabStopIndex(): number {
-    const selected = this.options.findIndex((option) => option.value === this.value);
+    const selected = this.options.findIndex((option) => !option.disabled && option.value === this.value);
     if (selected >= 0) {
       return selected;
     }
@@ -136,7 +136,7 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
 
   #renderSegment(option: SegmentedControlOption, index: number): TemplateResult {
     return renderSegment(option, {
-      selected: option.value === this.value,
+      selected: !option.disabled && option.value === this.value,
       tabStop: index === this.#tabStopIndex,
       disabled: this.disabled || option.disabled === true,
       small: this.small,

@@ -190,6 +190,7 @@ export class DsSearchableSelect extends FormControlMixin(DsElement) {
       return;
     }
     this.values = readDefaultValues(this);
+    syncValueWithValues(this);
   }
 
   override firstUpdated(): void {

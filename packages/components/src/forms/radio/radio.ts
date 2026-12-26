@@ -53,7 +53,7 @@ export class DsRadio extends FormControlMixin(DsElement) {
     if (changed.has('checked') || changed.has('radioValue')) {
       this.#submitValueWhileChecked();
     }
-    if (changed.has('checked') && this.checked) {
+    if (this.checked && (changed.has('checked') || changed.has('name'))) {
       this.#uncheckSiblings();
     }
     if (['checked', 'required', 'name'].some((name) => changed.has(name))) {

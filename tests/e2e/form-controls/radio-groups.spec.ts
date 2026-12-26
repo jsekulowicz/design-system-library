@@ -13,6 +13,25 @@ test.describe('ds-radio groups that follow the form a radio belongs to', () => {
     expect(await submitAndRead(page)).toEqual({ blocked: false, entries: ['outside'] });
   });
 
+  test('keeps only the incoming checked radio when it joins a group with a selection', async ({ page }) => {
+    await mountInForm(
+      page,
+      'form',
+      `
+      <ds-radio name="other" radio-value="alpha" checked>Alpha</ds-radio>
+      <ds-radio name="field" radio-value="beta" checked>Beta</ds-radio>
+    `,
+    );
+
+    await page
+      .locator('ds-radio')
+      .first()
+      .evaluate((radio) => radio.setAttribute('name', 'field'));
+    await waitForControlsToSettle(page);
+
+    expect(await submitAndRead(page)).toEqual({ blocked: false, entries: ['alpha'] });
+  });
+
   test('blocks the submit again once the checked radio of a required group gets another name', async ({ page }) => {
     await mountInForm(
       page,

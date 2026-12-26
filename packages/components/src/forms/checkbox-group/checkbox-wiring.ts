@@ -1,6 +1,11 @@
-import type { GroupDisabledTracker } from '../../shared/group-disabled.js';
+import type { GroupMemberTracker } from '../../shared/group-members.js';
 
-export type CheckboxEl = HTMLElement & { checked?: boolean; checkboxValue?: string; syncValidity?: () => void };
+export type CheckboxEl = HTMLElement & {
+  checked?: boolean;
+  disabled?: boolean;
+  checkboxValue?: string;
+  syncValidity?: () => void;
+};
 
 interface CheckboxGroupState {
   name: string;
@@ -18,28 +23,16 @@ export function findCheckedValues(boxes: CheckboxEl[]): string[] {
   return checked.map(getCheckboxValue).filter(Boolean);
 }
 
-function toggleAttribute(box: CheckboxEl, name: string, present: boolean): void {
-  if (present) {
-    box.setAttribute(name, '');
-  } else {
-    box.removeAttribute(name);
-  }
-}
-
 export function wireCheckboxes(
   boxes: CheckboxEl[],
   group: CheckboxGroupState,
-  disabledTracker: GroupDisabledTracker,
+  memberTracker: GroupMemberTracker,
   syncChecked: boolean,
 ): void {
   boxes.forEach((box) => {
-    if (group.name) {
-      box.setAttribute('name', group.name);
-    }
-    toggleAttribute(box, 'required', group.required);
-    disabledTracker.sync(box, group.disabled);
+    memberTracker.sync(box, group);
     if (syncChecked) {
-      toggleAttribute(box, 'checked', group.value.includes(getCheckboxValue(box)));
+      box.toggleAttribute('checked', group.value.includes(getCheckboxValue(box)));
     }
   });
 }

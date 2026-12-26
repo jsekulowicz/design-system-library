@@ -162,6 +162,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
       return;
     }
     this.values = readDefaultValues(this);
+    syncValueWithValues(this);
   }
 
   override firstUpdated(): void {
@@ -307,7 +308,7 @@ export class DsSelect extends FormControlMixin(DsElement) {
       id="option-${index}"
       part="option"
       .value=${option.value}
-      ?selected=${isSelected}
+      ?selected=${isSelected && !option.disabled}
       ?active=${this.#dropdown.focusedIndex === index}
       ?disabled=${option.disabled ?? false}
       title=${ifDefined(option.disabledReason)}

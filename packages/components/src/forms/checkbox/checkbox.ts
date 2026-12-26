@@ -51,6 +51,7 @@ export class DsCheckbox extends FormControlMixin(DsElement) {
       this.syncValidity();
     }
     if (changed.has('checked') || changed.has('disabled')) {
+      this.closest<HTMLElement & { syncValidity?: () => void }>('ds-checkbox-group')?.syncValidity?.();
       this.#findGroupMates().forEach((mate) => mate.syncValidity());
     }
   }
