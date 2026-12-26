@@ -1,5 +1,120 @@
 # @jsekulowicz/ds-components
 
+## 0.96.0
+
+### Minor Changes
+
+- f542881: Breaking: place `ds-form` inside a native `<form>`. Before, `ds-form` rendered its own `<form>` in its shadow root and copied the browser's form behavior by hand:
+
+  ```html
+  <ds-form title="Account" action="/save" method="post">...</ds-form>
+  ```
+
+  Now the `<form>` goes around it, and its `action`, `method` and `novalidate` move to the `<form>`:
+
+  ```html
+  <form action="/save" method="post">
+    <ds-form title="Account">...</ds-form>
+  </form>
+  ```
+
+  The browser now validates, resets and submits the fields itself, so a form with `ds-form` behaves like a native form: reset also restores native inputs, Enter in a text field submits, `novalidate` shows no errors, disabled controls and disabled options are left out, and a custom control can submit entries under its own keys. `ds-submit` carries the browser's own `FormData`, so empty fields are included as empty strings, and elements that are not form controls are no longer submitted. A `ds-radio-group` or `ds-checkbox-group` with a `name` no longer blocks the submit, and its value is no longer added twice. The `form` CSS part is removed.
+
+- db2fe05: Breaking: `ds-select` and `ds-searchable-select` with `multiple` now submit one form entry for each selected value, like a native `<select multiple>`. If your code splits the submitted string on commas, read the list instead.
+
+  For example, `new FormData(form).get('toppings')` used to return `'cheese,olives'`. Use `new FormData(form).getAll('toppings')` to get `['cheese', 'olives']`.
+
+  A value that holds a comma now stays one entry. The `ds-submit` data of `ds-form` holds the same entries. The `value` property still joins the selected values with commas. `FormControlMixin` controls can now pass a `FormData` to `setSubmittedValue`, and `ds-core` exports its `SubmittedFormValue` type.
+
+- 51b16f0: `ds-segmented-control` now works like a native input inside a form. It sends its `value` under its `name`, supports `required` with the new `error` and `invalid` properties, turns disabled with its fieldset, and a form reset brings back its `value` attribute. Only a value that matches one of its options is sent. A failed submit focuses a segment.
+
+### Patch Changes
+
+- 4401227: Add the `--ds-color-backdrop` token. `ds-dialog` and `ds-drawer` now use it to dim the page behind them, so a theme can change the backdrop color. The dark theme uses a darker backdrop.
+- ceeb0ab: The sizes of `ds-select`, `ds-searchable-select` and the `ds-table` header now follow `--ds-border-hairline` instead of assuming a 1px border. With thicker borders, a multiple select with one row of tiles is now as tall as a single select, and `--ds-table-header-height` still matches a header with a sort button.
+- d1e762a: The `trailing` slot of `ds-breadcrumb` now sits after the list instead of inside it, so the list holds only list items. The trailing controls now always share a line with the current item. Before, they could wrap onto a line of their own. The `list` part no longer has a box of its own, so set spacing between the items on the `nav` part.
+- 5afa655: The hover and pressed backgrounds of a primary `ds-button` now move away from its text color instead of toward it, so the contrast grows. Before, the default primary button dropped from 4.56:1 at rest to 3.94:1 on hover and 3.42:1 when pressed, below the 4.5:1 that WCAG asks for. This also applies to custom `--ds-button-bg` and `--ds-button-fg` palettes.
+- 15a223d: A loading `ds-button` without `loading-label` now keeps its accessible name. The label under the spinner is made transparent instead of hidden, so screen readers still read it.
+- f15a865: A vertical `ds-card` in a flex row is now as wide as its content. Before, it shrank to almost nothing unless you set a width, and its content stuck out. A card with wide content, such as a table, can now also widen an automatic or `1fr` grid column. Use `minmax(0, 1fr)` to prevent that. Horizontal cards work as before.
+- d31ba3c: When the `ds-carousel` row overflows, it is now in the tab order and shows the focus ring, also in forced colors mode, so the arrow keys can scroll it even when no item takes focus.
+- a5b85af: `ds-carousel` now also watches the size of its items, so its track becomes keyboard-scrollable and its next button shows once wider items make the content overflow. Before, it only noticed changes to its own size.
+- 85821a9: Radios, checkboxes, radio groups and checkbox groups now update their form data and validity before they fire `ds-change`, so code that reads the form inside the event sees the new value. This also holds for a radio picked with the arrow keys. Other fixes:
+
+  - A radio group no longer changes its selection with the arrow keys while a disabled fieldset disables it.
+  - A required radio group becomes invalid when its checked radio is removed.
+  - A checked radio submits its new `radio-value` when that changes.
+  - A checkbox becomes invalid when it turns required while unchecked, and a failed submit now focuses it.
+  - A radio or checkbox group hides the error it showed after a failed submit once it gets a value from code.
+  - A required checkbox group now shows its `error` after a failed submit, as a radio group does.
+
+- b12c269: A `ds-checkbox-group` without a `value` now takes its starting value from the checkboxes with a `checked` attribute. Before, the group unchecked those checkboxes on its first render. When the form resets, they are checked again.
+- 475d73a: When a `ds-checkbox-group` is enabled again, a checkbox that was disabled on its own stays disabled. Before, the group removed the `disabled` attribute from every checkbox.
+- d1470fc: `ds-checkbox` and `ds-radio` go back to their starting checked state when the form resets, and submit their value again. Before, a reset left them visibly checked but removed their value from the form data. A required radio with nothing checked in its group now blocks the form submit. Checking a `ds-radio` from code unchecks the other radios with the same name. In a required `ds-checkbox-group`, one checked box is now enough.
+- 0b71b0f: When the clear button empties a `ds-select` or `ds-searchable-select` with `multiple`, the form data is already empty when `ds-change` fires. Before, `ds-searchable-select` sent one empty entry until it rendered again.
+- 632254f: When a required `ds-color-picker` blocks a submit, the browser now moves focus to the picker button.
+- 51d1384: An error set with `setCustomValidity()` now stays until you clear it with `setCustomValidity('')`. Before, the first failed submit replaced it with the control's own validity, so a second submit went through.
+- 7b29174: A form control disabled by its fieldset is enabled again when the fieldset is enabled again. Before, the control kept a `disabled` attribute of its own and stayed disabled. Disabled styles now also match the `:disabled` state, so a control disabled by its fieldset looks disabled. Form controls also show their inline error when a plain `<form>` submit finds them invalid.
+- 4b2b1f0: `ds-footer` is now at least 36px high and grows with its content. Before, its height was fixed, so two lines of content crossed its top border.
+- f9a6899: Form controls now take their starting value from the `value` attribute. Before, `ds-text-field`, `ds-text-area`, `ds-select`, `ds-searchable-select` and `ds-color-picker` ignored it. When the form resets, a control goes back to that value and hides an error it showed on its own, such as the one a failed submit shows.
+- aaf2391: `ds-form` now emits `ds-invalid` once when a native submit button is clicked while several fields are invalid. Before, it emitted the event once per invalid field. Its documentation now says that `ds-invalid` also fires when code calls `checkValidity()` or `reportValidity()` on the form, as the native `invalid` event does.
+- 12da184: A required checkbox group shows its error when its only checked box is disabled. A checked radio that changes groups replaces the previous selection.
+
+  A segmented control skips disabled choices when submitting and focusing the selection. A chosen option that is disabled still looks selected, as a native radio does. Both multiple selects restore their form entries as soon as the form resets.
+
+  Checking the same invalid fields twice in a row now produces two `ds-invalid` events.
+
+- f15a865: `ds-form` in a flex row is now as wide as its content. Before, it shrank to nothing unless you set a width. A form with wide content can now also widen an automatic or `1fr` grid column. Use `minmax(0, 1fr)` to prevent that.
+- c9fcbb4: The message below a `ds-fieldset`, `ds-checkbox-group` or `ds-radio-group` now describes its fieldset through `aria-describedby`, so a screen reader reads it when focus enters the group. Inside a required `ds-checkbox-group`, the checkboxes are announced as required only while no checkbox is checked.
+- 4046d95: `ds-radio-group` and `ds-checkbox-group` go back to their starting `value` when the form resets, and check the matching radios or boxes again.
+- d4f3f8e: `ds-list-item` now keeps its `trailing` content at the end of the row when it has no `leading` content. Before, it sat right after the label.
+- a7ebb8e: A `ds-select` or `ds-searchable-select` with `multiple` now submits the values set in its `values` attribute. Before, it submitted nothing until the user changed the selection. When nothing is selected it submits nothing, and when the form resets it goes back to the values in its markup.
+- 6a89644: `ds-page-shell` now keeps its page content clear of the aside, by the same distance on every system.
+
+  - While an aside toggle button is shown, the inline padding around the page content is 24px. Before, the button could almost touch the content next to it, such as a breadcrumb. The block padding is 16px in that case, so a breadcrumb at the top is level with the button in wide windows too. Your own `--ds-page-shell-page-padding-inline` and `--ds-page-shell-page-padding-block` values still win.
+  - The main region reserves room for its scrollbar only at the end, not on both sides. Where scrollbars take up space, as on Linux and Windows, the content used to start about 10px further from the aside than on a Mac, and out of line with a `page-header`. To center content exactly on pages that do not scroll, set `scrollbar-gutter: stable both-edges` on the `main-scroller` part.
+
+- be14668: `ds-progress-bar` now takes its accessible name from the slotted label when no `label` attribute is set. Before, screen readers announced the bar with no name, because the `progressbar` role hides its own content.
+- de402a1: A `ds-radio-group` without a `value` now takes its starting value from a radio with a `checked` attribute. Before, the group unchecked that radio on its first render. When the form resets, the radio is checked again.
+- b43bd70: A required `ds-radio-group` with nothing selected now shows its invalid state and its `error` message when it blocks a submit, in a plain `<form>` and in `ds-form`. Choosing a radio or resetting the form hides the error again. A reset leaves an `invalid` you set yourself in place.
+- f5564e2: `ds-radio` now finds the other radios of its group across the whole document, so a radio placed outside a form and linked to it with `form="..."` fills a required group inside that form. A radio that gets another `name` now makes its old group check its validity again. `ds-radio-group` now takes the value of a radio checked from code and moves the keyboard tab stop to it.
+- f5564e2: Radios with the same `name` in different forms no longer uncheck each other. A radio outside any form is grouped only with other radios outside a form, the same way native radios are.
+- d510d79: A `ds-range-input` with `range` now sends its two new ends to the form before `ds-input` and `ds-change` fire. Before, a listener that read the form data inside those events got the previous ends.
+- 04dd5de: When `max` does not fall on a step, `ds-range-input` now moves a value above the last step down to that step, as a native range input does. Before, a range input with `max="10"`, `step="3"` and `value="18"` showed 9 but submitted 10.
+- f6a4dea: A required `ds-checkbox-group` now blocks the submit again when its only checked checkbox is removed or disabled. Before, the group stayed valid and the form sent no checkbox entries. A disabled checkbox no longer fills a required group, because the form does not send its value.
+- 6f7a679: When a form resets a `ds-select` or `ds-segmented-control` whose `value` attribute matches no option, the control now keeps sending nothing. Before, the reset made it send that value. `FormControlMixin` controls get a `buildSubmittedValue()` method that returns the entry the form gets for the current `value`. Override it when a control sends only some values, or sends them in another form.
+- 97d4142: When the content of `ds-table`, `ds-page-shell` or `ds-scrollable-page` overflows its scroll region, the region is now in the tab order and shows the focus ring, so a keyboard can scroll it.
+- ac664ff: Importing `@jsekulowicz/ds-components/searchable-select/define` no longer loads and registers `ds-select`. Both selects now share a smaller module that registers only `ds-select-option`, which cuts about 10 kB of minified code from the searchable select import.
+- 2a12e24: A disabled `ds-segmented-control` is now dimmed as much as a disabled button. Before, it was dimmed twice, which made its labels hard to read.
+- cfa3f89: `ds-select` submits only values that match one of its options, as a native select does, so a required select whose value matches no option blocks the submit. Its form data is also up to date when `ds-change` fires, and so is the form data of `ds-searchable-select`. `ds-range-input` now submits the value it shows, so a `value` above `max` or below `min` is submitted as `max` or `min`.
+- c700aa9: `ds-select` no longer sends a chosen value whose option is disabled, as a native select does, and it shows only the values it sends: no tile, label or clear button for a value whose option is disabled or removed. When `multiple` is turned off, `ds-select` and `ds-searchable-select` keep only their first value, as a native select does; when it is turned on, their one value becomes the first of many. Before, `ds-searchable-select` sent all its values as one comma-joined entry after `multiple` was turned off.
+- 354a137: `ds-nav-group` is now a list item, like `ds-nav-item`, so a `ds-sidenav` with groups exposes a valid list. The `footer` region of `ds-sidenav` is exposed as a list when it holds only `ds-nav-item` and `ds-nav-group` children. Place a standalone `ds-nav-group` in an element with `role="list"`.
+- b21b2c0: A `ds-sidenav` footer that holds nav items together with other content, such as a button, no longer leaves those nav items announced as list items outside a list.
+- f263cfa: New color tokens for text in a status color: `--ds-color-accent-text`, `--ds-color-success-text`, `--ds-color-warning-text` and `--ds-color-danger-text` for text on the page background or on the matching tint, and `--ds-color-success-fg`, `--ds-color-warning-fg` and `--ds-color-danger-fg` for text on a solid status fill. The text tokens also color the borders that show a state, such as an invalid field or a notice. The dark theme gives the text tokens lighter values, so badges, links, the current nav item, required marks and field messages now meet 4.5:1 contrast in the dark theme, and state borders meet 3:1. The light theme looks the same, except that warning text is a little darker so it meets 4.5:1 on the subtle background. The dark `--ds-color-fg-subtle` is a little lighter, for the same reason. In the dark theme, success and danger buttons use lighter colors so their labels stay readable on outlined and ghost buttons. Solid buttons use the same colors with dark labels.
+
+  If your theme overrides the accent or status colors, also override the matching `-text` tokens.
+
+- 89fed26: Component borders, body text sizes and fully rounded corners now use the border width, font size and radius tokens, and many spacing and size values now use the space and size tokens where a fixed value matched a token exactly. Nothing looks different with the default theme. Some fixed values stay on purpose: focus ring widths, and sizes that only one component uses, such as icon boxes and popover heights.
+- bc86448: After a failed submit in a plain `<form>`, `ds-text-field` and `ds-text-area` keep their inline error when the browser focuses them. Before, the focus hid the error at once. The error is checked again once the user types or leaves the field. When the user moves into the field on their own later, it still returns to a clean state.
+- 4707571: `ds-text-field` now submits the value its native input shows. A `type="number"` field whose value is not a number submits an empty value, and a `type="email"` field submits its address without the spaces around it. Before, both submitted the value as it was set.
+- 51d1384: An empty `ds-text-field` or `ds-text-area` now submits an empty string, as a native input does. Before, it left its name out of the form data.
+- 8085380: `ds-popover-button` and `ds-menu-button` no longer set `aria-controls` on their trigger. The panel is inside the component's shadow DOM, so the id it pointed to could not be found from the trigger, and the attribute was invalid. `aria-expanded` still shows whether the panel is open.
+- 410a8a0: Form controls now check their validity again when `disabled`, `readonly`, `type`, `pattern`, `min-length`, `max-length`, `min`, `max` or `step` changes, also when a fieldset enables them. Before, a required, empty text field that started disabled let the form submit once it was enabled, and a `pattern` set later was not checked.
+- Updated dependencies [4401227]
+- Updated dependencies [06012ea]
+- Updated dependencies [a099318]
+- Updated dependencies [51d1384]
+- Updated dependencies [1595f95]
+- Updated dependencies [13b49ac]
+- Updated dependencies [7b29174]
+- Updated dependencies [f9a6899]
+- Updated dependencies [db2fe05]
+- Updated dependencies [6f7a679]
+- Updated dependencies [f263cfa]
+- Updated dependencies [bc86448]
+- Updated dependencies [410a8a0]
+  - @jsekulowicz/ds-tokens@0.96.0
+  - @jsekulowicz/ds-core@0.96.0
+
 ## 0.95.1
 
 ### Patch Changes
