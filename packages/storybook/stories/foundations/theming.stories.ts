@@ -34,7 +34,12 @@ const overrideRows: readonly OverrideRow[] = [
       '--ds-color-accent-subtle',
       '--ds-color-accent-text',
     ],
-    effect: 'Buttons, links, badges, and focus rings',
+    effect: 'Buttons, links and badges',
+  },
+  {
+    group: 'Focus',
+    tokens: ['--ds-shadow-focus', '--ds-color-focus'],
+    effect: 'Keyboard focus rings and outlines',
   },
   {
     group: 'Radii',

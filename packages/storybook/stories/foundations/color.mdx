@@ -29,11 +29,11 @@ All semantic color tokens, grouped by role. Toggle the dark-theme switch in the 
 
 ### Border & focus tokens
 
-`border` is semi-transparent so it works on any background. `border-strong` is opaque and higher-contrast for inputs and modals. The `focus` token is the only one used for keyboard accessibility signals - it must always be visible and must never be overridden by component styles.
+`border` is semi-transparent so it works on any background. `border-strong` is opaque and higher-contrast for inputs and modals. Use `--ds-shadow-focus` for a focus ring and `--ds-color-focus` for an outline. Keep the focus indicator visible in both themes and in forced colors mode.
 
 ### Status tokens
 
-Each status color has four tokens. `success`, `warning` and `danger` are solid fills, and the matching `-fg` token is the text color on them. `-subtle` is the tinted background. `-text` is the text color on that tint or on `bg`. Do not use the fill tokens as text colors: they do not have enough contrast in the dark theme.
+Each status color has four tokens. `success`, `warning` and `danger` are solid fills, and the matching `-fg` token is the text color on them. `-subtle` is the tinted background. `-text` is the text color on that tint or on `bg`. Use the text tokens for messages and labels. A fill color may have too little contrast against the page.
 
 ### Chart colors
 

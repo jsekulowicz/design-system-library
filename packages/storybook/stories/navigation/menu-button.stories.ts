@@ -1,3 +1,4 @@
+import { action } from 'storybook/actions';
 import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import '@jsekulowicz/ds-components/menu-button/define';
@@ -37,9 +38,9 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-function logSelect(event: Event): void {
+function onSelect(event: Event): void {
   const detail = (event as CustomEvent<{ value: string }>).detail;
-  console.log('ds-select →', detail.value);
+  action('ds-select')(detail.value);
 }
 
 const PENCIL_ICON = html`<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -79,7 +80,7 @@ export const Playground: Story = {
     },
   },
   render: (args) => html`
-    <ds-menu-button placement=${args['placement']} ?disabled=${args['disabled']} @ds-select=${logSelect}>
+    <ds-menu-button placement=${args['placement']} ?disabled=${args['disabled']} @ds-select=${onSelect}>
       <ds-button slot="trigger" variant=${args['variant']} size=${args['size']} ?disabled=${args['disabled']}>
         <span slot="leading">${PENCIL_ICON}</span>
         ${args['label']}
@@ -95,7 +96,7 @@ export const Playground: Story = {
 
 export const WithIcons: Story = {
   render: () => html`
-    <ds-menu-button label="View" @ds-select=${logSelect}>
+    <ds-menu-button label="View" @ds-select=${onSelect}>
       <ds-menu-item value="grid">
         <svg slot="leading" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" />
@@ -121,7 +122,7 @@ export const WithIcons: Story = {
 export const SlottedIconTrigger: Story = {
   name: 'With slotted icon trigger',
   render: () => html`
-    <ds-menu-button menu-label="Row actions" @ds-select=${logSelect}>
+    <ds-menu-button menu-label="Row actions" @ds-select=${onSelect}>
       <ds-button slot="trigger" variant="ghost" size="sm" label="Row actions">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <circle cx="3" cy="8" r="1.5" />
@@ -138,7 +139,7 @@ export const SlottedIconTrigger: Story = {
 
 export const WithHeaderFooter: Story = {
   render: () => html`
-    <ds-menu-button label="Workspace" @ds-select=${logSelect}>
+    <ds-menu-button label="Workspace" @ds-select=${onSelect}>
       <span slot="header">Switch to</span>
       <ds-menu-item value="acme">Acme Corp</ds-menu-item>
       <ds-menu-item value="globex">Globex</ds-menu-item>
@@ -152,7 +153,7 @@ export const WithHeaderFooter: Story = {
 
 export const WithShortcuts: Story = {
   render: () => html`
-    <ds-menu-button label="File" @ds-select=${logSelect}>
+    <ds-menu-button label="File" @ds-select=${onSelect}>
       <ds-menu-item value="new">
         New
         <span slot="trailing" style="font-size:var(--ds-font-size-body-sm);color:var(--ds-color-fg-subtle)">⌘N</span>
@@ -173,19 +174,19 @@ export const Placements: Story = {
   parameters: { docs: { story: { height: '260px' } } },
   render: () => html`
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px 32px;padding:60px 32px;">
-      <ds-menu-button label="Bottom start" placement="bottom-start" @ds-select=${logSelect}>
+      <ds-menu-button label="Bottom start" placement="bottom-start" @ds-select=${onSelect}>
         <ds-menu-item value="a">Option A</ds-menu-item>
         <ds-menu-item value="b">Option B</ds-menu-item>
       </ds-menu-button>
-      <ds-menu-button label="Bottom end" placement="bottom-end" @ds-select=${logSelect}>
+      <ds-menu-button label="Bottom end" placement="bottom-end" @ds-select=${onSelect}>
         <ds-menu-item value="a">Option A</ds-menu-item>
         <ds-menu-item value="b">Option B</ds-menu-item>
       </ds-menu-button>
-      <ds-menu-button label="Top start" placement="top-start" @ds-select=${logSelect}>
+      <ds-menu-button label="Top start" placement="top-start" @ds-select=${onSelect}>
         <ds-menu-item value="a">Option A</ds-menu-item>
         <ds-menu-item value="b">Option B</ds-menu-item>
       </ds-menu-button>
-      <ds-menu-button label="Top end" placement="top-end" @ds-select=${logSelect}>
+      <ds-menu-button label="Top end" placement="top-end" @ds-select=${onSelect}>
         <ds-menu-item value="a">Option A</ds-menu-item>
         <ds-menu-item value="b">Option B</ds-menu-item>
       </ds-menu-button>

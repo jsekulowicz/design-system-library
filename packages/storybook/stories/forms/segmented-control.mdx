@@ -11,7 +11,7 @@ Single-select control rendering a connected row of mutually-exclusive options, e
 
 ## How it works
 
-A visible field `label` (with an optional `description`) above a shadow-DOM `radiogroup` of `ds-button` segments - matching the layout of other form fields like `ds-select` and `ds-text-field`. Exposes a single `value`, takes its choices from the `options` array, and emits `ds-change` when the selection changes. Inside a form it works like a native input: it sends its `value` under its `name`, supports `required`, and a form reset brings back the `value` attribute.
+A visible field `label` (with an optional `description`) above a shadow-DOM `radiogroup` of `ds-button` segments - matching the layout of other form fields like `ds-select` and `ds-text-field`. Exposes a single `value`, takes its choices from the `options` array, and emits `ds-change` when the selection changes. Inside a form it works like a native input: it submits the selected value under its `name` when the option is enabled. A `required` control blocks submission without an enabled selection. Reset restores the `value` attribute.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>

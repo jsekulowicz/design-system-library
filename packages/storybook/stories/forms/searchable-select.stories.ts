@@ -10,6 +10,7 @@ import '@jsekulowicz/ds-components/icon/paint-brush';
 import '@jsekulowicz/ds-components/icon/wrench';
 import '@jsekulowicz/ds-components/icon/cube';
 import '@jsekulowicz/ds-components/icon/cog-6-tooth';
+import { buildSearchSource, buildLoadingSource } from './searchable-select.source';
 import { HELP_TOPICS, filterHelpTopics } from './searchable-select.examples';
 
 const COUNTRIES: SelectOption[] = [
@@ -245,69 +246,6 @@ if (!customElements.get('sb-discipline-search')) {
   customElements.define('sb-discipline-search', SbDisciplineSearch);
 }
 
-const DISCIPLINE_SOURCE = `import '@jsekulowicz/ds-components/searchable-select/define';
-import '@jsekulowicz/ds-components/icon/define';
-import '@jsekulowicz/ds-components/icon/squares-2x2';
-import '@jsekulowicz/ds-components/icon/paint-brush';
-import '@jsekulowicz/ds-components/icon/wrench';
-import '@jsekulowicz/ds-components/icon/cube';
-import '@jsekulowicz/ds-components/icon/cog-6-tooth';
-
-const DISCIPLINES = [
-  { label: 'Design', value: 'design', icon: { name: 'paint-brush', color: '#db2777' } },
-  { label: 'Engineering', value: 'engineering', icon: { name: 'wrench', color: '#2563eb' } },
-  { label: 'Product', value: 'product', icon: { name: 'cube', color: '#7c3aed' } },
-  { label: 'Operations', value: 'ops', disabled: true, icon: { name: 'cog-6-tooth', color: '#0891b2' } },
-];
-
-let options = DISCIPLINES;
-function filterDisciplinesOnEveryKeystroke(e) {
-  const q = e.detail.query.toLowerCase();
-  options = q ? DISCIPLINES.filter((d) => d.label.toLowerCase().includes(q)) : DISCIPLINES;
-}
-
-html\`
-  <ds-searchable-select
-    label="Discipline"
-    placeholder="Pick a discipline"
-    search-placeholder="Search disciplines..."
-    .options=\${options}
-    @ds-search=\${filterDisciplinesOnEveryKeystroke}
-    @ds-change=\${(e) => (value = e.detail.value)}
-  >
-    <ds-icon slot="leading" name="squares-2x2"></ds-icon>
-  </ds-searchable-select>
-\`;`;
-
-const COUNTRY_SOURCE = `import '@jsekulowicz/ds-components/searchable-select/define';
-import '@jsekulowicz/ds-components/icon/define';
-import '@jsekulowicz/ds-components/icon/magnifying-glass';
-
-const COUNTRIES = [
-  { value: 'af', label: '🇦🇫 Afghanistan' },
-  { value: 'al', label: '🇦🇱 Albania' },
-  { value: 'us', label: '🇺🇸 United States' },
-];
-
-let options = COUNTRIES;
-function onSearch(e) {
-  const q = e.detail.query.toLowerCase();
-  options = q ? COUNTRIES.filter((c) => c.label.toLowerCase().includes(q)) : COUNTRIES;
-}
-
-html\`
-  <ds-searchable-select
-    label="Country"
-    placeholder="Select a country"
-    search-placeholder="Search countries..."
-    .options=\${options}
-    @ds-search=\${onSearch}
-    @ds-change=\${(e) => (value = e.detail.value)}
-  >
-    <ds-icon slot="leading" name="magnifying-glass"></ds-icon>
-  </ds-searchable-select>
-\`;`;
-
 const meta: Meta = {
   title: 'Forms/SearchableSelect',
   component: 'ds-searchable-select',
@@ -352,22 +290,11 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Disciplines: Story = {
-  name: 'Pick a discipline (with search + icons)',
-  parameters: {
-    docs: {
-      story: { height: '270px' },
-      source: { code: DISCIPLINE_SOURCE },
-    },
-  },
-  render: () => html`<sb-discipline-search></sb-discipline-search>`,
-};
-
 export const Playground: Story = {
   parameters: {
     docs: {
       story: { height: '270px' },
-      source: { code: DISCIPLINE_SOURCE },
+      source: { code: buildSearchSource('discipline', DISCIPLINES) },
     },
   },
   render: (args) => html`
@@ -398,6 +325,17 @@ export const Playground: Story = {
   `,
 };
 
+export const Disciplines: Story = {
+  name: 'Pick a discipline (with search + icons)',
+  parameters: {
+    docs: {
+      story: { height: '270px' },
+      source: { code: buildSearchSource('discipline', DISCIPLINES) },
+    },
+  },
+  render: () => html`<sb-discipline-search></sb-discipline-search>`,
+};
+
 export const WithHint: Story = {
   name: 'With dropdown hint',
   parameters: {
@@ -408,10 +346,7 @@ export const WithHint: Story = {
           'A `hint` renders a sticky note at the top of the open dropdown - visible the moment it opens, for mouse and keyboard users alike, rather than only on hovering a disabled option (here, why "Operations" is disabled). Pair it with a per-option `disabledReason` for the screen-reader description on that option. Open the field to see it.',
       },
       source: {
-        code: DISCIPLINE_SOURCE.replace(
-          '    search-placeholder="Search disciplines..."',
-          '    search-placeholder="Search disciplines..."\n    hint="Operations is set by an administrator."',
-        ),
+        code: buildSearchSource('discipline', DISCIPLINES, 'hint="Operations is set by an administrator."'),
       },
     },
   },
@@ -435,8 +370,7 @@ export const WithHint: Story = {
 };
 
 export const Countries: Story = {
-  name: 'Countries (160+ items)',
-  parameters: { docs: { source: { code: COUNTRY_SOURCE } } },
+  parameters: { docs: { source: { code: buildSearchSource('country', COUNTRIES) } } },
   render: () => html`<sb-country-search></sb-country-search>`,
 };
 
@@ -447,6 +381,7 @@ export const OptionsOfDifferentLengths: Story = {
   parameters: {
     docs: {
       story: { height: '320px' },
+      source: { code: buildSearchSource('topic', HELP_TOPICS) },
       description: {
         story:
           'Every option renders at its own height, so a long one wraps onto as many lines as it needs, and the arrow keys bring it fully into view.',
@@ -471,11 +406,7 @@ export const Loading: Story = {
     docs: {
       story: { height: '80px' },
       source: {
-        code: `html\`
-  <ds-searchable-select label="Country" placeholder="Loading options..." loading>
-    <ds-icon slot="leading" name="magnifying-glass"></ds-icon>
-  </ds-searchable-select>
-\`;`,
+        code: buildLoadingSource(),
       },
     },
   },
@@ -570,15 +501,11 @@ export const Required: Story = {
     docs: {
       story: { height: '270px' },
       source: {
-        code: DISCIPLINE_SOURCE.replace(
-          'let options = DISCIPLINES;',
-          "let value = 'engineering';\nlet options = DISCIPLINES;",
-        )
-          .replace(
-            '    search-placeholder="Search disciplines..."',
-            '    search-placeholder="Search disciplines..."\n    description="This field is required."\n    required',
-          )
-          .replace('    @ds-search=', '    .value=${value}\n    @ds-search='),
+        code: buildSearchSource(
+          'discipline',
+          DISCIPLINES,
+          'description="This field is required." required value="engineering"',
+        ),
       },
     },
   },
@@ -591,23 +518,7 @@ export const MultipleCountries: Story = {
     docs: {
       story: { height: '330px' },
       source: {
-        code: `${COUNTRY_SOURCE.split('html`')[0]}let values = [];
-
-html\`
-  <ds-searchable-select
-    label="Countries"
-    placeholder="Select countries"
-    search-placeholder="Search countries..."
-    multiple
-    .maxLines=\${2}
-    .options=\${options}
-    .values=\${values}
-    @ds-search=\${onSearch}
-    @ds-change=\${(e) => (values = e.detail.values)}
-  >
-    <ds-icon slot="leading" name="magnifying-glass"></ds-icon>
-  </ds-searchable-select>
-\`;`,
+        code: buildSearchSource('countries', COUNTRIES, 'multiple max-lines="2"'),
       },
     },
   },
@@ -620,18 +531,7 @@ export const MultipleHoldingTwoRows: Story = {
     docs: {
       story: { height: '330px' },
       source: {
-        code: `html\`
-  <ds-searchable-select
-    label="Countries"
-    placeholder="Select countries"
-    multiple
-    clearable
-    .minLines=\${2}
-    .maxLines=\${1}
-    .options=\${options}
-    .values=\${values}
-  ></ds-searchable-select>
-\`;`,
+        code: buildSearchSource('countries', COUNTRIES, 'multiple clearable min-lines="2" max-lines="1"'),
       },
     },
   },

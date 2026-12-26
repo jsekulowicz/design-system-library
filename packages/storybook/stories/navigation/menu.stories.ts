@@ -1,3 +1,4 @@
+import { action } from 'storybook/actions';
 import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { joinStyles } from '../shared/styles';
@@ -24,14 +25,14 @@ const AVATAR = joinStyles(
 export default meta;
 type Story = StoryObj;
 
-function logSelect(event: Event): void {
+function onSelect(event: Event): void {
   const detail = (event as CustomEvent<{ value: string }>).detail;
-  console.log('ds-select →', detail.value);
+  action('ds-select')(detail.value);
 }
 
 export const Playground: Story = {
   render: (args) => html`
-    <ds-menu label=${args['label']} @ds-select=${logSelect}>
+    <ds-menu label=${args['label']} @ds-select=${onSelect}>
       <ds-menu-item value="duplicate">Duplicate</ds-menu-item>
       <ds-menu-item value="rename">Rename</ds-menu-item>
       <ds-menu-item value="archive">Archive</ds-menu-item>
@@ -42,7 +43,7 @@ export const Playground: Story = {
 
 export const WithIcons: Story = {
   render: () => html`
-    <ds-menu label="View" @ds-select=${logSelect}>
+    <ds-menu label="View" @ds-select=${onSelect}>
       <ds-menu-item value="grid">
         <svg slot="leading" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" />
@@ -67,7 +68,7 @@ export const WithIcons: Story = {
 
 export const RichItems: Story = {
   render: () => html`
-    <ds-menu label="People" @ds-select=${logSelect}>
+    <ds-menu label="People" @ds-select=${onSelect}>
       <ds-menu-item value="jane">
         <span slot="leading" style=${AVATAR}>JS</span>
         Jane Smith
@@ -84,7 +85,7 @@ export const RichItems: Story = {
 
 export const WithHeaderFooter: Story = {
   render: () => html`
-    <ds-menu label="Workspace" @ds-select=${logSelect}>
+    <ds-menu label="Workspace" @ds-select=${onSelect}>
       <span slot="header">Workspaces</span>
       <ds-menu-item value="acme">Acme Corp</ds-menu-item>
       <ds-menu-item value="globex">Globex</ds-menu-item>
@@ -96,7 +97,7 @@ export const WithHeaderFooter: Story = {
 
 export const WithDisabled: Story = {
   render: () => html`
-    <ds-menu label="Edit" @ds-select=${logSelect}>
+    <ds-menu label="Edit" @ds-select=${onSelect}>
       <ds-menu-item value="undo">Undo</ds-menu-item>
       <ds-menu-item value="redo" disabled>Redo</ds-menu-item>
       <ds-menu-item value="cut">Cut</ds-menu-item>
@@ -108,7 +109,7 @@ export const WithDisabled: Story = {
 
 export const WithSelected: Story = {
   render: () => html`
-    <ds-menu label="View density" @ds-select=${logSelect}>
+    <ds-menu label="View density" @ds-select=${onSelect}>
       <ds-menu-item value="compact">Compact</ds-menu-item>
       <ds-menu-item value="comfortable" selected>Comfortable</ds-menu-item>
       <ds-menu-item value="spacious">Spacious</ds-menu-item>
@@ -118,7 +119,7 @@ export const WithSelected: Story = {
 
 export const WithTrailingShortcut: Story = {
   render: () => html`
-    <ds-menu label="File" @ds-select=${logSelect}>
+    <ds-menu label="File" @ds-select=${onSelect}>
       <ds-menu-item value="new">
         New
         <span slot="trailing" style="font-size:var(--ds-font-size-body-sm);color:var(--ds-color-fg-subtle)">⌘N</span>

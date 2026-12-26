@@ -23,7 +23,7 @@ Place `ds-form` inside a native `<form>`. The fields and buttons are children of
 </form>
 ```
 
-When the form is submitted, `ds-form` stops the browser from sending it and emits `ds-submit` with the form's `FormData` instead. The data is exactly what the browser would send, so empty fields are included as empty strings. When the browser blocks a submit because some fields are invalid, `ds-form` emits `ds-invalid` once, and each invalid field shows its error. Like the native `invalid` event, `ds-invalid` also fires when code calls `checkValidity()` or `reportValidity()` on the form and some fields are invalid. Set `action`, `method` and `novalidate` on the `<form>` itself.
+When the form is submitted, `ds-form` stops the browser from sending it and emits `ds-submit` with the form's `FormData` instead. The data is exactly what the browser would send, so empty fields are included as empty strings. When the browser blocks a submit because some fields are invalid, `ds-form` emits `ds-invalid` once, and controls with an <code>error</code> message show it. Like the native `invalid` event, `ds-invalid` also fires when code calls `checkValidity()` or `reportValidity()` on the form and some fields are invalid. Set `action`, `method` and `novalidate` on the `<form>` itself.
 
 <ds-tabs value="api">
     <ds-tab slot="tab" value="api">API</ds-tab>
@@ -51,7 +51,7 @@ When the form is submitted, `ds-form` stops the browser from sending it and emit
       <ul>
         <li>The fields sit in a native <code>&lt;form&gt;</code>, so browser autofill, validation and submission work as they do for native inputs.</li>
         <li>When fields are invalid, the browser moves focus to the first one. Listen for <code>ds-invalid</code> to do more, such as showing a summary.</li>
-        <li>The <code>title</code> renders as a visible heading; the native <code>title</code> attribute is stripped to avoid a duplicate hover tooltip.</li>
+        <li>The <code>title</code> attribute supplies the visible heading above the fields.</li>
       </ul>
     </ds-tab-panel>
 

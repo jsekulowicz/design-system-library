@@ -25,6 +25,12 @@ type BarChartSeries = {
 
 ```ts
 import { html } from 'lit';
+import '@jsekulowicz/ds-components/bar-chart/define';
+
+const rows = [
+  { week: 1, Website: 3, Mobile: 2, Partners: 4 },
+  { week: 2, Website: 2, Mobile: 4, Partners: 3 },
+];
 
 html`
   <ds-bar-chart

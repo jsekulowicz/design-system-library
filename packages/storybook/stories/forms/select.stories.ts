@@ -1,4 +1,6 @@
-import { html, type TemplateResult } from 'lit';
+import { html } from 'lit';
+import { renderPrioritySelect } from './priority-select';
+import prioritySource from './priority-select.ts?raw';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import '@jsekulowicz/ds-components/select/define';
 import '@jsekulowicz/ds-components/icon/define';
@@ -16,7 +18,8 @@ const options = [
   { label: 'Operations', value: 'ops', disabled: true, icon: { name: 'cog-6-tooth', color: '#0891b2' } },
 ];
 
-const OPTIONS_CODE_PANEL_SOURCE = `import '@jsekulowicz/ds-components/select/define';
+const OPTIONS_CODE_PANEL_SOURCE = `import { html } from 'lit';
+import '@jsekulowicz/ds-components/select/define';
 import '@jsekulowicz/ds-components/icon/define';
 import '@jsekulowicz/ds-components/icon/squares-2x2';
 import '@jsekulowicz/ds-components/icon/paint-brush';
@@ -199,13 +202,17 @@ export const Sizes: Story = {
       story: { height: '120px' },
       source: {
         code: buildSource(
-          `  \${['sm', 'md', 'lg'].map(
-    (size) => html\`
-      <ds-select size=\${size} input-label="Category" placeholder=\${size} .options=\${options}>
-${PLACEHOLDER_LEADING_ICON}
-      </ds-select>
-    \`,
-  )}`,
+          `  <div style="display:flex;gap:var(--ds-space-3);align-items:flex-start">
+    <ds-select size="sm" input-label="Category" placeholder="Small" .options=\${options}>
+      <ds-icon slot="leading" name="squares-2x2"></ds-icon>
+    </ds-select>
+    <ds-select size="md" input-label="Category" placeholder="Medium" .options=\${options}>
+      <ds-icon slot="leading" name="squares-2x2"></ds-icon>
+    </ds-select>
+    <ds-select size="lg" input-label="Category" placeholder="Large" .options=\${options}>
+      <ds-icon slot="leading" name="squares-2x2"></ds-icon>
+    </ds-select>
+  </div>`,
         ),
       },
     },
@@ -457,7 +464,8 @@ const wrappingOptions = [
   { label: 'Language, time zone, date, and number formatting preferences', value: 'regional' },
 ];
 
-const LONG_OPTIONS_SRC = `import '@jsekulowicz/ds-components/select/define';
+const LONG_OPTIONS_SRC = `import { html } from 'lit';
+import '@jsekulowicz/ds-components/select/define';
 
 const options = [
   {
@@ -487,32 +495,6 @@ export const LongOptionsWrap: Story = {
   `,
 };
 
-const scaleOptions = [
-  { label: 'Low', value: 'low' },
-  { label: 'Normal', value: 'normal' },
-  { label: 'High', value: 'high' },
-];
-
-function renderSquares(filled: number): TemplateResult {
-  return html`
-    <span style="display:inline-flex;gap:3px;align-items:center">
-      ${[1, 2, 3].map(
-        (i) =>
-          html`<span
-            style="width:11px;height:11px;border:2px solid currentColor;border-radius:2px;background:${
-              i <= filled ? 'currentColor' : 'transparent'
-            }"
-          ></span>`,
-      )}
-    </span>
-  `;
-}
-
-const PROJECTED_SRC = `<ds-select label="Priority" .options=\${options}>
-  <span slot="option:low"><my-scale value="1"></my-scale> Low</span>
-  <span slot="selected:low"><my-scale value="1"></my-scale> Low</span>
-</ds-select>`;
-
 export const ProjectedOptionContent: Story = {
   name: 'Projected option content',
   parameters: {
@@ -522,21 +504,8 @@ export const ProjectedOptionContent: Story = {
         story:
           'An option renders content from your framework through the `option:{value}` slot, falling back to its `label` when the slot is empty. `selected:{value}` covers the trigger and `tile:{value}` the tiles of a `multiple` select - a node can only be projected once, so each surface takes its own. Projected content may wrap onto as many lines as it needs. `ds-searchable-select` has the same `option:` and `tile:` slots, but no `selected:`: its single-value trigger is a text input.',
       },
-      source: { code: PROJECTED_SRC },
+      source: { code: prioritySource },
     },
   },
-  render: () => html`
-    <ds-select label="Priority" placeholder="Choose a priority" .options=${scaleOptions}>
-      ${scaleOptions.map(
-        (option, index) => html`
-          <span slot="option:${option.value}" style="display:inline-flex;gap:8px;align-items:center">
-            ${renderSquares(index + 1)} ${option.label}
-          </span>
-          <span slot="selected:${option.value}" style="display:inline-flex;gap:8px;align-items:center">
-            ${renderSquares(index + 1)} ${option.label}
-          </span>
-        `,
-      )}
-    </ds-select>
-  `,
+  render: renderPrioritySelect,
 };

@@ -1,3 +1,4 @@
+import { buildLitSource } from '../shared/lit-source';
 import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import type { BarChartSeries } from '@jsekulowicz/ds-components/bar-chart';
@@ -60,7 +61,7 @@ const FOUR_CHANNELS_SOURCE = `const series = [
 ];`;
 
 function buildChartSnippet({ lead, tag }: { lead: string[]; tag: string }): string {
-  return `${lead.join('\n\n')}\n\nhtml\`\n${tag}\n\`;`;
+  return buildLitSource({ imports: ['bar-chart/define'], declarations: lead, markup: tag });
 }
 
 const meta: Meta = {
@@ -133,7 +134,7 @@ export const Grouped: Story = {
     .series=\${series}
     x-axis-label="Week"
     y-axis-label="Events"
-    .formatDomain=\${(v) => \`Week \${v}\`}
+    .formatDomain=\${(value: unknown) => \`Week \${value}\`}
   ></ds-bar-chart>`,
         }),
       },
@@ -142,6 +143,27 @@ export const Grouped: Story = {
 };
 
 export const Loading: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: buildChartSnippet({
+          lead: [ACTIVITY_SOURCE, THREE_CHANNELS_SOURCE],
+          tag: `  <ds-bar-chart
+    loading
+    title="Weekly activity"
+    height="320"
+    .data=\${activity}
+    domain="week"
+    .series=\${series}
+    x-axis-label="Week"
+    y-axis-label="Events"
+    .formatDomain=\${(value: unknown) => \`Week \${value}\`}
+  ></ds-bar-chart>
+`,
+        }),
+      },
+    },
+  },
   render: () => html`
     <ds-bar-chart
       loading
@@ -158,6 +180,17 @@ export const Loading: Story = {
 };
 
 export const InitialLoading: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: buildChartSnippet({
+          lead: [THREE_CHANNELS_SOURCE],
+          tag: `  <ds-bar-chart loading title="Weekly activity" height="320" .series=\${series}></ds-bar-chart>
+`,
+        }),
+      },
+    },
+  },
   render: () => html`
     <ds-bar-chart loading title="Weekly activity" height="320" .series=${THREE_CHANNELS}></ds-bar-chart>
   `,
@@ -189,7 +222,7 @@ export const Stacked: Story = {
     .series=\${series}
     x-axis-label="Week"
     y-axis-label="Total events"
-    .formatDomain=\${(v) => \`Week \${v}\`}
+    .formatDomain=\${(value: unknown) => \`Week \${value}\`}
   ></ds-bar-chart>`,
         }),
       },
@@ -223,7 +256,7 @@ export const FourSeriesStacked: Story = {
     .series=\${series}
     x-axis-label="Week"
     y-axis-label="Total events"
-    .formatDomain=\${(v) => \`Week \${v}\`}
+    .formatDomain=\${(value: unknown) => \`Week \${value}\`}
   ></ds-bar-chart>`,
         }),
       },
@@ -322,11 +355,11 @@ export const WithFormatters: Story = {
     ];
     const series: BarChartSeries[] = [{ key: 'Widgets' }, { key: 'Gadgets' }, { key: 'Services' }];
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-    const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });
+    const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
     return html`
       <ds-bar-chart
         stacked
-        title="Quarterly revenue"
+        title="Monthly revenue"
         .data=${revenue}
         domain="month"
         .series=${series}
@@ -356,18 +389,18 @@ const series = [
 ];
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });`,
+const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });`,
           ],
           tag: `  <ds-bar-chart
     stacked
-    title="Quarterly revenue"
+    title="Monthly revenue"
     .data=\${revenue}
     domain="month"
     .series=\${series}
     x-axis-label="Month"
     y-axis-label="Revenue"
-    .formatValue=\${(v) => money.format(v)}
-    .formatDomain=\${(v) => monthFmt.format(new Date(String(v)))}
+    .formatValue=\${(value: number) => money.format(value)}
+    .formatDomain=\${(value: unknown) => monthFmt.format(new Date(String(value)))}
   ></ds-bar-chart>`,
         }),
       },

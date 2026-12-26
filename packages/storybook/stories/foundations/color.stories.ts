@@ -87,7 +87,7 @@ const GROUPS: Group[] = [
   {
     name: 'Accent',
     swatches: [
-      { token: '--ds-color-accent', label: 'Accent', desc: 'Brand color. Filled buttons, active links, focus rings.' },
+      { token: '--ds-color-accent', label: 'Accent', desc: 'Brand color for primary buttons and selected controls.' },
       { token: '--ds-color-accent-hover', label: 'Accent hover', desc: 'One step darker on pointer hover.' },
       { token: '--ds-color-accent-active', label: 'Accent active', desc: 'Two steps darker on press / current state.' },
       {
@@ -121,7 +121,11 @@ const GROUPS: Group[] = [
         label: 'Border subtle',
         desc: 'Very light structural lines. Row dividers in tables.',
       },
-      { token: '--ds-color-focus', label: 'Focus ring', desc: 'Keyboard focus halo. Never suppressed; always 3 px.' },
+      {
+        token: '--ds-color-focus',
+        label: 'Focus ring',
+        desc: 'Color for focus outlines. The focus shadow has its own token.',
+      },
     ],
   },
   {

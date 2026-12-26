@@ -23,15 +23,16 @@ type PieChartDatum = {
 
 `label` names the slice in the legend, the tooltip and the hidden data table. Rows whose `value` is negative or not a finite number are left out. `color` is any CSS color, and defaults to the next palette color.
 
-```html
-<ds-pie-chart
-  donut
-  title="Sessions by channel"
-  .data=${[
-    { label: 'Organic search', value: 4820 },
-    { label: 'Direct', value: 2410 },
-  ]}
-></ds-pie-chart>
+```ts
+import { html } from 'lit';
+import '@jsekulowicz/ds-components/pie-chart/define';
+
+const sessions = [
+  { label: 'Organic search', value: 4820 },
+  { label: 'Direct', value: 2410 },
+];
+
+html`<ds-pie-chart donut title="Sessions by channel" .data=${sessions}></ds-pie-chart>`;
 ```
 
 Set `donut` to cut a hole in the middle (`inner-radius` controls how big). The hole shows the formatted total by default; the `center` slot replaces it.

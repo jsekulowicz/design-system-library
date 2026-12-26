@@ -113,7 +113,7 @@ export const WithUndoAction: Story = {
   render: () => html`
     <ds-button
       @ds-click=${() => {
-        const ctl = toast({
+        toast({
           tone: 'success',
           heading: 'Item moved to trash',
           body: 'It will be deleted permanently in 30 days.',
@@ -123,15 +123,14 @@ export const WithUndoAction: Story = {
               variant="ghost"
               size="sm"
               @ds-click=${() => {
-                console.log('undo →', controller.id);
                 controller.dismiss();
+                toast.success('Item restored');
               }}
             >
               Undo
             </ds-button>
           `,
         });
-        console.log('shown →', ctl.id);
       }}
     >
       Move to trash
