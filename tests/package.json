@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test --config=playwright.config.ts",
     "test:a11y": "playwright test --config=playwright.config.ts --grep @a11y",
     "test:visual": "playwright test --config=playwright.visual.config.ts",

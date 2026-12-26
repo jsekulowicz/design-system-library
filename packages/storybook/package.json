@@ -5,6 +5,7 @@
   "description": "Storybook documentation site for the Design System Library.",
   "type": "module",
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "dev": "storybook dev -p 6006 --disable-telemetry --no-version-updates",
     "build": "storybook build -o storybook-static --disable-telemetry",
     "lint": "eslint \".storybook/**/*.{ts,tsx}\" \"stories/**/*.ts\"",
