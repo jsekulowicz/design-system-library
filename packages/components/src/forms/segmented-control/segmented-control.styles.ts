@@ -9,7 +9,6 @@ export const segmentedControlStyles = css`
   }
   :host(:is([disabled], :disabled)) {
     cursor: not-allowed;
-    opacity: 0.6;
   }
   .group {
     display: grid;

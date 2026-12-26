@@ -16,4 +16,8 @@ describe('the segmented control styles', () => {
   it('lift the focused segment above its neighbors so they cannot paint over its focus ring', () => {
     expect(getDeclarationsOf(segmentedControlStyles, '.segment:focus-within')).toContain('z-index:');
   });
+
+  it('leave dimming a disabled control to its segments, which would otherwise be dimmed twice', () => {
+    expect(getDeclarationsOf(segmentedControlStyles, ':host(:is([disabled], :disabled))')).not.toContain('opacity');
+  });
 });
