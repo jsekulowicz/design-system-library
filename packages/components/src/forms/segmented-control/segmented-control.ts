@@ -136,7 +136,7 @@ export class DsSegmentedControl extends FormControlMixin(DsElement) {
 
   #renderSegment(option: SegmentedControlOption, index: number): TemplateResult {
     return renderSegment(option, {
-      selected: !option.disabled && option.value === this.value,
+      selected: option.value === this.value,
       tabStop: index === this.#tabStopIndex,
       disabled: this.disabled || option.disabled === true,
       small: this.small,
