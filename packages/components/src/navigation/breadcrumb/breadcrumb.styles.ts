@@ -10,19 +10,14 @@ export const breadcrumbStyles = css`
 
   nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--ds-space-1);
   }
 
   ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ds-space-1);
-    min-width: 0;
+    display: contents;
     list-style: none;
-    padding: 0;
-    margin: 0;
   }
 
   ::slotted(ds-breadcrumb-item) {
@@ -30,7 +25,21 @@ export const breadcrumbStyles = css`
     align-items: center;
   }
 
+  ::slotted(ds-breadcrumb-item[last]) {
+    max-width: calc(100% - var(--trailing-width, 0px));
+    margin-inline-end: var(--trailing-width, 0px);
+  }
+
   [part='trailing'] {
-    display: contents;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ds-space-1);
+    margin-inline-start: calc(-1 * (var(--trailing-width, 0px) + var(--ds-space-1)));
+    padding-inline-start: var(--ds-space-1);
+  }
+
+  [hidden] {
+    display: none;
   }
 `;
