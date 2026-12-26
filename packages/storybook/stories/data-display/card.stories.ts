@@ -59,7 +59,7 @@ const TILES = [
   { icon: 'cube', label: 'Packages', count: 2, color: 'var(--ds-color-chart-3)' },
 ];
 
-const TILE_ROW = 'display:grid;grid-template-columns:repeat(3,6rem);gap:var(--ds-space-2)';
+const TILE_ROW = 'display:flex;gap:var(--ds-space-2)';
 
 function buildTileStyle(color: string): string {
   return joinStyles(

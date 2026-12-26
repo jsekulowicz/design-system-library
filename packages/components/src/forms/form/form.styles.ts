@@ -7,7 +7,6 @@ export const formStyles = css`
   :host {
     display: flex;
     flex-direction: column;
-    container-type: inline-size;
   }
   .section {
     display: flex;

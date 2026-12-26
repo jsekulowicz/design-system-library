@@ -6,6 +6,8 @@ const belowTabletBreakpoint = unsafeCSS(`calc(${breakpoint.md} - 0.02px)`);
 export const cardStyles = css`
   :host {
     display: block;
+  }
+  :host([orientation='horizontal']) {
     container-type: inline-size;
   }
   .card {
