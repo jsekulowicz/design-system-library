@@ -11,13 +11,9 @@ test('nested story frames show a themed spinner before their document loads', as
   const requestReleased = new Promise<void>((resolve) => {
     releaseRequest = resolve;
   });
-  let blocked = false;
   await page.route(/\/iframe\.html\?.*viewMode=story/, async (route) => {
-    if (!blocked) {
-      blocked = true;
-      signalRequest?.();
-      await requestReleased;
-    }
+    signalRequest?.();
+    await requestReleased;
     await route.continue();
   });
 
@@ -39,9 +35,8 @@ test('nested story frames show a themed spinner before their document loads', as
     return [style.width, style.height, style.borderTopWidth, style.animationDuration];
   });
   expect(outerSpinner).toEqual(['40px', '40px', '3px', '0.7s']);
-  const handoff = story.evaluate((element) => {
-    const iframe = element.querySelector('iframe')!;
-    return new Promise<boolean>((resolve) => {
+  const handoff = await loadingFrame.evaluateHandle((iframe: HTMLIFrameElement) => {
+    const ready = new Promise<boolean>((resolve) => {
       const observer = new MutationObserver(() => {
         if (iframe.getAttribute('data-ds-story-loading') !== 'true') {
           observer.disconnect();
@@ -52,9 +47,10 @@ test('nested story frames show a themed spinner before their document loads', as
       });
       observer.observe(iframe, { attributeFilter: ['data-ds-story-loading'], attributes: true });
     });
+    return { ready };
   });
   releaseRequest?.();
-  await expect(handoff).resolves.toBe(true);
+  expect(await handoff.evaluate((state) => state.ready)).toBe(true);
   await navigation;
   await expect(page.locator(`[id="${loadingFrameId}"]`)).not.toHaveAttribute('data-ds-story-loading', 'true');
 });

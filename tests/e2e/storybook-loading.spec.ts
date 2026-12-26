@@ -72,23 +72,28 @@ test('docs remain hidden while asynchronous code blocks render', async ({ page }
 });
 
 test('docs remain hidden until the initial layout stops changing', async ({ page }) => {
-  const navigation = page.goto('/iframe.html?id=actions-button--docs&viewMode=docs');
-  await page.locator('.sbdocs-content').waitFor({ state: 'attached' });
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        window.setTimeout(() => {
-          const block = document.createElement('div');
-          block.dataset['layoutTest'] = 'true';
-          block.style.height = '100px';
-          document.querySelector('.sbdocs-content')?.append(block);
-          resolve();
-        }, 100);
-      }),
-  );
-  await expect(page.locator('html')).toHaveAttribute('data-ds-docs-ready', 'false');
-  await expect(page.locator('#storybook-docs')).toHaveCSS('visibility', 'hidden');
-  await navigation;
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const content = document.querySelector('.sbdocs-content');
+      if (!content) {
+        return;
+      }
+      observer.disconnect();
+      window.setTimeout(() => {
+        const block = document.createElement('div');
+        block.style.height = '100px';
+        content.append(block);
+        const docs = document.querySelector('#storybook-docs')!;
+        block.dataset['readyAtChange'] = document.documentElement.getAttribute('data-ds-docs-ready') ?? '';
+        block.dataset['visibilityAtChange'] = getComputedStyle(docs).visibility;
+      }, 100);
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/iframe.html?id=actions-button--docs&viewMode=docs');
+  const block = page.locator('[data-ready-at-change]');
+  await expect(block).toHaveAttribute('data-ready-at-change', 'false');
+  await expect(block).toHaveAttribute('data-visibility-at-change', 'hidden');
   await expect(page.locator('html')).toHaveAttribute('data-ds-docs-ready', 'true');
   const heightAtReveal = await page
     .locator('.sbdocs-content')
