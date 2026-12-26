@@ -4,12 +4,12 @@ import type { ShareBarDatum } from '@jsekulowicz/ds-components/share-bar';
 import '@jsekulowicz/ds-components/share-bar/define';
 import '@jsekulowicz/ds-components/icon/star-solid';
 
-const DIFFICULTY: readonly ShareBarDatum[] = [
-  { label: 'Beginner', value: 412 },
-  { label: 'Easy', value: 388 },
-  { label: 'Medium', value: 264 },
-  { label: 'Hard', value: 121 },
-  { label: 'Expert', value: 44 },
+const PLANS: readonly ShareBarDatum[] = [
+  { label: 'Free', value: 412 },
+  { label: 'Starter', value: 388 },
+  { label: 'Team', value: 264 },
+  { label: 'Business', value: 121 },
+  { label: 'Enterprise', value: 44 },
 ];
 
 const TWO_WAY: readonly ShareBarDatum[] = [
@@ -18,22 +18,22 @@ const TWO_WAY: readonly ShareBarDatum[] = [
 ];
 
 const LONG_TAIL: readonly ShareBarDatum[] = [
-  ...DIFFICULTY,
-  { label: 'Timed', value: 38 },
-  { label: 'Themed', value: 31 },
-  { label: 'Cryptic', value: 22 },
-  { label: 'Mini', value: 14 },
-  { label: 'Quick', value: 9 },
-  { label: 'Weekly', value: 6 },
-  { label: 'Archive', value: 3 },
+  ...PLANS,
+  { label: 'Education', value: 38 },
+  { label: 'Nonprofit', value: 31 },
+  { label: 'Partner', value: 22 },
+  { label: 'Trial', value: 14 },
+  { label: 'Legacy', value: 9 },
+  { label: 'Internal', value: 6 },
+  { label: 'Archived', value: 3 },
 ];
 
-const DIFFICULTY_SOURCE = `const difficulty = [
-  { label: 'Beginner', value: 412 },
-  { label: 'Easy',     value: 388 },
-  { label: 'Medium',   value: 264 },
-  { label: 'Hard',     value: 121 },
-  { label: 'Expert',   value: 44  },
+const PLANS_SOURCE = `const plans = [
+  { label: 'Free', value: 412 },
+  { label: 'Starter', value: 388 },
+  { label: 'Team', value: 264 },
+  { label: 'Business', value: 121 },
+  { label: 'Enterprise', value: 44 },
 ];`;
 
 function buildShareSnippet({ lead, tag }: { lead: string[]; tag: string }): string {
@@ -54,8 +54,8 @@ const meta: Meta = {
     formatPercent: { control: false },
   },
   args: {
-    data: DIFFICULTY,
-    title: 'Puzzles started by difficulty',
+    data: PLANS,
+    title: 'Accounts by plan',
     showLegend: true,
     maxSegments: 8,
     otherLabel: 'Other',
@@ -86,10 +86,10 @@ export const Playground: Story = {
     docs: {
       source: {
         code: buildShareSnippet({
-          lead: [DIFFICULTY_SOURCE],
+          lead: [PLANS_SOURCE],
           tag: `  <ds-share-bar
-    title="Puzzles started by difficulty"
-    .data=\${difficulty}
+    title="Accounts by plan"
+    .data=\${plans}
   ></ds-share-bar>`,
         }),
       },
@@ -98,7 +98,7 @@ export const Playground: Story = {
 };
 
 export const TwoCategories: Story = {
-  render: () => html`<ds-share-bar title="Hints enabled" .data=${TWO_WAY}></ds-share-bar>`,
+  render: () => html`<ds-share-bar title="Email notifications" .data=${TWO_WAY}></ds-share-bar>`,
 };
 
 export const EightCategories: Story = {
@@ -109,7 +109,12 @@ export const EightCategories: Story = {
 
 export const LongTailRolledIntoOther: Story = {
   render: () => html`
-    <ds-share-bar title="Puzzles by type" .data=${LONG_TAIL} .maxSegments=${6} other-label="Other types"></ds-share-bar>
+    <ds-share-bar
+      title="Accounts by plan"
+      .data=${LONG_TAIL}
+      .maxSegments=${6}
+      other-label="Other plans"
+    ></ds-share-bar>
   `,
 };
 
@@ -129,14 +134,14 @@ export const SmallSharesStayVisible: Story = {
 };
 
 export const WithoutLegend: Story = {
-  render: () => html`<ds-share-bar title="Sessions" .data=${DIFFICULTY} .showLegend=${false}></ds-share-bar>`,
+  render: () => html`<ds-share-bar title="Sessions" .data=${PLANS} .showLegend=${false}></ds-share-bar>`,
 };
 
 export const ThinWithSegmentSpacing: Story = {
   render: () => html`
     <ds-share-bar
-      title="Words by level"
-      .data=${DIFFICULTY}
+      title="Accounts by plan"
+      .data=${PLANS}
       .showLegend=${false}
       segment-spacing="2px"
       style="--ds-share-bar-height: var(--ds-space-2)"
@@ -163,7 +168,7 @@ export const IconOnALeadingShare: Story = {
 export const Empty: Story = {
   render: () => html`
     <ds-share-bar
-      title="Pronunciation reviews"
+      title="Document reviews"
       .data=${[{ label: 'Approved', value: 0 }] as ShareBarDatum[]}
       empty-label="Nothing recorded yet"
     ></ds-share-bar>
@@ -173,8 +178,8 @@ export const Empty: Story = {
 export const WithFormattedPercent: Story = {
   render: () => html`
     <ds-share-bar
-      title="Puzzles started by difficulty"
-      .data=${DIFFICULTY}
+      title="Accounts by plan"
+      .data=${PLANS}
       .formatPercent=${(percent: number) => `${percent.toFixed(1)}%`}
     ></ds-share-bar>
   `,

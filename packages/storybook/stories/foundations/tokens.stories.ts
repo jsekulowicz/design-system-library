@@ -73,10 +73,7 @@ const borderColumns: readonly TableColumn<TokenRow>[] = [
     field: 'value',
     label: 'Preview',
     render: (row) =>
-      html`<span
-        aria-hidden="true"
-        style="display:block;height:${row.value};background:var(--ds-color-fg);max-width:120px"
-      ></span>`,
+      html`<span aria-hidden="true" style="height:${row.value};background:var(--ds-color-fg);width:120px"></span>`,
   },
 ];
 
@@ -163,7 +160,7 @@ export const Motion: Story = {
 
 function renderBarSwatch(value: string, color = 'var(--ds-color-accent-subtle)'): TemplateResult {
   const style = joinStyles(
-    'display:block;height:6px',
+    'height:6px',
     `background:${color}`,
     'border:1px solid var(--ds-color-accent)',
     `width:min(${value},100%)`,

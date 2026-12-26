@@ -88,7 +88,7 @@ export const WithSidenav: Story = {
       <article style="display:grid;gap:var(--ds-space-4);max-width:68ch">
         <h1 style="font-family:var(--ds-font-display);font-size:var(--ds-font-size-heading-md);margin:0">Overview</h1>
         <p>
-          Compose <code>ds-sidenav</code> + <code>ds-nav-item</code> in the <code>aside</code> slot and
+          Put <code>ds-sidenav</code> and <code>ds-nav-item</code> in the <code>aside</code> slot and
           <code>ds-footer</code> in the <code>footer</code> slot for a complete application frame.
         </p>
       </article>
@@ -141,10 +141,10 @@ export const ConstrainedWidth: Story = {
         </ds-sidenav>
         <article style="display:grid;gap:var(--ds-space-4);max-width:68ch">
           <h1 style="font-family:var(--ds-font-display);font-size:var(--ds-font-size-heading-md);margin:0">
-            Capped shell
+            Limited content width
           </h1>
           <p>
-            This story opts into <code>--ds-page-shell-max-width: 90rem</code> to show the centered column cap. The
+            This story sets <code>--ds-page-shell-max-width: 90rem</code> to center the content at a limited width. The
             default PageShell stories use the fluid <code>none</code>
             value.
           </p>
@@ -316,9 +316,9 @@ export const HeaderStatusAndMenuAtStart: Story = {
           slot="header-status"
           style="display:flex;align-items:center;gap:var(--ds-space-2);font-weight:var(--ds-font-weight-semibold)"
         >
-          <span>1200 XP</span>
+          <span>12 projects</span>
           <span>·</span>
-          <span>10 credits</span>
+          <span>3 seats left</span>
         </div>
         <div slot="header-actions" style="display:flex;align-items:center;gap:var(--ds-space-2)">
           <ds-button variant="ghost" square size="md" label="Notifications">

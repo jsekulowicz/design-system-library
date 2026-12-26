@@ -28,6 +28,19 @@ const TRAFFIC_SOURCE = `const traffic = [
   { label: 'Email',          value: 430  },
 ];`;
 
+const LONG_TAIL_SOURCE = `const channels = [
+  { label: 'Organic search', value: 4820 },
+  { label: 'Direct', value: 2410 },
+  { label: 'Referral', value: 1290 },
+  { label: 'Social', value: 860 },
+  { label: 'Email', value: 430 },
+  { label: 'Paid search', value: 210 },
+  { label: 'Affiliates', value: 140 },
+  { label: 'Display', value: 95 },
+  { label: 'Podcast', value: 60 },
+  { label: 'Print', value: 25 },
+];`;
+
 function buildChartSnippet({ lead, tag }: { lead: string[]; tag: string }): string {
   return `${lead.join('\n\n')}\n\nhtml\`\n${tag}\n\`;`;
 }
@@ -193,7 +206,7 @@ export const OtherGrouping: Story = {
     docs: {
       source: {
         code: buildChartSnippet({
-          lead: [`// Ten channels; \`max-slices\` keeps the five largest and rolls the rest into "Other".`],
+          lead: [LONG_TAIL_SOURCE],
           tag: `  <ds-pie-chart
     title="Sessions by channel"
     .data=\${channels}

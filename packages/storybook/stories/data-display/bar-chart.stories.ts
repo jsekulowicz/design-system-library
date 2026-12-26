@@ -290,8 +290,7 @@ export const ManyGroups: Story = {
       source: {
         code: buildChartSnippet({
           lead: [
-            `// 30 generated activity to exercise tick decimation and label rotation.
-const activity = Array.from({ length: 30 }, (_, i) => ({
+            `const activity = Array.from({ length: 30 }, (_, i) => ({
   week: i + 1,
   Website:   3 + ((i * 7) % 6),
   Mobile:  2 + ((i * 3) % 7),
@@ -343,8 +342,7 @@ export const WithFormatters: Story = {
       source: {
         code: buildChartSnippet({
           lead: [
-            `// \`domain\` is an ISO month string; \`.series\` plots three revenue sources.
-const revenue = [
+            `const revenue = [
   { month: '2026-01', Widgets: 12000, Gadgets: 5000, Services: 8000  },
   { month: '2026-02', Widgets: 13500, Gadgets: 5200, Services: 9100  },
   { month: '2026-03', Widgets: 15000, Gadgets: 6100, Services: 10400 },
@@ -399,8 +397,7 @@ export const CustomColors: Story = {
         code: buildChartSnippet({
           lead: [
             ACTIVITY_SOURCE,
-            `// Each series may provide its own \`color\` to override the default palette.
-const series = [
+            `const series = [
   { key: 'Website',   color: '#e2341d' },
   { key: 'Mobile',  color: '#4a72cc' },
   { key: 'Partners', color: '#1f7a48' },

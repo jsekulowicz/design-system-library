@@ -46,7 +46,7 @@ interface Group {
 
 const GROUPS: Group[] = [
   {
-    name: 'Surface',
+    name: 'Background',
     swatches: [
       { token: '--ds-color-bg', label: 'Background', desc: 'Page canvas. Base layer for all content.' },
       {
@@ -62,7 +62,7 @@ const GROUPS: Group[] = [
       {
         token: '--ds-color-bg-inverse',
         label: 'Background inverse',
-        desc: 'Reverse surface for tooltips and dark panels.',
+        desc: 'Reversed background for tooltips and dark panels.',
       },
       {
         token: '--ds-color-backdrop',
@@ -80,8 +80,8 @@ const GROUPS: Group[] = [
         label: 'Foreground muted',
         desc: 'Secondary text, descriptions, placeholder copy.',
       },
-      { token: '--ds-color-fg-subtle', label: 'Foreground subtle', desc: 'Disabled state, de-emphasised metadata.' },
-      { token: '--ds-color-fg-inverse', label: 'Foreground inverse', desc: 'Text/icons on inverse (dark) surfaces.' },
+      { token: '--ds-color-fg-subtle', label: 'Foreground subtle', desc: 'Disabled state, less important details.' },
+      { token: '--ds-color-fg-inverse', label: 'Foreground inverse', desc: 'Text/icons on the inverse background.' },
     ],
   },
   {
@@ -110,7 +110,7 @@ const GROUPS: Group[] = [
   {
     name: 'Border & Focus',
     swatches: [
-      { token: '--ds-color-border', label: 'Border', desc: 'Default hairline. Card outlines, separators.' },
+      { token: '--ds-color-border', label: 'Border', desc: 'Default thin line. Card outlines, separators.' },
       {
         token: '--ds-color-border-strong',
         label: 'Border strong',
@@ -156,12 +156,14 @@ const GROUPS: Group[] = [
   {
     name: 'Chart',
     swatches: [
-      { token: '--ds-color-chart-1', label: 'Chart 1 - Cobalt', desc: 'Primary data series.' },
-      { token: '--ds-color-chart-2', label: 'Chart 2 - Teal', desc: 'Second series.' },
-      { token: '--ds-color-chart-3', label: 'Chart 3 - Amber', desc: 'Third series.' },
+      { token: '--ds-color-chart-1', label: 'Chart 1 - Cobalt', desc: 'First series.' },
+      { token: '--ds-color-chart-2', label: 'Chart 2 - Teal', desc: 'Third series.' },
+      { token: '--ds-color-chart-3', label: 'Chart 3 - Amber', desc: 'Second series.' },
       { token: '--ds-color-chart-4', label: 'Chart 4 - Plum', desc: 'Fourth series.' },
       { token: '--ds-color-chart-5', label: 'Chart 5 - Green', desc: 'Fifth series.' },
       { token: '--ds-color-chart-6', label: 'Chart 6 - Violet', desc: 'Sixth series.' },
+      { token: '--ds-color-chart-7', label: 'Chart 7 - Slate', desc: 'Seventh series.' },
+      { token: '--ds-color-chart-8', label: 'Chart 8 - Crimson', desc: 'Eighth series.' },
     ],
   },
 ];
@@ -222,6 +224,12 @@ const PAIRINGS = [
     sample: 'Filled primary buttons, active badges, selected chips.',
   },
   {
+    bg: '--ds-color-accent-subtle',
+    fg: '--ds-color-accent-text',
+    label: 'Accent text on its tint',
+    sample: 'Current navigation items, accent badges.',
+  },
+  {
     bg: '--ds-color-bg-inverse',
     fg: '--ds-color-fg-inverse',
     label: 'Inverse on inverse background',
@@ -229,10 +237,29 @@ const PAIRINGS = [
   },
 ];
 
+function formatStatus(status: string): string {
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+const STATUS_PAIRINGS = (['success', 'warning', 'danger'] as const).flatMap((status) => [
+  {
+    bg: `--ds-color-${status}-subtle`,
+    fg: `--ds-color-${status}-text`,
+    label: `${formatStatus(status)} text on its tint`,
+    sample: 'Alert banners and badges.',
+  },
+  {
+    bg: `--ds-color-${status}`,
+    fg: `--ds-color-${status}-fg`,
+    label: `${formatStatus(status)} foreground on solid fill`,
+    sample: 'Solid fills that hold text or an icon.',
+  },
+]);
+
 export const UsagePairings: Story = {
   render: () =>
     html` <section style=${PAIRINGS_LAYOUT}>
-      ${PAIRINGS.map(
+      ${[...PAIRINGS, ...STATUS_PAIRINGS].map(
         (pairing) =>
           html` <div style="border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-xs);overflow:hidden">
             <div style="padding:var(--ds-space-5);background:var(${pairing.bg});color:var(${pairing.fg})">

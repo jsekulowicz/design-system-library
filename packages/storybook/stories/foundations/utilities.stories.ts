@@ -109,7 +109,11 @@ const layoutRows: readonly UtilityRow[] = [
 ];
 
 const typographyRows: readonly UtilityRow[] = [
-  { group: 'Font family', classes: ['.ds-font-sans', '.ds-font-serif', '.ds-font-mono'], mapsTo: '--ds-font-family-*' },
+  {
+    group: 'Font family',
+    classes: ['.ds-font-sans', '.ds-font-serif', '.ds-font-mono'],
+    mapsTo: '--ds-font-*',
+  },
   {
     group: 'Font size',
     classes: [

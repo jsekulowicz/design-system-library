@@ -26,13 +26,20 @@ interface OverrideRow {
 const overrideRows: readonly OverrideRow[] = [
   {
     group: 'Brand color',
-    tokens: ['--ds-color-accent', '--ds-color-accent-hover', '--ds-color-accent-active', '--ds-color-accent-subtle'],
+    tokens: [
+      '--ds-color-accent',
+      '--ds-color-accent-hover',
+      '--ds-color-accent-active',
+      '--ds-color-accent-fg',
+      '--ds-color-accent-subtle',
+      '--ds-color-accent-text',
+    ],
     effect: 'Buttons, links, badges, and focus rings',
   },
   {
     group: 'Radii',
     tokens: ['--ds-radius-xs', '...', '--ds-radius-full'],
-    effect: 'radius-xs is the standard-surface default; larger values are deliberate overrides',
+    effect: 'Corners of controls and cards. Components use radius-xs by default',
   },
   {
     group: 'Borders',
@@ -41,13 +48,15 @@ const overrideRows: readonly OverrideRow[] = [
   },
   { group: 'Display font', tokens: ['--ds-font-display'], effect: 'Headings that use the display typeface' },
   {
-    group: 'Surface colors',
+    group: 'Background colors',
     tokens: ['--ds-color-bg', '--ds-color-bg-subtle', '--ds-color-bg-muted'],
     effect: 'Page and card backgrounds',
   },
   {
     group: 'Status colors',
-    tokens: ['--ds-color-success', '--ds-color-warning', '--ds-color-danger'],
+    tokens: ['success', 'warning', 'danger'].flatMap((status) =>
+      ['', '-text', '-subtle', '-fg'].map((role) => `--ds-color-${status}${role}`),
+    ),
     effect: 'Alert banners and validation states',
   },
 ];

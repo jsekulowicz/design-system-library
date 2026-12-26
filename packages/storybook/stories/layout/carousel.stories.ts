@@ -5,6 +5,17 @@ import '@jsekulowicz/ds-components/card/define';
 
 const TOPICS = ['Getting started', 'Layout', 'Typography', 'Color', 'Motion', 'Forms', 'Navigation', 'Feedback'];
 
+function buildCarouselSource(names: readonly string[], attributes = ''): string {
+  const cards = names.map(
+    (name) => `  <ds-card elevation="sm">
+    <span slot="eyebrow">Guide</span>
+    <span slot="title">${name}</span>
+    A short introduction to ${name.toLowerCase()}.
+  </ds-card>`,
+  );
+  return `<ds-carousel label="Featured guides"${attributes}>\n${cards.join('\n')}\n</ds-carousel>`;
+}
+
 function renderCards(names: readonly string[]) {
   return names.map(
     (name) => html`
@@ -38,6 +49,7 @@ export default meta;
 type Story = StoryObj;
 
 export const Playground: Story = {
+  parameters: { docs: { source: { code: buildCarouselSource(TOPICS) } } },
   render: (args) => html`
     <ds-carousel
       .label=${args['label']}
@@ -51,10 +63,14 @@ export const Playground: Story = {
 };
 
 export const EverythingFits: Story = {
+  parameters: { docs: { source: { code: buildCarouselSource(TOPICS.slice(0, 2)) } } },
   render: () => html`<ds-carousel label="Featured guides">${renderCards(TOPICS.slice(0, 2))}</ds-carousel>`,
 };
 
 export const NextItemPeeksOnNarrowScreens: Story = {
+  parameters: {
+    docs: { source: { code: buildCarouselSource(TOPICS, ' style="--ds-carousel-item-width:min(16rem, 80%)"') } },
+  },
   render: () => html`
     <ds-carousel label="Featured guides" style="--ds-carousel-item-width:min(16rem, 80%)">
       ${renderCards(TOPICS)}
@@ -63,6 +79,9 @@ export const NextItemPeeksOnNarrowScreens: Story = {
 };
 
 export const TightGap: Story = {
+  parameters: {
+    docs: { source: { code: buildCarouselSource(TOPICS, ' style="--ds-carousel-gap:var(--ds-space-2)"') } },
+  },
   render: () => html`
     <ds-carousel label="Featured guides" style="--ds-carousel-gap:var(--ds-space-2)">
       ${renderCards(TOPICS)}
