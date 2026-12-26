@@ -40,3 +40,9 @@ describe.each(Object.entries(THEMES))('the %s status colors', (_theme, tokens) =
     expect(computeContrast(palette[`${tone}-fg`]!, palette[tone]!)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe.each(Object.entries(THEMES))('the %s control outline', (_theme, tokens) => {
+  it.each(BACKGROUNDS)('stands out from %s, at 3:1 or more', (background) => {
+    expect(computeContrast(tokens.color['border-strong'], tokens.color[background])).toBeGreaterThanOrEqual(3);
+  });
+});

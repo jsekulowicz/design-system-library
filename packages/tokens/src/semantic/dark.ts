@@ -29,7 +29,7 @@ export const semanticDark = {
     'accent-subtle': 'rgba(74, 114, 204, 0.18)',
     'accent-text': '#8DAEEE',
     border: color.alpha.paperHairline,
-    'border-strong': color.ink[300],
+    'border-strong': color.ink[500],
     'border-subtle': color.alpha.paperSubtle,
     focus: focusColor,
     'success-subtle': 'rgba(31, 122, 72, 0.22)',
