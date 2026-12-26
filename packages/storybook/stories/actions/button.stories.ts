@@ -1,3 +1,6 @@
+import { buildRendererSource } from '../shared/renderer-source';
+import source from './button-examples.ts?raw';
+import { renderToggle, renderLoadingLabel } from './button-examples';
 import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import '@jsekulowicz/ds-components/button/define';
@@ -95,21 +98,8 @@ export const CustomPalette: Story = {
 };
 
 export const Toggle: Story = {
-  render: () => {
-    function toggle(event: Event): void {
-      const button = event.currentTarget as HTMLElement;
-      const pressed = button.getAttribute('aria-pressed') === 'true';
-      button.setAttribute('aria-pressed', String(!pressed));
-      button.setAttribute('variant', pressed ? 'secondary' : 'primary');
-    }
-    return html`
-      <div style="display:flex;gap:var(--ds-space-2);flex-wrap:wrap">
-        <ds-button size="sm" variant="primary" aria-pressed="true" @ds-click=${toggle}>Daily</ds-button>
-        <ds-button size="sm" variant="secondary" aria-pressed="false" @ds-click=${toggle}>Weekly</ds-button>
-        <ds-button size="sm" variant="secondary" aria-pressed="false" @ds-click=${toggle}>Monthly</ds-button>
-      </div>
-    `;
-  },
+  parameters: { docs: { source: { code: buildRendererSource(source, 'renderToggle') } } },
+  render: renderToggle,
 };
 
 export const Sizes: Story = {
@@ -145,31 +135,8 @@ export const Loading: Story = {
 };
 
 export const LoadingLabel: Story = {
-  render: () => html`
-    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;">
-      <ds-button
-        id="toggle"
-        variant="ghost"
-        @ds-click=${() => {
-          document.querySelectorAll<HTMLElement & { loading: boolean }>('ds-button[data-demo]').forEach((button) => {
-            button.loading = !button.loading;
-          });
-        }}
-        >Toggle loading</ds-button
-      >
-      <ds-button data-demo loading-label="Playing...">
-        <ds-icon slot="leading" name="magnifying-glass" size="sm"></ds-icon>
-        Preview
-      </ds-button>
-      <ds-button data-demo variant="secondary">
-        <ds-icon slot="leading" name="magnifying-glass" size="sm"></ds-icon>
-        No loading label
-      </ds-button>
-      <div style="width: 22rem;">
-        <ds-button data-demo full-width loading-label="Saving...">Save changes</ds-button>
-      </div>
-    </div>
-  `,
+  parameters: { docs: { source: { code: buildRendererSource(source, 'renderLoadingLabel') } } },
+  render: renderLoadingLabel,
 };
 
 export const Disabled: Story = {

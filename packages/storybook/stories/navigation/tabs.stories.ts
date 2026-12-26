@@ -26,7 +26,7 @@ export const Playground: Story = {
   },
   render: function render(args) {
     return html`
-      <ds-tabs .value=${args['value']}>
+      <ds-tabs value=${args['value']}>
         <ds-tab slot="tab" value="overview">Overview</ds-tab>
         <ds-tab slot="tab" value="activity">Activity</ds-tab>
         <ds-tab slot="tab" value="settings">Settings</ds-tab>
@@ -64,7 +64,7 @@ export const TabPlayground: Story = {
   render: function render(args) {
     return html`
       <div role="tablist" aria-label="Tab preview">
-        <ds-tab .value=${args['value']} ?selected=${args['selected']} ?disabled=${args['disabled']}> Overview </ds-tab>
+        <ds-tab value=${args['value']} ?selected=${args['selected']} ?disabled=${args['disabled']}> Overview </ds-tab>
       </div>
     `;
   },
@@ -84,7 +84,7 @@ export const TabPanelPlayground: Story = {
   },
   render: function render(args) {
     return html`
-      <ds-tab-panel .value=${args['value']} ?active=${args['active']}>
+      <ds-tab-panel value=${args['value']} ?active=${args['active']}>
         <p style="margin: 0;">Summary of the account and recent highlights.</p>
       </ds-tab-panel>
     `;

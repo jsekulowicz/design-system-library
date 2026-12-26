@@ -27,10 +27,10 @@ export const Playground: Story = {
   render: (args) => html`
     <div style="max-width: 18rem">
       <ds-stat-tile
-        .value=${args['value']}
-        .label=${args['label']}
-        .hint=${args['hint']}
-        .loading=${args['loading']}
+        value=${args['value']}
+        label=${args['label']}
+        hint=${args['hint']}
+        ?loading=${args['loading']}
       ></ds-stat-tile>
     </div>
   `,

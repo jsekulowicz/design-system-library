@@ -1,3 +1,4 @@
+import { buildRendererSource } from '../../shared/renderer-source';
 import people from './people.ts?raw';
 
 function buildDeclarations(source: string): string {
@@ -15,10 +16,5 @@ function buildDeclarations(source: string): string {
 }
 
 export function buildTableSource(source: string, renderer: string): string {
-  const [shared, ...examples] = source.split(/^export function /m);
-  const example = examples.find((snippet) => snippet.startsWith(`${renderer}(`));
-  if (!example) {
-    throw new Error(`Missing table example for ${renderer}`);
-  }
-  return `${buildDeclarations(shared!)}\n\nfunction ${example.trim()}\n\n${renderer}();`;
+  return buildRendererSource(source, renderer, buildDeclarations);
 }
