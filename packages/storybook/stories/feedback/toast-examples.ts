@@ -1,7 +1,8 @@
 import { html } from 'lit';
 import '@jsekulowicz/ds-components/toast/define';
 import '@jsekulowicz/ds-components/button/define';
-import { toast, type ToastPlacement } from '@jsekulowicz/ds-components/toast';
+import type { ToastPlacement } from '@jsekulowicz/ds-components/toast';
+import { toast } from '@jsekulowicz/ds-components/toast';
 
 export function renderToastButtons() {
   return html`

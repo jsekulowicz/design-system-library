@@ -52,6 +52,16 @@ test('the table examples include the data and events needed to reproduce the pre
   }
 });
 
+test('the empty table example leaves out the elements and shared data that its preview does not show', async ({
+  page,
+}) => {
+  const examples = await readExamples(page, 'data-display-table');
+  const emptyTable = examples.find((code) => code.includes('No people yet.'));
+  expect(emptyTable).toContain('BASIC_COLUMNS');
+  expect(emptyTable).toContain('button/define');
+  expect(emptyTable).not.toMatch(/text-field|badge|PEOPLE|RICH_COLUMNS|money/);
+});
+
 test('the color picker examples include the preset palette when the picker offers swatches', async ({ page }) => {
   for (const code of await readExamples(page, 'forms-colorpicker')) {
     if (!code.includes('label="Custom color"')) {

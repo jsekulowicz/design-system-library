@@ -1,7 +1,7 @@
 import { buildRendererSource } from '../../shared/renderer-source';
 import people from './people.ts?raw';
 
-function buildDeclarations(source: string): string {
+function mergeSharedPeople(source: string): string {
   const modules = source.includes("from './people'") ? [people, source] : [source];
   const lines = modules
     .join('\n')
@@ -16,5 +16,5 @@ function buildDeclarations(source: string): string {
 }
 
 export function buildTableSource(source: string, renderer: string): string {
-  return buildRendererSource(source, renderer, buildDeclarations);
+  return buildRendererSource(mergeSharedPeople(source), renderer);
 }
