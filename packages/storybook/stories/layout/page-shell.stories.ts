@@ -254,10 +254,9 @@ export const OverflowingMain: Story = {
           Overflowing main
         </h1>
         <p>
-          When main has more content than fits, a thin vertical scrollbar appears at the inline-end. Because main
-          reserves a scrollbar gutter on both inline edges (<code>scrollbar-gutter: stable both-edges</code>), the
-          inline-start and inline-end visible empty bands stay equal in width whether or not the scrollbar is currently
-          rendered - so the page doesn't shift horizontally when overflow toggles on or off.
+          When main has more content than fits, a thin vertical scrollbar appears at the inline-end. Main always
+          reserves room for it there (<code>scrollbar-gutter: stable</code>), so the page doesn't shift sideways when
+          the scrollbar appears or goes away. The content starts at the same distance from the aside on every system.
         </p>
         ${Array.from(
           { length: 30 },

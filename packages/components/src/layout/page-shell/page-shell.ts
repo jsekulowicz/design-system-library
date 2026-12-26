@@ -44,8 +44,8 @@ export type { PageShellAsideState, PageShellAsideEndState, PageShellMenuButtonPo
  *   border still span the full width. Defaults to `none`.
  * @cssprop --ds-page-shell-menu-toggle-size - Box size of the mobile navigation toggle button.
  *   Defaults to `var(--ds-size-sm)`. Set to e.g. `var(--ds-size-md)` to match full-size action buttons.
- * @cssprop --ds-page-shell-page-padding-block - Block padding for page header and content. Defaults to `var(--ds-space-5)` and `var(--ds-space-4)` below desktop.
- * @cssprop --ds-page-shell-page-padding-inline - Inline padding for page header and content. Defaults to `var(--ds-space-5)` and `var(--ds-space-4)` below desktop.
+ * @cssprop --ds-page-shell-page-padding-block - Block padding for page header and content. Defaults to `var(--ds-space-4)` while an aside toggle is shown, to start the content level with it. Otherwise `var(--ds-space-5)`, and `var(--ds-space-4)` below desktop.
+ * @cssprop --ds-page-shell-page-padding-inline - Inline padding for page header and content. Defaults to `var(--ds-space-6)` while an aside toggle is shown, to keep the content clear of it. Otherwise `var(--ds-space-5)`, and `var(--ds-space-4)` below desktop.
  * @cssprop --ds-page-shell-page-header-gap - Space between a populated page header and the scrolling content. Defaults to `var(--ds-space-6)`.
  * @csspart header - The top bar band.
  * @csspart body - The row holding the asides and the main region.

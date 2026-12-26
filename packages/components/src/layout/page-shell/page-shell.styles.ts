@@ -197,7 +197,7 @@ export const pageShellStyles = css`
     min-height: 0;
     scrollbar-color: var(--ds-color-fg-subtle) transparent;
     scrollbar-width: thin;
-    scrollbar-gutter: stable both-edges;
+    scrollbar-gutter: stable;
   }
 
   aside:focus-visible,
@@ -244,5 +244,11 @@ export const pageShellStyles = css`
       --ds-page-shell-page-padding-block: var(--ds-space-4);
       --ds-page-shell-page-padding-inline: var(--ds-space-4);
     }
+  }
+
+  :host([aside-toggle]:not([aside-empty], [mobile-layout])),
+  :host([aside-end-toggle]:not([aside-end-empty], [mobile-layout])) {
+    --ds-page-shell-page-padding-block: var(--ds-space-4);
+    --ds-page-shell-page-padding-inline: var(--ds-space-6);
   }
 `;
