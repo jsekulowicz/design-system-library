@@ -9,7 +9,8 @@ export const footerStyles = css`
     container-type: inline-size;
   }
   footer {
-    height: 36px;
+    display: flex;
+    min-height: 36px;
     border-top: var(--ds-border-hairline) solid var(--ds-color-border);
     color: var(--ds-color-fg-muted);
     font-family: var(--ds-font-body);
@@ -17,7 +18,6 @@ export const footerStyles = css`
     box-sizing: border-box;
   }
   .inner {
-    height: 100%;
     width: 100%;
     max-width: var(--ds-footer-content-max-width, none);
     margin-inline: auto;

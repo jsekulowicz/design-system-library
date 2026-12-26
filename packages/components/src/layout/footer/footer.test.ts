@@ -39,11 +39,18 @@ describe('<ds-footer>', () => {
     expect((endNodes[0] as HTMLElement).getAttribute('data-test')).toBe('e');
   });
 
-  it('uses a fixed 36px chrome height on footer and 16px inline padding on the inner content wrapper', () => {
+  it('is at least 36px high, so taller content makes it grow instead of crossing its top border', () => {
     const css = (DsFooter as unknown as { styles: { cssText: string }[] }).styles
       .map((style) => style.cssText)
       .join('\n');
-    expect(css).toMatch(/footer\s*{[^}]*height:\s*36px/);
+    expect(css).toMatch(/footer\s*{[^}]*min-height:\s*36px/);
+    expect(css).not.toMatch(/[^-]height:\s*36px/);
+  });
+
+  it('pads the inner content wrapper by 16px and limits its width', () => {
+    const css = (DsFooter as unknown as { styles: { cssText: string }[] }).styles
+      .map((style) => style.cssText)
+      .join('\n');
     expect(css).toMatch(/\.inner\s*{[^}]*padding-inline:\s*var\(--ds-space-4\)/);
     expect(css).toMatch(/\.inner\s*{[^}]*max-width:\s*var\(--ds-footer-content-max-width/);
   });

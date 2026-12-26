@@ -26,3 +26,20 @@ test('ds-list-item keeps its trailing content at the end of the row when it has 
   });
   expect(gapAfterTrailing).toBeCloseTo(0, 0);
 });
+
+test('ds-footer grows with two lines of content, so they stay below its top border', async ({ page }) => {
+  await mountMarkup(
+    page,
+    'layout-footer--custom-layout',
+    'ds-footer',
+    `<ds-footer><div slot="start"><div>Brand</div><div>Contact</div></div></ds-footer>`,
+  );
+
+  const space = await page.locator('ds-footer').evaluate((footer) => {
+    const content = footer.querySelector('[slot="start"]')!.getBoundingClientRect();
+    const root = footer.shadowRoot!.querySelector('footer')!.getBoundingClientRect();
+    return { above: content.top - root.top, below: root.bottom - content.bottom };
+  });
+  expect(space.above).toBeGreaterThanOrEqual(1);
+  expect(space.below).toBeGreaterThanOrEqual(0);
+});

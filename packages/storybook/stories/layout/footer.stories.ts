@@ -35,7 +35,10 @@ export const WithLinks: Story = {
 export const CustomLayout: Story = {
   render: () => html`
     <ds-footer>
-      <div slot="start" style="display:flex;flex-direction:column;gap:var(--ds-space-1)">
+      <div
+        slot="start"
+        style="display:flex;flex-direction:column;gap:var(--ds-space-1);padding-block:var(--ds-space-2)"
+      >
         <strong>Brand</strong>
         <span>Design system components and documentation.</span>
       </div>
