@@ -7,22 +7,29 @@ import '@jsekulowicz/ds-components/table/define';
 
 # Table
 
-Semantic data table driven by `rows` + `columns` props. Cell content is fully customizable via per-column render functions (similar to scoped slots in Vue 3). Sorting and pagination are separate components that only show the state - the parent sorts and pages the data.
+Use `ds-table` to compare rows of data. You supply the rows and columns. If you add sorting or pagination, your code also decides which rows to show and in what order.
 
 ## How it works
 
-A `ds-table` host takes `.rows` (array of row objects) and `.columns` (array of `TableColumn` descriptors). Each column declares a `field` that maps to a row property and, optionally, a `render(row, index)` function that returns any Lit template or string. Per-column header slots (`header-<name>`) let you drop in `ds-table-sort-button` or other header controls, and - when `row-key` is set - per-cell slots (`cell:<name>:<rowKey>`) let you project framework-rendered content into individual cells (see below). On narrow containers, the default `responsive="stack"` mode turns each row into a labeled stack using column labels; long labels and values wrap instead of forcing horizontal overflow while the table headers stay available to assistive technology. Use `responsive="scroll"` to keep the classic horizontally scrollable table. Set the `loading` property to `true` when refreshing known data, and customize the overlay with `slot="loading"`. Loading with no rows renders the skeleton state plus a screen-reader status; loading with existing rows renders the overlay. When columns have not been initialized yet, the table renders a skeleton using `skeleton-rows` and `skeleton-columns`.
+Pass an array of objects to `.rows` and an array of `TableColumn` definitions to `.columns`. Each column's `field` identifies a property on the row. Use `render(row, index)` to format the value or display a component in the cell.
+
+- **Headers and cells.** Use `header-<name>` for a custom header, such as a sort button. Set `row-key` to provide content for a specific cell through `cell:<name>:<rowKey>`.
+- **Narrow layouts.** By default, each row becomes a stack of labeled values. Long labels and values wrap, and screen readers can still read the column headers. Use `responsive="scroll"` to keep columns side by side.
+- **Loading.** Set `.loading` to `true` to show an overlay over existing rows. Use `slot="loading"` to change its message. With no rows, loading shows a skeleton and announces the status to screen readers. Until you supply columns, `skeleton-rows` and `skeleton-columns` set the size of the skeleton.
 
 ### Custom cell content with `render`
 
 ```ts
+const tone = { active: 'success', pending: 'warning', disabled: 'neutral' } as const;
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
 const columns: TableColumn<Person>[] = [
   { name: 'name', field: 'name', label: 'Name' },
   {
     name: 'status',
     field: 'status',
     label: 'Status',
-    render: (row) => html`<ds-badge tone=${toneFor(row.status)}>${row.status}</ds-badge>`,
+    render: (row) => html`<ds-badge tone=${tone[row.status]}>${row.status}</ds-badge>`,
   },
   {
     name: 'salary',
