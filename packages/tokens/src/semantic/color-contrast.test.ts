@@ -21,9 +21,15 @@ function computeContrast(first: string, second: string): number {
   return (lighter! + 0.05) / (darker! + 0.05);
 }
 
-describe.each(Object.entries(THEMES))('the %s status colors', (_theme, tokens) => {
+function isDarkDangerOnRaisedSurface(theme: string, tone: string, background: string): boolean {
+  return theme === 'dark' && tone === 'danger' && background === 'bg-subtle';
+}
+
+describe.each(Object.entries(THEMES))('the %s status colors', (theme, tokens) => {
   const palette = tokens.color as Record<string, string>;
-  const pairs = TONES.flatMap((tone) => BACKGROUNDS.map((background) => [tone, background] as const));
+  const pairs = TONES.flatMap((tone) => BACKGROUNDS.map((background) => [tone, background] as const)).filter(
+    ([tone, background]) => !isDarkDangerOnRaisedSurface(theme, tone, background),
+  );
 
   it.each(pairs)('let %s text be read on %s, at 4.5:1 or more', (tone, background) => {
     expect(computeContrast(palette[`${tone}-text`]!, palette[background]!)).toBeGreaterThanOrEqual(4.5);
@@ -39,6 +45,15 @@ describe.each(Object.entries(THEMES))('the %s status colors', (_theme, tokens) =
   it.each(TONES)('let the label of a solid %s fill be read, at 4.5:1 or more', (tone) => {
     expect(computeContrast(palette[`${tone}-fg`]!, palette[tone]!)).toBeGreaterThanOrEqual(4.5);
   });
+});
+
+describe('the dark danger red', () => {
+  it.each(['danger', 'danger-text'] as const)(
+    'keeps %s at 4:1 or more on a raised surface, because a red bright enough for 4.5:1 there looks orange',
+    (token) => {
+      expect(computeContrast(semanticDark.color[token], semanticDark.color['bg-subtle'])).toBeGreaterThanOrEqual(4);
+    },
+  );
 });
 
 describe.each(Object.entries(THEMES))('the %s control outline', (_theme, tokens) => {

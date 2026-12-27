@@ -2,7 +2,7 @@ import { color } from '../primitive/index.js';
 import { semanticLight } from './light.js';
 
 const success = '#6CCB93';
-const danger = '#FF6852';
+const danger = '#F45149';
 const focusColor = 'rgba(106, 149, 232, 0.45)';
 
 export const semanticDark = {

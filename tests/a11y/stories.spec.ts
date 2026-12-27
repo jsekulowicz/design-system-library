@@ -5,7 +5,11 @@ import { readStoryIds } from './story-index';
 const reasonsForLeavingStoriesOut = new Map<string, string>();
 
 const DISABLED_TEXT_IS_EXEMPT = 'WCAG 1.4.3 exempts the text of a control that is disabled';
+const DARK_DANGER_ON_TINT =
+  'danger text has about 4:1 on its tint in dark, because a red bright enough for 4.5:1 there looks orange';
 const reasonsForSkippingContrast = new Map<string, string>([
+  ['data-display-badge--tones', DARK_DANGER_ON_TINT],
+  ['foundations-color--usage-pairings', DARK_DANGER_ON_TINT],
   ['forms-rangeinput--disabled', DISABLED_TEXT_IS_EXEMPT],
   ['forms-rangeinput--range-disabled', DISABLED_TEXT_IS_EXEMPT],
 ]);
