@@ -1,5 +1,11 @@
 # @jsekulowicz/ds-react
 
+## 0.96.1
+
+### Patch Changes
+
+- @jsekulowicz/ds-components@0.96.1
+
 ## 0.96.0
 
 ### Patch Changes

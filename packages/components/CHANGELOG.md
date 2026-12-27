@@ -1,5 +1,12 @@
 # @jsekulowicz/ds-components
 
+## 0.96.1
+
+### Patch Changes
+
+- Updated dependencies [2bc2748]
+  - @jsekulowicz/ds-tokens@0.96.1
+
 ## 0.96.0
 
 ### Minor Changes
